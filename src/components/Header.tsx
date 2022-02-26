@@ -1,11 +1,9 @@
 import React, { useState } from "react";
-import { BsSearch } from "react-icons/bs";
-import { FaPlusCircle } from "react-icons/fa";
 import { AiFillSetting } from "react-icons/ai";
 import { ImHome } from "react-icons/im";
-import { Modal } from "./Modal";
 import { Link } from "react-router-dom";
 import UserSettings from "./Dashboard/UserSettings/UserSettings";
+import { Modal } from "./Modal";
 
 export const Header = () => {
   const [modal, setModal] = useState(false);

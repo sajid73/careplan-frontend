@@ -1,0 +1,35 @@
+.feeScheduleTable {
+  text-align: center;
+  min-width: 30%;
+}
+.add {
+  margin-left: 10%;
+  cursor: pointer;
+}
+.newschedule {
+  position: relative;
+  background-color: white;
+  height: 50vh;
+  width: 50vw;
+  .bar {
+    display: flex;
+    justify-content: space-around;
+    border: 2px solid black;
+    span {
+      border-left: 2px solid black;
+      border-right: 2px solid black;
+      padding: 3px 10px;
+    }
+  }
+  .newFeeTable {
+    width: 100%;
+    text-align: center;
+  }
+  .submitNewFee {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin: 1rem;
+    padding: 3px 15px;
+  }
+}
