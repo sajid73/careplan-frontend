@@ -1,9 +1,9 @@
 import React from "react";
-import "./NotFound.scss";
+import styles from "./NotFound.module.scss";
 
 const NotFound = () => {
   return (
-    <div className="notfound">
+    <div className={styles.notfound}>
       <h1>404 : Not found</h1>
     </div>
   );
