@@ -24,6 +24,6 @@ module.exports = {
     "rules": {
         "react/prop-types": "off",
         "react/react-in-jsx-scope": 0,
-
+        "@typescript-eslint/no-explicit-any": "off",
     }
 }

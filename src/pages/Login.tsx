@@ -47,7 +47,7 @@ export const Login = () => {
             <p>
               <input type="password" placeholder="password" onChange={handleChange} name="password" />{" "}
             </p>
-            <button type="submit" disabled={error || !!data.password}>
+            <button type="submit" disabled={error || !data.password}>
               Login
             </button>
             <p>Forgot username or password?</p>

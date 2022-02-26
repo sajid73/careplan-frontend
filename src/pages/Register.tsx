@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Layout } from "../components/Layout";
 
 type Data = {
@@ -17,7 +17,6 @@ type Error = {
 import styles from "./Login.module.scss";
 
 export const Register = () => {
-  const navigate = useNavigate();
   const [data, setData] = useState<Data>({ firstName: "", lastName: "", email: "", password: "" });
   const [pass2, setPass2] = useState("");
   const [error, setError] = useState<Error>({ pass: false, email: false });

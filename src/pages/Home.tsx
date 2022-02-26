@@ -1,5 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { PatientList } from "../components/PatientList";
 import { AppContext } from "../states/app.context";
 
 export const Home = () => {
@@ -10,5 +11,9 @@ export const Home = () => {
       navigate("login");
     }
   }, []);
-  return <div>Home Page, Protected</div>;
+  return (
+    <div>
+      <PatientList />
+    </div>
+  );
 };
