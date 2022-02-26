@@ -4,6 +4,7 @@ import PatientList from "./components/Dashboard/PatientList/PatientList";
 import TeamMembers from "./components/Dashboard/TeamMembers/TeamMembers";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import { Layout } from "./components/Layout";
+import { CarePlan } from "./pages/CarePlan";
 import Dashboard from "./pages/Dashboard";
 import { Home } from "./pages/Home";
 import { Login } from "./pages/Login";
@@ -19,6 +20,7 @@ function App() {
         <Route index element={<UserSettings />} />
         <Route path="teammembers" element={<TeamMembers />} />
         <Route path="patientlist" element={<PatientList />} />
+        <Route path="care-plans" element={<CarePlan />} />
       </Route>
       {/* <Route path="usersettings" element={<UserSettings />} />
       <Route path="teammembers" element={<TeamMembers />} />

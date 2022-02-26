@@ -1,34 +1,45 @@
-import React, { useState } from "react";
-import { BsSearch } from "react-icons/bs";
-import { FaPlusCircle } from "react-icons/fa";
+import { useState } from "react";
 import { AiFillSetting } from "react-icons/ai";
 import { ImHome } from "react-icons/im";
-import { Modal } from "./Modal";
 import { Link } from "react-router-dom";
-import UserSettings from "./Dashboard/UserSettings/UserSettings";
 
 export const Header = () => {
   const [modal, setModal] = useState(false);
+  const handleMenu = () => {
+    setModal(!modal);
+  };
   return (
     <>
       <header className="header">
-        <div>
-          <div>
-            <Link to={"/"}>
-              <ImHome />
-            </Link>
-          </div>
+        <nav>
+          <div className="main_menu">
+            <div>
+              <Link to={"/"}>
+                <ImHome />
+              </Link>
+            </div>
 
-          <div>
-            Dr. Shane Davidson <AiFillSetting onClick={() => setModal(true)} />
+            <div>
+              Dr. Shane Davidson <AiFillSetting onClick={handleMenu} />
+            </div>
           </div>
-        </div>
+          {modal && (
+            <div className="drop_menu">
+              <div>
+                <Link to="/dashboard">User settings</Link>
+                <Link to="/dashboard/patientlist">Patient List</Link>
+                <Link to="/dashboard/feeschedule">Fee Schedule</Link>
+                <Link to="/dashboard/care-plans">Care Plans</Link>
+              </div>
+            </div>
+          )}
+        </nav>
       </header>
-      {modal && (
+      {/* {modal && (
         <Modal onClose={() => setModal(false)}>
           <UserSettings />
         </Modal>
-      )}
+      )} */}
     </>
   );
 };
