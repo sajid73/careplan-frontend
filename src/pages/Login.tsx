@@ -19,7 +19,7 @@ export const Login = () => {
   };
   useEffect(() => {
     if (user.email) {
-      navigate("/");
+      // navigate("/");
     }
   }, [user]);
   return (
@@ -28,10 +28,22 @@ export const Login = () => {
       <div>
         <form onSubmit={handleLogin}>
           <p>
-            Email: <input type="text" placeholder="email" onChange={handleChange} name="email" />{" "}
+            Email:{" "}
+            <input
+              type="text"
+              placeholder="email"
+              onChange={handleChange}
+              name="email"
+            />{" "}
           </p>
           <p>
-            Password: <input type="password" placeholder="password" onChange={handleChange} name="password" />{" "}
+            Password:{" "}
+            <input
+              type="password"
+              placeholder="password"
+              onChange={handleChange}
+              name="password"
+            />{" "}
           </p>
           <button type="submit">Login</button>
         </form>

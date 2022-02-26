@@ -1,0 +1,23 @@
+.usersettings {
+  margin: 1rem 2rem;
+  .usersettings-basics {
+    td {
+      padding: 0.5rem 1.5rem;
+      padding-left: 0;
+    }
+  }
+  .usersettings-changepass {
+    background-color: rgba(135, 207, 235, 0.514);
+    width: max-content;
+    margin: 2rem 0;
+    padding: 0.5rem 1rem;
+    .muted {
+      color: grey;
+      font-style: italic;
+    }
+    #link {
+      color: dodgerblue;
+      font-weight: 500;
+    }
+  }
+}
