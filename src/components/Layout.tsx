@@ -1,4 +1,5 @@
 import React from "react";
+import { Header } from "./Header";
 
 type Props = {
   children: React.ReactNode;
@@ -7,13 +8,8 @@ type Props = {
 export const Layout = ({ children }: Props) => {
   return (
     <>
-      <header>
-        <h2>Header will be here</h2>
-      </header>
+      <Header />
       <main>{children}</main>
-      <footer>
-        <h2>Footer will be here</h2>
-      </footer>
     </>
   );
 };

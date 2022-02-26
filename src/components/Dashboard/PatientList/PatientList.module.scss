@@ -1,0 +1,23 @@
+.patientTable {
+  width: 100%;
+  text-align: center;
+  // margin-top: 2rem;
+  // min-height: 60vh;
+  tr {
+    width: 100%;
+    border: 2px solid green;
+  }
+  td {
+    text-align: center;
+  }
+  td > div{
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 5px;
+  }
+}
+.topsection {
+  margin-left: 10%;
+}

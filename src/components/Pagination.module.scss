@@ -14,8 +14,9 @@
     place-items: center;
     border-radius: 4px;
     cursor: pointer;
-    &.active {
+    &.active, &:hover {
       font-weight: 500;
+      text-decoration: underline;
     }
   }
   button {

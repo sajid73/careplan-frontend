@@ -58,6 +58,7 @@ export const Pagination = (props: Props) => {
               {page}
             </span>
           ))}
+        {currentPage + 3 < totalPage ? "..." : null}
         <button onClick={gotoNext}>
           <BsArrowRight size={24} />
         </button>

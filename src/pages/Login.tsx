@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { Layout } from "../components/Layout";
 import { AppContext } from "../states/app.context";
 import { User } from "../types";
-
 import styles from "./Login.module.scss";
 
 export const Login = () => {
@@ -38,6 +37,7 @@ export const Login = () => {
     <Layout>
       <div className={styles.login}>
         <h2>Login</h2>
+        {user.email}
         <div>
           <form onSubmit={handleLogin}>
             <p>

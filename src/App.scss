@@ -14,3 +14,76 @@ main {
   padding: 1em;
   margin: 0 auto;
 }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0,0,0,.4);
+  display: grid;
+  place-items: center;
+  .close {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    color: #fff;
+  }
+}
+
+.search_field {
+  display: flex;
+  align-items: center;
+  max-width:400px;
+  background-color: #fff;
+  padding: 0.5em 1em;
+  border: 1px solid lightgray;
+  border-radius: 4px;
+  gap: 1em;
+  input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+  }
+}
+
+.header > div {
+  display: grid;
+  max-width: 1200px;
+  margin: auto;
+  padding: 1em;
+  grid-template-columns: auto auto;
+  // grid-gap: 2em;
+  justify-content: space-between;
+  align-items: center;
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    svg {
+      cursor: pointer;
+    }
+  }
+}
+
+.sub_menu {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-gap: 2em;
+  align-items: center;
+  .add_patient {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    cursor: pointer;
+  }
+}
+.patient_list {
+  display: grid;
+  min-height: 80vh;
+  width: 100%;
+  grid-template-rows: auto 1fr auto;
+  grid-gap: 2em;
+  justify-content: space-between;
+  > * {
+    width: 100%;
+  }
+}
