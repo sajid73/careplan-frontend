@@ -4,10 +4,14 @@ import FeeSchedule from "./components/Dashboard/FeeSchedule/FeeSchedule";
 import PatientList from "./components/Dashboard/PatientList/PatientList";
 import TeamMembers from "./components/Dashboard/TeamMembers/TeamMembers";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
+import NewInsurance from "./components/PatientDashboard/NewInsurance";
+import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
+import { CarePlan } from "./pages/CarePlan";
 import Dashboard from "./pages/Dashboard";
 import { Home } from "./pages/Home";
 import { Login } from "./pages/Login";
 import NotFound from "./pages/NotFound/NotFound";
+import PatientDashboard from "./pages/PatientDashboard";
 import { Register } from "./pages/Register";
 
 function App() {
@@ -17,9 +21,14 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="dashboard" element={<Dashboard />}>
         <Route index element={<UserSettings />} />
-        <Route path="teammembers" element={<TeamMembers />} />
-        <Route path="patientlist" element={<PatientList />} />
-        <Route path="feeschedule" element={<FeeSchedule />} />
+        <Route path="team-members" element={<TeamMembers />} />
+        <Route path="patient-list" element={<PatientList />} />
+        <Route path="fee-schedule" element={<FeeSchedule />} />
+        <Route path="care-plans" element={<CarePlan />} />
+      </Route>
+      <Route path="patient" element={<PatientDashboard />}>
+        <Route index element={<NewInsurance />} />
+        <Route path="previous-care-plans" element={<PreviousCarePlan />} />
       </Route>
       <Route path="/register" element={<Register />} />
       <Route path="*" element={<NotFound />} />

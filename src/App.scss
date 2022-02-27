@@ -1,4 +1,6 @@
-*, *::after, *::before {
+*,
+*::after,
+*::before {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -18,7 +20,7 @@ main {
 .modal {
   position: fixed;
   inset: 0;
-  background-color: rgba(0,0,0,.4);
+  background-color: rgba(0, 0, 0, 0.2);
   display: grid;
   place-items: center;
   .close {
@@ -32,7 +34,7 @@ main {
 .search_field {
   display: flex;
   align-items: center;
-  max-width:400px;
+  max-width: 400px;
   background-color: #fff;
   padding: 0.5em 1em;
   border: 1px solid lightgray;
@@ -45,21 +47,24 @@ main {
   }
 }
 
-.header > div {
-  display: grid;
-  max-width: 1200px;
+.header nav {
   margin: auto;
-  padding: 1em;
-  grid-template-columns: auto auto;
-  // grid-gap: 2em;
-  justify-content: space-between;
-  align-items: center;
-  > div {
-    display: flex;
+  max-width: 1200px;
+  position: relative;
+  .main_menu {
+    display: grid;
+    padding: 1em;
+    grid-template-columns: auto auto;
+    // grid-gap: 2em;
+    justify-content: space-between;
     align-items: center;
-    gap: 1em;
-    svg {
-      cursor: pointer;
+    > div {
+      display: flex;
+      align-items: center;
+      gap: 1em;
+      svg {
+        cursor: pointer;
+      }
     }
   }
 }
@@ -86,4 +91,73 @@ main {
   > * {
     width: 100%;
   }
+}
+
+.drop_menu {
+  position: absolute;
+  max-width: 300px;
+  padding: 1em;
+  top: 2em;
+  right: 0;
+  > div {
+    display: grid;
+    grid-gap: 1em;
+    padding: 1em;
+    border: 1px solid lightgray;
+    border-radius: 4px;
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+a,
+a:visited {
+  color: #000;
+}
+
+.care_list {
+  max-width: 600px;
+  padding: 1em;
+  > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr;
+    grid-gap: 1em;
+    svg {
+      cursor: pointer;
+    }
+    > span {
+      font-weight: 600;
+    }
+    > div {
+      padding: 0.5em;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+}
+
+.care_plan_builder {
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+  bottom: 2em;
+  background-color: #fff;
+  min-height: 50vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  > div {
+    border: 1px solid #333;
+    padding: 0.5em;
+  }
+  .menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    justify-content: space-between;
+  }
+}
+.commonTable {
+  width: 90%;
+  text-align: center;
 }
