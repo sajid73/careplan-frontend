@@ -3,28 +3,23 @@ import React from "react";
 
 const { Option } = Select;
 
-interface selectProps {
-  label: String;
-  opt: {
-    data: [];
-  };
-}
-
-const SelectInput = ({ label, opt }: selectProps) => {
+const SelectInput = (props: any) => {
   const handleChange = (value: any) => {
     console.log(`selected ${value}`);
   };
   return (
     <>
+      {props.label}
       <Select
-        defaultValue="lucy"
-        style={{ width: 120 }}
+        style={{ width: 120, marginLeft: "10px", marginTop: "5px" }}
         onChange={handleChange}
+        placeholder={props.placeholder}
       >
-        <Option value="jack">Jack</Option>
-        <Option value="lucy">Lucy</Option>
-        <Option value="Yiminghe">yiminghe</Option>
+        {props.options.map(function (opt: any) {
+          return <Option key={opt}>{opt}</Option>;
+        })}
       </Select>
+      <br />
     </>
   );
 };

@@ -45,13 +45,13 @@ const index = () => {
               </Menu.Item>
             </SubMenu>
             <SubMenu key="sub2" icon={<LaptopOutlined />} title="Patient">
-              <Menu.Item key="5">
+              <Menu.Item key="6">
                 <Link to="/dashboard/new-insurance">Insurance</Link>
               </Menu.Item>
-              <Menu.Item key="6">
-                <Link to="/dashboard/create-care-plan">Create Care Plan</Link>
-              </Menu.Item>
               <Menu.Item key="7">
+                <Link to="/dashboard/build-care-plan">Build Care Plan</Link>
+              </Menu.Item>
+              <Menu.Item key="8">
                 <Link to="/dashboard/previous-care-plans">Previous Care</Link>
               </Menu.Item>
             </SubMenu>
