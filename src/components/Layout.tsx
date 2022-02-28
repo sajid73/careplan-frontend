@@ -1,5 +1,5 @@
 import React from "react";
-import { Header } from "./Header";
+import { Navbar } from "./Navbar";
 
 type Props = {
   children: React.ReactNode;
@@ -8,7 +8,7 @@ type Props = {
 export const Layout = ({ children }: Props) => {
   return (
     <>
-      <Header />
+      <Navbar />
       <main>{children}</main>
     </>
   );

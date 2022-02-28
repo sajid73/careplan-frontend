@@ -1,3 +1,4 @@
+import { Button, Form, Input } from "antd";
 import React from "react";
 import "./UserSettings.scss";
 
@@ -35,7 +36,7 @@ const UserSettings = () => {
         </form>
       </div>
       <div className="usersettings-changepass">
-        <h3 className="muted">Change password</h3>
+        {/* <h3 className="muted">Change password</h3>
         <label>
           Current Password
           <input type="password" name="current-pass" id="current-pass" />
@@ -52,7 +53,58 @@ const UserSettings = () => {
         </label>
         <br />
         <p className="muted">Can&apos;t remember your current password?</p>
-        <p id="link">Reset Password By Email</p>
+        <p id="link">Reset Password By Email</p> */}
+        <Form
+          name="basic"
+          labelCol={{ span: 8 }}
+          wrapperCol={{ span: 16 }}
+          initialValues={{ remember: true }}
+          autoComplete="off"
+        >
+          <Form.Item
+            label="Current Password"
+            name="current-pass"
+            rules={[
+              {
+                required: true,
+                message: "Please input your current password!",
+              },
+            ]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            label="New Password"
+            name="new-pass"
+            rules={[
+              { required: true, message: "Please input your new password!" },
+            ]}
+          >
+            <Input.Password />
+          </Form.Item>
+
+          <Form.Item
+            label="Re-Type Password"
+            name="retype-pass"
+            rules={[
+              {
+                required: true,
+                message: "Please input your new password again!",
+              },
+            ]}
+          >
+            <Input.Password />
+          </Form.Item>
+
+          <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+            <Button type="primary" htmlType="submit">
+              Submit
+            </Button>
+          </Form.Item>
+          <p className="muted">Can&apos;t remember your current password?</p>
+          <p id="link">Reset Password By Email</p>
+        </Form>
       </div>
     </div>
   );

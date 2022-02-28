@@ -1,3 +1,4 @@
+import { Button } from "antd";
 import React from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import styles from "./FeeSchedule.module.scss";
@@ -48,9 +49,7 @@ const NewFeeSchedule = () => {
           </tr>
         </tbody>
       </table>
-      <button type="submit" className={styles.submitNewFee}>
-        Save
-      </button>
+      <Button className={styles.submitNewFee}>Save</Button>
     </div>
   );
 };

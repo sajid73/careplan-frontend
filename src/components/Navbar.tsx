@@ -3,7 +3,7 @@ import { AiFillSetting } from "react-icons/ai";
 import { ImHome } from "react-icons/im";
 import { Link } from "react-router-dom";
 
-export const Header = () => {
+export const Navbar = () => {
   const [modal, setModal] = useState(false);
   const handleMenu = () => {
     setModal(!modal);
