@@ -7,8 +7,8 @@ import SelectInput from "../Common/SelectInput";
 const BuildCarePlan = () => {
   return (
     <>
-      <Row>
-        <Col span={8}>
+      <Row wrap={true}>
+        <Col span={6}>
           <SelectInput
             label="Case Type"
             options={["ct", "cash"]}
@@ -47,20 +47,22 @@ const BuildCarePlan = () => {
           <Input addonBefore="Credit" />
           <Input addonBefore="Balance" />
         </Col>
-        <Col span={14}>
-          <CarePlanBuilderCard name="Adjustments" />
-          <CarePlanBuilderCard name="Exams" />
-          <CarePlanBuilderCard name="X-rays" />
-          <CarePlanBuilderCard name="Therapies" />
-          <CarePlanBuilderCard name="Add Ons" />
+        <Col span={18}>
+          <Row wrap={true}>
+            <CarePlanBuilderCard name="Adjustments" />
+            <CarePlanBuilderCard name="Exams" />
+            <CarePlanBuilderCard name="X-rays" />
+            <CarePlanBuilderCard name="Therapies" />
+            <CarePlanBuilderCard name="Add Ons" />
+          </Row>
         </Col>
       </Row>
       <Row gutter={10}>
         <Col span={12}>
-          <TextArea rows={4} placeholder="maxLength is 6" maxLength={6} />
+          <TextArea rows={24} placeholder="PDF area" />
         </Col>
         <Col span={12}>
-          <TextArea rows={4} placeholder="maxLength is 6" maxLength={6} />
+          <TextArea rows={24} placeholder="PDF area" />
         </Col>
       </Row>
     </>

@@ -11,7 +11,7 @@ const SelectInput = (props: any) => {
     <>
       {props.label}
       <Select
-        style={{ width: 120, marginLeft: "10px", marginTop: "5px" }}
+        style={{ marginLeft: "10px", marginTop: "5px" }}
         onChange={handleChange}
         placeholder={props.placeholder}
       >
