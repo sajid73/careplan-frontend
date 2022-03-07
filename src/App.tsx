@@ -1,32 +1,33 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.scss";
-import FeeSchedule from "./components/Dashboard/FeeSchedule/FeeSchedule";
-import PatientList from "./components/Dashboard/PatientList/PatientList";
-import TeamMembers from "./components/Dashboard/TeamMembers/TeamMembers";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
 import BuildCarePlan from "./components/PatientDashboard/BuildCarePlan";
 import NewInsurance from "./components/PatientDashboard/NewInsurance";
 import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
-import { CarePlan } from "./pages/CarePlan";
-import { Home } from "./pages/Home";
+import { CarePlanBuilderPage } from "./pages/CarePlanBuilderPage";
+import Dashboard from "./pages/Dashboard";
+import { FeeSchedulePage } from "./pages/FeeSchedulePage";
 import { Login } from "./pages/Login";
 import NotFound from "./pages/NotFound/NotFound";
+import { PatientListPage } from "./pages/PatientListPage";
 import { Register } from "./pages/Register";
+import { TeamMembersPage } from "./pages/TeamMembersPage";
 
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      {/* <Route path="/" element={<Home />} /> */}
       <Route path="/login" element={<Login />} />
-      <Route path="dashboard" element={<Layout />}>
-        <Route index element={<UserSettings />} />
-        <Route path="team-members" element={<TeamMembers />} />
-        <Route path="patient-list" element={<PatientList />} />
-        <Route path="fee-schedule" element={<FeeSchedule />} />
-        <Route path="care-plans" element={<CarePlan />} />
-        <Route path="new-insurance" element={<NewInsurance />} />
-        <Route path="build-care-plan" element={<BuildCarePlan />} />
+      <Route path="/" element={<Layout />}>
+        <Route index element={<Dashboard />} />
+        <Route path="team-members" element={<TeamMembersPage />} />
+        <Route path="patient-list" element={<PatientListPage />} />
+        <Route path="fee-schedule" element={<FeeSchedulePage />} />
+        <Route path="care-plans-builder" element={<CarePlanBuilderPage />} />
+        <Route path="user-settings" element={<UserSettings />} />
+        <Route path="insurance" element={<NewInsurance />} />
+        <Route path="care-plan" element={<BuildCarePlan />} />
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
       </Route>
       {/* <Route path="patient" element={<PatientDashboard />}></Route> */}

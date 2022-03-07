@@ -1,12 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Layout } from "../components/Layout";
 
 type Data = {
   firstName: string;
   lastName: string;
   email: string;
   password: string;
+  role: string;
+  permissions: string[];
 };
 
 type Error = {
@@ -17,7 +18,14 @@ type Error = {
 import styles from "./Login.module.scss";
 
 export const Register = () => {
-  const [data, setData] = useState<Data>({ firstName: "", lastName: "", email: "", password: "" });
+  const [data, setData] = useState<Data>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    role: "patient",
+    permissions: [],
+  });
   const [pass2, setPass2] = useState("");
   const [error, setError] = useState<Error>({ pass: false, email: false });
   const handleRegister = async () => {
@@ -61,36 +69,34 @@ export const Register = () => {
   }, [data.email]);
 
   return (
-    <Layout>
-      <div className={styles.register}>
-        <h2>Register here</h2>
-        <form onSubmit={handleRegister}>
-          <div>
-            <input type="text" name="firstName" onChange={handleInput} placeholder="First name" />
-          </div>
-          <div>
-            <input type="text" name="lastName" onChange={handleInput} placeholder="Last name" />
-          </div>
-          <div>
-            <input type="text" name="email" onChange={handleInput} placeholder="Email" onBlur={validateEmail} />
-          </div>
-          {error.email && <p className="error">Email is not valid.</p>}
-          <div>
-            <input type="password" name="password" onChange={handleInput} placeholder="Password" />
-          </div>
-          <div>
-            <input type="password" name="password2" onChange={handlePass2} placeholder="Retype Password" />
-          </div>
-          {error.pass && <p className="error">Password didn&#39;t match.</p>}
-          <button type="submit" disabled={!validForm()}>
-            Register
-          </button>
-        </form>
-        <p>
-          Already have a account?
-          <Link to={"/login"}>Login now</Link>
-        </p>
-      </div>
-    </Layout>
+    <div className={styles.register}>
+      <h2>Register here</h2>
+      <form onSubmit={handleRegister}>
+        <div>
+          <input type="text" name="firstName" onChange={handleInput} placeholder="First name" />
+        </div>
+        <div>
+          <input type="text" name="lastName" onChange={handleInput} placeholder="Last name" />
+        </div>
+        <div>
+          <input type="email" name="email" onChange={handleInput} placeholder="Email" onBlur={validateEmail} />
+        </div>
+        {error.email && <p className="error">Email is not valid.</p>}
+        <div>
+          <input type="password" name="password" onChange={handleInput} placeholder="Password" />
+        </div>
+        <div>
+          <input type="password" name="password2" onChange={handlePass2} placeholder="Retype Password" />
+        </div>
+        {error.pass && <p className="error">Password didn&#39;t match.</p>}
+        <button type="submit" disabled={!validForm()}>
+          Register
+        </button>
+      </form>
+      <p>
+        Already have a account?
+        <Link to={"/login"}>Login now</Link>
+      </p>
+    </div>
   );
 };

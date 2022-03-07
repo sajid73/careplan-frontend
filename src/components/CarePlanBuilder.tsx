@@ -1,20 +1,27 @@
 import { Col, InputNumber, Radio, Row, Select, Space } from "antd";
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { AppContext } from "../states/app.context";
 
 const { Option } = Select;
 
 export const CarePlanBuilder = () => {
   const [editName, setEditName] = useState(false);
+  const { user } = useContext(AppContext);
+  const navigate = useNavigate();
+  const hasPermission = user?.permissions?.includes("care-plan");
+  useEffect(() => {
+    if (!hasPermission) {
+      console.log("no permissions");
+      navigate("/");
+    }
+  }, []);
   return (
     <div className="care_plan_builder">
       <div className="menu">
         <div>
-          <input
-            type="text"
-            defaultValue={"Demo Care Plan"}
-            readOnly={!editName}
-          />
+          <input type="text" defaultValue={"Demo Care Plan"} readOnly={!editName} />
           <FaWrench onClick={() => setEditName(!editName)} />
         </div>
         <div>

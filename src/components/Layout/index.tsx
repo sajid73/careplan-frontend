@@ -1,78 +1,94 @@
-import { LaptopOutlined, UserOutlined } from "@ant-design/icons";
-import { Breadcrumb, Layout, Menu } from "antd";
-import React from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
-import { Navbar } from "../Navbar";
-const { SubMenu } = Menu;
-const { Header, Content, Sider } = Layout;
+import { Layout, Menu } from "antd";
+import { useContext, useEffect, useState } from "react";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { AppContext } from "../../states/app.context";
+const { Content, Sider } = Layout;
+
+const adminMenus = ["patient-list", "fee-schedule", "care-plans-builder", "team-members"];
+const patientMenus = ["insurance", "care-plan", "previous-plan", "schedule"];
 
 const index = () => {
-  const routeLocation = useLocation().pathname.split("/");
+  const { user, setUser, loading } = useContext(AppContext);
+  const [currentMenu, setCurrentMenu] = useState("1");
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log("checking user", typeof user?.email);
+    if (loading) return;
+    if (user?.email === undefined) {
+      navigate("/login");
+    }
+  }, [user]);
+  const routeLocation = useLocation().pathname.split("/")[1];
+  const isManagement = ["administrator", "management"].includes(user.role);
+
+  useEffect(() => {
+    if (routeLocation === "user-settings") setCurrentMenu("5");
+    else {
+      const menu = isManagement ? adminMenus.indexOf(routeLocation) + 1 : patientMenus.indexOf(routeLocation) + 1;
+      setCurrentMenu(menu.toString());
+    }
+  }, [user, routeLocation]);
+
+  const logoutUser = () => {
+    setUser({});
+    localStorage.clear();
+  };
   return (
     <Layout>
-      {/* <Header className="header">
-        <div className="logo" />
-        <Menu theme="dark" mode="horizontal" defaultSelectedKeys={["2"]}>
-          <Menu.Item key="1">nav 1</Menu.Item>
-          <Menu.Item key="2">nav 2</Menu.Item>
-          <Menu.Item key="3">nav 3</Menu.Item>
-        </Menu>
-      </Header> */}
-      <Navbar />
-      <Layout>
-        <Sider width={200}>
-          <Menu
-            mode="inline"
-            defaultSelectedKeys={["1"]}
-            defaultOpenKeys={["sub1", "sub2"]}
-            style={{ height: "100%", borderRight: 0 }}
-          >
-            <SubMenu key="sub1" icon={<UserOutlined />} title="Admin">
+      <Sider width={220}>
+        <Menu selectedKeys={[currentMenu]} mode="inline" theme="light">
+          <div className="profile">
+            {/* <LaptopOutlined /> */}
+            {user?.name}
+          </div>
+          {isManagement ? (
+            <>
               <Menu.Item key="1">
-                <Link to="/dashboard">User Settings</Link>
+                <Link to="/patient-list">Patient List</Link>
               </Menu.Item>
               <Menu.Item key="2">
-                <Link to="/dashboard/patient-list">Patient List</Link>
+                <Link to="/fee-schedule">Fee Schedule</Link>
               </Menu.Item>
               <Menu.Item key="3">
-                <Link to="/dashboard/fee-schedule">Fee Schedule</Link>
+                <Link to="/care-plans-builder">Care Plans Builder</Link>
               </Menu.Item>
               <Menu.Item key="4">
-                <Link to="/dashboard/care-plans">Care Plans</Link>
+                <Link to="/team-members">Team Members</Link>
               </Menu.Item>
-              <Menu.Item key="5">
-                <Link to="/dashboard/team-members">Team Members</Link>
+            </>
+          ) : (
+            <>
+              <Menu.Item key="1">
+                <Link to="/insurance">Insurance</Link>
               </Menu.Item>
-            </SubMenu>
-            <SubMenu key="sub2" icon={<LaptopOutlined />} title="Patient">
-              <Menu.Item key="6">
-                <Link to="/dashboard/new-insurance">Insurance</Link>
+              <Menu.Item key="2">
+                <Link to="/care-plan">Care Plan</Link>
               </Menu.Item>
-              <Menu.Item key="7">
-                <Link to="/dashboard/build-care-plan">Build Care Plan</Link>
+              <Menu.Item key="3">
+                <Link to="/previous-care-plans">Previous Care</Link>
               </Menu.Item>
-              <Menu.Item key="8">
-                <Link to="/dashboard/previous-care-plans">Previous Care</Link>
-              </Menu.Item>
-            </SubMenu>
-          </Menu>
-        </Sider>
-        <Layout style={{ padding: "0 24px 24px" }}>
-          <Breadcrumb style={{ margin: "16px 0" }}>
-            <Breadcrumb.Item>{routeLocation[1]}</Breadcrumb.Item>
-            <Breadcrumb.Item>{routeLocation[2]}</Breadcrumb.Item>
-          </Breadcrumb>
-          <Content
-            style={{
-              padding: 24,
-              margin: 0,
-              minHeight: 280,
-            }}
-          >
-            <Outlet />
-          </Content>
-        </Layout>
-      </Layout>
+            </>
+          )}
+          <Menu.Item key="5">
+            <Link to="/user-settings">User Settings</Link>
+          </Menu.Item>
+          <Menu.Item key={"6"}>
+            <button className="logout" onClick={logoutUser}>
+              Logout
+            </button>
+          </Menu.Item>
+        </Menu>
+      </Sider>
+      <Content
+        style={{
+          padding: 24,
+          margin: 0,
+          minHeight: "100vh",
+        }}
+      >
+        <Outlet />
+      </Content>
     </Layout>
   );
 };

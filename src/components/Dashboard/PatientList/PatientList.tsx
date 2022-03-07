@@ -3,6 +3,7 @@ import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
 import { Pagination } from "../../Pagination";
 import styles from "./PatientList.module.scss";
+import { AntTable } from "./Table";
 
 const PatientList = () => {
   const [itemPerPage, setItemPerPage] = useState(10);
@@ -24,7 +25,7 @@ const PatientList = () => {
             <FaPlusCircle /> Add New Patient
           </div>
         </div>
-        <table className={styles.patientTable}>
+        {/* <table className={styles.patientTable}>
           <thead>
             <th>Patient Name</th>
             <th>Current Care Plan</th>
@@ -83,14 +84,15 @@ const PatientList = () => {
               <td>CHUSA</td>
             </tr>
           </tbody>
-        </table>
-        <Pagination
+        </table> */}
+        <AntTable />
+        {/* <Pagination
           itemPerPage={itemPerPage}
           totalPage={totalPage}
           setCurrentPage={setCurrentPage}
           setItemPerPage={setItemPerPage}
           currentPage={currentPage}
-        />
+        /> */}
       </div>
     </main>
   );

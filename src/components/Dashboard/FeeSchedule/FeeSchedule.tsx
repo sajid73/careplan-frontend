@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import { Modal } from "../../Modal";
 import styles from "./FeeSchedule.module.scss";
