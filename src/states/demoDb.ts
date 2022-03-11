@@ -3,7 +3,13 @@ export const users = [
     email: "admin@email.com",
     name: "Dr. Shane Davidson",
     role: "administrator",
-    permissions: ["insurance", "fee-schedule", "care-plan"],
+    permissions: [
+      "insurance-tab",
+      "fee-schedules",
+      "build-care-plan",
+      "patient",
+      "team-member",
+    ],
   },
   {
     email: "test@ishtiak.com",

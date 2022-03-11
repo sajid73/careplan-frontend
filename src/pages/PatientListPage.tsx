@@ -9,7 +9,7 @@ export const PatientListPage = () => {
   const { user } = useContext(AppContext);
   const navigate = useNavigate();
   const isManagement = checkIsManagement(user);
-  const hasPermission = checkPermission(user, "patient-list");
+  const hasPermission = checkPermission(user, "patient");
   useEffect(() => {
     if (!isManagement) {
       navigate("/");

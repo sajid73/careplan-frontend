@@ -9,7 +9,7 @@ export const TeamMembersPage = () => {
   const { user } = useContext(AppContext);
   const navigate = useNavigate();
   const isManagement = checkIsManagement(user);
-  const hasPermission = checkPermission(user, "team-members");
+  const hasPermission = checkPermission(user, "team-member");
   useEffect(() => {
     if (!isManagement) {
       navigate("/");

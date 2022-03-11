@@ -9,7 +9,7 @@ export const FeeSchedulePage = () => {
   const { user } = useContext(AppContext);
   const navigate = useNavigate();
   const isManagement = checkIsManagement(user);
-  const hasPermission = checkPermission(user, "fee-schedule");
+  const hasPermission = checkPermission(user, "fee-schedules");
   useEffect(() => {
     if (!isManagement) {
       navigate("/");
