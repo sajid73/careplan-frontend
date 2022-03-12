@@ -1,4 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
+import { refreshUser } from "../api";
 import { users } from "./demoDb";
 
 export const AppContext = createContext<any>({});
@@ -10,16 +11,27 @@ export const AppContextProvider = ({ children }: any) => {
     setUser,
     loading,
   };
-  useEffect(() => {
-    const email = localStorage.getItem("email");
-    if (!email) setLoading(false);
-    const user = users.find((usr) => {
-      console.log(usr.email, email);
-      return email?.includes(usr.email);
-    });
-    console.log(user, typeof email);
-    setUser(user);
+
+  const getUser = async (refresh: string) => {
+    const userRes = await refreshUser(refresh);
+    console.log(userRes);
+    setUser(userRes);
     setLoading(false);
+  };
+
+  useEffect(() => {
+    const refresh = localStorage.getItem("refresh");
+    if (!refresh) {
+      setLoading(false);
+      return;
+    }
+    getUser(refresh);
+    // const user = users.find((usr) => {
+    //   return email?.includes(usr.email);
+    // });
+    // console.log(user, typeof email);
+    // setUser(user);
+    // setLoading(false);
   }, []);
   return <AppContext.Provider value={context}>{children}</AppContext.Provider>;
 };

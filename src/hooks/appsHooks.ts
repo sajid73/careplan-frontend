@@ -1,9 +1,9 @@
-import { User } from "../types";
+import { IUser } from "../types";
 
-export const checkIsManagement = (user: User): boolean => {
+export const checkIsManagement = (user: IUser): boolean => {
   return ["administrator", "management"].includes(user.role || "");
 };
 
-export const checkPermission = (user: User, permission: string): boolean => {
-  return user.role === "administrator" || user?.permissions?.includes(permission);
+export const checkPermission = (user: IUser, permission: string): boolean => {
+  return user.role === "administrator" || (user.permissions || []).includes(permission || "");
 };

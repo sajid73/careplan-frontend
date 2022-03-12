@@ -1,10 +1,117 @@
 import axios from "axios";
+import { IUser } from "../types";
+
+// const base = "http://localhost:3005";
+const base = "https://secret-mesa-25481.herokuapp.com";
 
 export const getUsers = async () => {
   try {
     const res = await axios.get("https://jsonplaceholder.typicode.com/users");
-    console.log(res);
     return res.data;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const registerUser = async (user: IUser) => {
+  try {
+    const res = await axios.post(`${base}/users/register`, user);
+    localStorage.setItem("token", res.data.token);
+    localStorage.setItem("refresh", res.data.refresh);
+    if (res) return res.data.user;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const refreshUser = async (refresh: string) => {
+  const config = {
+    headers: {
+      refresh,
+    },
+  };
+  try {
+    const res = await axios.get(`${base}/users/refresh`, config);
+    if (res.data) localStorage.setItem("token", res.data.token);
+    return res.data.user;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const loginUser = async (data: any) => {
+  try {
+    const res = await axios.post(`${base}/users/login`, data);
+    if (res.data) localStorage.setItem("token", res.data.token);
+    if (res.data) localStorage.setItem("refresh", res.data.refresh);
+    return res.data.user;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getAllPatient = async () => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/patients`, config);
+    return res.data.patients;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getAllSchedule = async () => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/fee-schedule`, config);
+    return res.data.schedules;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getAllTeamMember = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/team-member`, { headers });
+    return res.data.members;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const updateTeamMember = async (id: string, update: any) => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.patch(`${base}/team-member/${id}`, update, config);
+    console.log(res);
+    return res.data.member;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const addTeamMember = async (member: IUser) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/team-member`, member, { headers });
+    console.log(res);
   } catch (error) {
     console.log(error);
   }

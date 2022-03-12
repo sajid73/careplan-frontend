@@ -1,24 +1,24 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { loginUser } from "../api";
+import { LoadingScreen } from "../components/LoadingScreen";
 import { AppContext } from "../states/app.context";
-import { users } from "../states/demoDb";
 import styles from "./Login.module.scss";
 
 export const Login = () => {
-  const { user, setUser } = useContext(AppContext);
+  const { user, setUser, loading } = useContext(AppContext);
   const navigate = useNavigate();
   const [data, setData] = useState({ email: "", password: "" });
   const handleChange = (e: any) => {
     const update = { ...data, [e.target.name]: e.target.value };
     setData(update);
   };
-  const handleLogin = (e: any) => {
+  const handleLogin = async (e: any) => {
     e.preventDefault();
-    // store user email for testing purpose
-    localStorage.setItem("email", JSON.stringify(data.email));
-    const exists = users.find((user) => user.email === data.email);
-    if (exists) setUser(exists);
-    else alert("User not found, please register first.");
+    const userRes = await loginUser(data);
+    if (userRes) {
+      setUser(userRes);
+    } else alert("User not found, please register first.");
   };
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export const Login = () => {
       navigate("/");
     }
   }, [user]);
-
+  if (loading) return <LoadingScreen />;
   return (
     <div className={styles.login}>
       <h2>Login</h2>

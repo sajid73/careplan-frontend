@@ -1,5 +1,8 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { registerUser } from "../api";
+import { LoadingScreen } from "../components/LoadingScreen";
+import { AppContext } from "../states/app.context";
 
 type Data = {
   firstName: string;
@@ -18,6 +21,8 @@ type Error = {
 import styles from "./Login.module.scss";
 
 export const Register = () => {
+  const { user, setUser, loading } = useContext(AppContext);
+  const navigate = useNavigate();
   const [data, setData] = useState<Data>({
     firstName: "",
     lastName: "",
@@ -28,11 +33,10 @@ export const Register = () => {
   });
   const [pass2, setPass2] = useState("");
   const [error, setError] = useState<Error>({ pass: false, email: false });
-  const handleRegister = async () => {
-    if (error.email || error.pass) {
-      return;
-    }
-    console.log(data);
+  const handleRegister = async (e: any) => {
+    e.preventDefault();
+    const userRes = await registerUser(data);
+    if (userRes) setUser(userRes);
   };
   const handleInput = (e: { target: { name: any; value: any } }) => {
     const newData = { ...data, [e.target.name]: e.target.value };
@@ -68,6 +72,10 @@ export const Register = () => {
     }
   }, [data.email]);
 
+  useEffect(() => {
+    if (user?.email) navigate("/");
+  }, [user]);
+  if (loading) return <LoadingScreen />;
   return (
     <div className={styles.register}>
       <h2>Register here</h2>

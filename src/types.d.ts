@@ -1,87 +1,89 @@
-export interface Careplan {
+export interface ICareplan {
   planName?: string;
   stage?: string;
-  visits?: Number;
+  visits?: number;
   frequency?: {
-    fiveperweek: Number;
-    fourperweek: Number;
-    threeperweek: Number;
-    twoperweek: Number;
-    oneperweek: Number;
-    everyperweek: Number;
+    fiveperweek: number;
+    fourperweek: number;
+    threeperweek: number;
+    twoperweek: number;
+    oneperweek: number;
+    everyperweek: number;
   };
   adjustments?: {
-    code: Number;
-    qty: Number;
+    code: number;
+    qty: number;
   };
   exams?: {
-    code: Number;
-    qty: Number;
+    code: number;
+    qty: number;
   };
   xrays?: {
-    code: Number;
-    qty: Number;
+    code: number;
+    qty: number;
   };
   therapies?: {
-    code: Number;
-    qty: Number;
+    code: number;
+    qty: number;
   };
   addon?: {
     name: string;
-    qty: Number;
+    qty: number;
   };
   isTemplate?: {
-    type: Boolean;
+    type: boolean;
     select: false;
   };
 }
 
-export interface Insurance {
+export interface IInsurance {
   company?: string;
   effective_date?: Date;
   expiration_date?: Date;
-  individual_deductable?: Number;
-  individual_deductable_Met?: Number;
-  family_deductable?: Number;
-  family_deductable_Met?: Number;
-  start_meeting_deductable?: Boolean;
-  visits_allowed?: Number;
-  visits_used?: Number;
-  allowed_percentage?: Number;
-  amount_max_per_visit?: Number;
-  visit_co_pay?: Number;
-  exam_co_pay?: Number;
+  individual_deductable?: number;
+  individual_deductable_Met?: number;
+  family_deductable?: number;
+  family_deductable_Met?: number;
+  start_meeting_deductable?: boolean;
+  visits_allowed?: number;
+  visits_used?: number;
+  allowed_percentage?: number;
+  amount_max_per_visit?: number;
+  visit_co_pay?: number;
+  exam_co_pay?: number;
   co_insurance?: string;
-  x_ray_coverage?: Boolean;
-  x_ray_percent_coverage?: Number;
-  x_rays_subject_to_deductable?: Boolean;
+  x_ray_coverage?: boolean;
+  x_ray_percent_coverage?: number;
+  x_rays_subject_to_deductable?: boolean;
 }
 
-export interface User {
+export interface IUser {
+  _id?: string;
   firstName?: string;
   lastName?: string;
   email?: string;
   phone?: string;
   password?: string;
-  // permissions ["insurance-tab", "build-care-plan", "fee-schedules", "patient", "team-member"]
   permissions?: string[];
-  currentCarePlan?: Careplan;
-  previousCarePlans?: Careplan[];
-  primaryInsurence?: Insurance;
-  secondaryInsurence?: Insurance;
+  currentCarePlan?: ICareplan;
+  previousCarePlans?: ICareplan[];
+  primaryInsurence?: IInsurance;
+  secondaryInsurence?: IInsurance;
   dob?: Date;
-  permissions?: [string];
   role?: string;
+  cash?: string;
+  schedule?: ISchedule;
 }
 
-export interface FeeSchedule {
+export interface ISchedule {
+  _id?: string;
   scheduleName?: string;
   code?: string;
   description?: string;
   category?: string;
-  discount?: Number;
+  discount?: number;
   caseType?: string;
-  amount?: Number;
-  salesTax?: Boolean;
-  disallow?: Boolean;
+  amount?: number;
+  salesTax?: boolean;
+  disallow?: boolean;
 }

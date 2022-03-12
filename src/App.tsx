@@ -8,6 +8,7 @@ import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
 import { CarePlanBuilderPage } from "./pages/CarePlanBuilderPage";
 import Dashboard from "./pages/Dashboard";
 import { FeeSchedulePage } from "./pages/FeeSchedulePage";
+import { Insurance } from "./pages/Insurance";
 import { Login } from "./pages/Login";
 import NotFound from "./pages/NotFound/NotFound";
 import { PatientListPage } from "./pages/PatientListPage";
@@ -26,7 +27,7 @@ function App() {
         <Route path="fee-schedule" element={<FeeSchedulePage />} />
         <Route path="care-plans-builder" element={<CarePlanBuilderPage />} />
         <Route path="user-settings" element={<UserSettings />} />
-        <Route path="insurance" element={<NewInsurance />} />
+        <Route path="insurance" element={<Insurance />} />
         <Route path="care-plan" element={<BuildCarePlan />} />
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
       </Route>

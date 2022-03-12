@@ -1,5 +1,5 @@
-import { Table, Tag, Space } from "antd";
-const { Column, ColumnGroup } = Table;
+import { Table } from "antd";
+const { Column } = Table;
 const data = [
   {
     key: "1",

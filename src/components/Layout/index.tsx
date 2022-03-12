@@ -2,6 +2,7 @@ import { Layout, Menu } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { AppContext } from "../../states/app.context";
+import { LoadingScreen } from "../LoadingScreen";
 const { Content, Sider } = Layout;
 
 const adminMenus = ["patient-list", "fee-schedule", "care-plans-builder", "team-members"];
@@ -34,13 +35,14 @@ const index = () => {
     setUser({});
     localStorage.clear();
   };
+  if (loading) return <LoadingScreen />;
   return (
     <Layout>
       <Sider width={220}>
         <Menu selectedKeys={[currentMenu]} mode="inline" theme="light">
           <div className="profile">
             {/* <LaptopOutlined /> */}
-            {user?.name}
+            {user?.firstName} {user?.lastName}
           </div>
           {isManagement ? (
             <>

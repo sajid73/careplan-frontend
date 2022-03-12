@@ -1,50 +1,55 @@
-import React, { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
-import { checkIsManagement } from "../../../hooks/appsHooks";
+import { addTeamMember, getAllTeamMember, updateTeamMember } from "../../../api";
 import { AppContext } from "../../../states/app.context";
+import { IUser } from "../../../types";
+import { MemberRow } from "./MemberRow";
 import styles from "./TeamMembers.module.scss";
 
 const TeamMembers = () => {
   const { user } = useContext(AppContext);
-  const navigate = useNavigate();
-  const isManagement = checkIsManagement(user);
+  const [members, setMembers] = useState<IUser[]>([]);
+
+  const getTeam = async () => {
+    const memberRes = await getAllTeamMember();
+    if (memberRes) setMembers(memberRes);
+  };
+  useEffect(() => {
+    getTeam();
+  }, []);
   const isAdmin = user.role === "administrator";
-  if (!isManagement) navigate("/");
+
+  const addMember = async () => {
+    // const member: User = {
+    //   firstName: "Ishtiak",
+    //   lastName: "Ahmed",
+    //   password: "helloworld",
+    //   role: "management",
+    //   permissions: ["team-member"],
+    //   email: "test@ishtiak.com",
+    // };
+    // const addRes = await addTeamMember(member);
+    // console.log(addRes);
+  };
+
   return (
     <div>
+      <h2>Teams: {members.length}</h2>
       {isAdmin && (
         <h3 className={styles.addmember}>
-          <FaPlusCircle /> Add New Team Member
+          <FaPlusCircle onClick={addMember} /> Add New Team Member
         </h3>
       )}
       <table className={styles.teamTable}>
         <thead>
           <th>Team Member Name</th>
           <th>Email</th>
-          <th></th>
+          <th>Permissions</th>
         </thead>
         <tbody>
-          <td>{isAdmin && <FaWrench />} Shane Davidson</td>
-          <td>drshane@novolincoln.com</td>
-          <td className={styles.roles}>
-            <label>
-              <input name="insurance" type="checkbox" disabled={!isAdmin} readOnly={!isAdmin} />
-              Insurance Tab
-            </label>
-            <label>
-              <input name="buildcareplan" type="checkbox" disabled={!isAdmin} readOnly={!isAdmin} />
-              Build Care Plan
-            </label>
-            <label>
-              <input name="feeschedules" type="checkbox" disabled={!isAdmin} readOnly={!isAdmin} />
-              Fee Schedules
-            </label>
-            <label>
-              <input name="careplans" type="checkbox" disabled={!isAdmin} readOnly={!isAdmin} />
-              Care Plans
-            </label>
-          </td>
+          {members.map((member) => (
+            <MemberRow key={member._id} member={member} />
+          ))}
         </tbody>
       </table>
     </div>
