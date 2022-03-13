@@ -44,6 +44,9 @@ const PatientList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPage, setTotalPage] = useState(() => Math.ceil(patients.length / itemPerPage));
 
+  const getCurrentRange = () => {
+    return [itemPerPage * (currentPage - 1), itemPerPage * currentPage];
+  };
   useEffect(() => {
     setTotalPage(Math.ceil(patients.length / itemPerPage));
   }, [itemPerPage, patients]);
@@ -70,7 +73,7 @@ const PatientList = () => {
             <th>Fee Schedule</th>
           </thead>
           <tbody>
-            {patients.map((patient) => (
+            {patients.slice(...getCurrentRange()).map((patient) => (
               <tr key={patient._id}>
                 <td>
                   <div>
