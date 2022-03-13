@@ -112,7 +112,7 @@ export const addTeamMember = async (member: IUser) => {
     };
     const res = await axios.post(`${base}/team-member`, member, { headers });
     console.log(res);
-    return res.data;
+    return res.data.member;
   } catch (error) {
     console.log(error);
   }
@@ -126,7 +126,7 @@ export const addPatient = async (member: IUser) => {
     };
     const res = await axios.post(`${base}/patients`, member, { headers });
     console.log(res);
-    return res;
+    return res.data.patient;
   } catch ({ message }) {
     console.log(message);
   }

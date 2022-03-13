@@ -24,10 +24,10 @@ const PatientList = () => {
   };
   const validateForm = () => {
     const { firstName, lastName, email, password } = newPatient;
-    if (firstName && lastName) {
-      console.log("valid first name");
+    if (firstName && lastName && email && password) {
+      return true;
     }
-    return true;
+    return false;
   };
   const handleAddPatient = async () => {
     const isValid = validateForm();
@@ -42,6 +42,7 @@ const PatientList = () => {
       setVisible(false);
       setLoading(false);
       setNewPatient({});
+      setPatients([...patients, addResponse]);
       return;
     }
     setLoading(false);
