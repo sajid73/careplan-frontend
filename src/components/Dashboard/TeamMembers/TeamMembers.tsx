@@ -1,7 +1,7 @@
 import { Button, Input, Modal } from "antd";
 import { useContext, useEffect, useState } from "react";
-import { FaPlusCircle, FaWrench } from "react-icons/fa";
-import { addTeamMember, getAllTeamMember, updateTeamMember } from "../../../api";
+import { FaPlusCircle } from "react-icons/fa";
+import { addTeamMember, getAllTeamMember } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import { IUser } from "../../../types";
 import { MemberRow } from "./MemberRow";
@@ -65,9 +65,9 @@ const TeamMembers = () => {
     <div>
       <h2>Teams: {members.length}</h2>
       {isAdmin && (
-        <h3 className={styles.addmember} onClick={showModal}>
+        <Button type="primary" className={styles.addmember} onClick={showModal}>
           <FaPlusCircle /> Add New Team Member
-        </h3>
+        </Button>
       )}
       <table className={styles.teamTable}>
         <thead>
