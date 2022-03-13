@@ -112,7 +112,34 @@ export const addTeamMember = async (member: IUser) => {
     };
     const res = await axios.post(`${base}/team-member`, member, { headers });
     console.log(res);
+    return res.data;
   } catch (error) {
     console.log(error);
+  }
+};
+
+export const addPatient = async (member: IUser) => {
+  console.log("adding patient..");
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/patients`, member, { headers });
+    console.log(res);
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+export const logoutUserApi = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("refresh") || "",
+    };
+    const res = await axios.delete(`${base}/users/logout`, { headers });
+    return res;
+  } catch ({ message }) {
+    console.log(message);
   }
 };

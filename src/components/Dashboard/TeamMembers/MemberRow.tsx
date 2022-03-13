@@ -31,7 +31,7 @@ export const MemberRow = ({ member }: Props) => {
   return (
     <tr>
       <td>
-        {isAdmin && <FaWrench />}
+        {/* {isAdmin && <FaWrench />} */}
         {member.firstName} {member.lastName}
       </td>
       <td>{member.email} </td>

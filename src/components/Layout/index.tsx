@@ -1,6 +1,7 @@
 import { Layout, Menu } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { logoutUserApi } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { LoadingScreen } from "../LoadingScreen";
 const { Content, Sider } = Layout;
@@ -31,7 +32,9 @@ const index = () => {
     }
   }, [user, routeLocation]);
 
-  const logoutUser = () => {
+  const logoutUser = async () => {
+    const res = await logoutUserApi();
+    if (!res) return;
     setUser({});
     localStorage.clear();
   };

@@ -1,10 +1,10 @@
 # Task Left
 
-  [ ] Add team member Form modal
-  [ ] Add Patient Form modal
+  [x] Add team member Form modal
+  [x] Add Patient Form modal
   [ ] Add fee Schedule Form modal
   [ ] Add Care Plan Modal and api
-  [ ] Logout api
+  [x] Logout api
   [ ] Patient Details Modal
   [ ] Fee Schedule Details Modal
   [ ] Search patient

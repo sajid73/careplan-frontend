@@ -1,8 +1,8 @@
-import { Button, Modal } from "antd";
+import { Button, Input, Modal } from "antd";
 import React, { useEffect, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
-import { getAllPatient } from "../../../api";
+import { addPatient, getAllPatient } from "../../../api";
 import { IUser } from "../../../types";
 import { Pagination } from "../../Pagination";
 import styles from "./PatientList.module.scss";
@@ -11,21 +11,41 @@ import styles from "./PatientList.module.scss";
 const PatientList = () => {
   const [patients, setPatients] = useState<IUser[]>([]);
 
-  const [visible, setVisible] = React.useState(false);
-  const [confirmLoading, setConfirmLoading] = React.useState(false);
-  const [modalText, setModalText] = React.useState("Content of the modal");
-
+  const [visible, setVisible] = useState(false);
+  const [detailsModal, setDetailsModal] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [newPatient, setNewPatient] = useState<IUser>({});
   const showModal = () => {
     setVisible(true);
   };
+  const handleChange = (e: any) => {
+    const updates = { ...newPatient, [e.target.name]: e.target.value };
+    setNewPatient(updates);
+  };
+  const validateForm = () => {
+    const { firstName, lastName, email, password } = newPatient;
+    if (firstName && lastName) {
+      console.log("valid first name");
+    }
+    return true;
+  };
+  const handleAddPatient = async () => {
+    const isValid = validateForm();
+    if (!isValid) {
+      alert("Please fill all the information");
+      return;
+    }
+    setLoading(true);
 
-  const handleOk = () => {
-    setModalText("The modal will be closed after two seconds");
-    setConfirmLoading(true);
-    setTimeout(() => {
+    const addResponse = await addPatient(newPatient);
+    if (addResponse) {
       setVisible(false);
-      setConfirmLoading(false);
-    }, 2000);
+      setLoading(false);
+      setNewPatient({});
+      return;
+    }
+    setLoading(false);
+    alert("Failed to add patient. Please try again.");
   };
 
   const handleCancel = () => {
@@ -77,7 +97,7 @@ const PatientList = () => {
               <tr key={patient._id}>
                 <td>
                   <div>
-                    <FaPlusCircle /> {patient.firstName} {patient.lastName}
+                    <FaPlusCircle onClick={() => setDetailsModal(true)} /> {patient.firstName} {patient.lastName}
                   </div>
                 </td>
                 <td>{patient.currentCarePlan?.planName || "No Care Plan"}</td>
@@ -96,8 +116,46 @@ const PatientList = () => {
           currentPage={currentPage}
         />
       </div>
-      <Modal title="Title" visible={visible} onOk={handleOk} confirmLoading={confirmLoading} onCancel={handleCancel}>
-        <p>{modalText}</p>
+      <Modal
+        title="Add Patient"
+        visible={visible}
+        onOk={handleAddPatient}
+        confirmLoading={loading}
+        onCancel={handleCancel}
+        footer={[
+          <Button key="back" onClick={handleCancel}>
+            Cancel
+          </Button>,
+          <Button key="submit" type="primary" loading={loading} onClick={handleAddPatient}>
+            Add Patient
+          </Button>,
+        ]}
+      >
+        <div className="form">
+          <Input onChange={handleChange} value={newPatient.firstName} name="firstName" placeholder="First name" />
+          <Input onChange={handleChange} value={newPatient.lastName} name="lastName" placeholder="Last name" />
+          <Input onChange={handleChange} value={newPatient.email} name="email" placeholder="Email" type="email" />
+          <Input
+            onChange={handleChange}
+            value={newPatient.password}
+            name="password"
+            type="password"
+            placeholder="Password"
+          />
+        </div>
+      </Modal>
+      <Modal
+        title="Patient Details"
+        visible={detailsModal}
+        onCancel={() => setDetailsModal(false)}
+        footer={[
+          <Button key="back" onClick={() => setDetailsModal(false)}>
+            Close
+          </Button>,
+        ]}
+      >
+        {/* Patient Details will be here */}
+        Patient Details
       </Modal>
     </main>
   );

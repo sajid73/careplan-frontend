@@ -1,3 +1,4 @@
+import { Button, Input, Modal } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import { addTeamMember, getAllTeamMember, updateTeamMember } from "../../../api";
@@ -19,25 +20,53 @@ const TeamMembers = () => {
   }, []);
   const isAdmin = user.role === "administrator";
 
-  const addMember = async () => {
-    // const member: User = {
-    //   firstName: "Ishtiak",
-    //   lastName: "Ahmed",
-    //   password: "helloworld",
-    //   role: "management",
-    //   permissions: ["team-member"],
-    //   email: "test@ishtiak.com",
-    // };
-    // const addRes = await addTeamMember(member);
-    // console.log(addRes);
+  const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [newMember, SetNewMember] = useState<IUser>({});
+  const showModal = () => {
+    setVisible(true);
+  };
+  const handleChange = (e: any) => {
+    const updates = { ...newMember, [e.target.name]: e.target.value };
+    SetNewMember(updates);
+  };
+  const validateForm = () => {
+    const { firstName, lastName, email, password } = newMember;
+    if (firstName && lastName && email && password) {
+      console.log("valid first name");
+    }
+    return true;
+  };
+  const handleAddMember = async () => {
+    const isValid = validateForm();
+    if (!isValid) {
+      alert("Please fill all the information");
+      return;
+    }
+    setLoading(true);
+
+    const addResponse = await addTeamMember(newMember);
+    if (addResponse) {
+      setVisible(false);
+      setLoading(false);
+      SetNewMember({});
+      return;
+    }
+    setLoading(false);
+    alert("Failed to add patient. Please try again.");
+  };
+
+  const handleCancel = () => {
+    console.log("Clicked cancel button");
+    setVisible(false);
   };
 
   return (
     <div>
       <h2>Teams: {members.length}</h2>
       {isAdmin && (
-        <h3 className={styles.addmember}>
-          <FaPlusCircle onClick={addMember} /> Add New Team Member
+        <h3 className={styles.addmember} onClick={showModal}>
+          <FaPlusCircle /> Add New Team Member
         </h3>
       )}
       <table className={styles.teamTable}>
@@ -52,6 +81,34 @@ const TeamMembers = () => {
           ))}
         </tbody>
       </table>
+      <Modal
+        title="Add Team member"
+        visible={visible}
+        onOk={handleAddMember}
+        confirmLoading={loading}
+        onCancel={handleCancel}
+        footer={[
+          <Button key="back" onClick={handleCancel}>
+            Cancel
+          </Button>,
+          <Button key="submit" type="primary" loading={loading} onClick={handleAddMember}>
+            Add Member
+          </Button>,
+        ]}
+      >
+        <div className="form">
+          <Input onChange={handleChange} value={newMember.firstName} name="firstName" placeholder="First name" />
+          <Input onChange={handleChange} value={newMember.lastName} name="lastName" placeholder="Last name" />
+          <Input onChange={handleChange} value={newMember.email} name="email" placeholder="Email" type="email" />
+          <Input
+            onChange={handleChange}
+            value={newMember.password}
+            name="password"
+            type="password"
+            placeholder="Password"
+          />
+        </div>
+      </Modal>
     </div>
   );
 };
