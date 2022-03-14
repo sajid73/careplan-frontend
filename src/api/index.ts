@@ -1,8 +1,8 @@
 import axios from "axios";
 import { IUser } from "../types";
 
-// const base = "http://localhost:3005";
-const base = "https://secret-mesa-25481.herokuapp.com";
+const base = "http://localhost:3305";
+// const base = "https://secret-mesa-25481.herokuapp.com";
 
 export const getUsers = async () => {
   try {
@@ -141,5 +141,36 @@ export const logoutUserApi = async () => {
     return res;
   } catch ({ message }) {
     console.log(message);
+  }
+};
+
+export const changePassword = async (value: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/users/update-password`, value, {
+      headers,
+    });
+    return res.status;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
+export const updateUser = async (user: IUser) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    console.log(user);
+    const res = await axios.patch(`${base}/users/update`, user, {
+      headers,
+    });
+    return res.status;
+  } catch (error) {
+    console.log(error);
+    return error;
   }
 };
