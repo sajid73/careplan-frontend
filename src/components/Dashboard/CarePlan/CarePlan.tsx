@@ -1,7 +1,7 @@
+import { Modal } from "antd";
 import { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { CarePlanBuilder } from "../../CarePlanBuilder";
-import { Modal } from "../../Modal";
 import { CareItem } from "./CareItem";
 
 const demoPlan = [
@@ -12,9 +12,15 @@ const demoPlan = [
 
 export const CarePlan = () => {
   const [openModal, setOpenModal] = useState(false);
+  const openBuilder = () => {
+    setOpenModal(true);
+  };
   return (
     <main>
-      <h3 style={{ marginLeft: "10%" }}>
+      <h3
+        style={{ marginLeft: "10%", cursor: "pointer" }}
+        onClick={openBuilder}
+      >
         <FaPlusCircle /> Add Fee Schedule
       </h3>
       <h2>Care Plan builder</h2>
@@ -25,11 +31,23 @@ export const CarePlan = () => {
           <span>Stage of care</span>
         </div>
         {demoPlan.map((plan) => (
-          <CareItem onOpen={() => setOpenModal(true)} item={plan} key={plan.name} />
+          <CareItem
+            onOpen={() => setOpenModal(true)}
+            item={plan}
+            key={plan.name}
+          />
         ))}
       </div>
       {openModal && (
-        <Modal onClose={() => setOpenModal(false)}>
+        <Modal
+          title="Add Team member"
+          visible={openModal}
+          // onOk={handleAddMember}
+          // confirmLoading={loading}
+          onCancel={() => setOpenModal(false)}
+          width={1200}
+          footer={null}
+        >
           <CarePlanBuilder />
         </Modal>
       )}
