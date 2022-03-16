@@ -1,6 +1,7 @@
+import { Modal } from "antd";
 import { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
-import { CarePlanBuilder } from "../../CarePlanBuilder";
+import { CarePlanBuilder } from "./CarePlanBuilder";
 import { CareItem } from "./CareItem";
 
 const demoPlan = [
@@ -10,11 +11,10 @@ const demoPlan = [
 ];
 
 export const CarePlan = () => {
+
   return (
     <main>
-      <h3 style={{ marginLeft: "10%" }}>
-        <FaPlusCircle /> Add Fee Schedule
-      </h3>
+      <CarePlanBuilder />
       <h2>Care Plan builder</h2>
       <div className="care_list">
         <div>
@@ -23,7 +23,11 @@ export const CarePlan = () => {
           <span>Stage of care</span>
         </div>
         {demoPlan.map((plan) => (
-          <CareItem onOpen={null} item={plan} key={plan.name} />
+          <CareItem
+            onOpen={null}
+            item={plan}
+            key={plan.name}
+          />
         ))}
       </div>
     </main>

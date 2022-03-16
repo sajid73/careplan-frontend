@@ -1,4 +1,4 @@
-import { Button, Input, Modal } from "antd";
+import { Button, Input, Modal, Skeleton } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { addTeamMember, getAllTeamMember } from "../../../api";
@@ -65,24 +65,29 @@ const TeamMembers = () => {
 
   return (
     <div>
-      <h2>Teams: {members.length}</h2>
+      <h2>Total members: {members.length}</h2>
       {isAdmin && (
         <Button type="primary" className={styles.addmember} onClick={showModal}>
-          <FaPlusCircle /> Add New Team Member
+          <FaPlusCircle /> Add Team Member
         </Button>
       )}
-      <table className={styles.teamTable}>
-        <thead>
-          <th>Team Member Name</th>
-          <th>Email</th>
-          <th>Permissions</th>
-        </thead>
-        <tbody>
-          {members.map((member) => (
-            <MemberRow key={member._id} member={member} />
-          ))}
-        </tbody>
-      </table>
+      {members.length !== 0 ? (
+        <table className={styles.teamTable}>
+          <thead>
+            <th></th>
+            <th>Team Member Name</th>
+            <th>Email</th>
+            <th>Permissions</th>
+          </thead>
+          <tbody>
+            {members.map((member) => (
+              <MemberRow key={member._id} member={member} />
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <Skeleton active />
+      )}
       <Modal
         title="Add Team member"
         visible={visible}

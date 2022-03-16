@@ -1,6 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
 import { refreshUser } from "../api";
-import { users } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
@@ -14,7 +13,7 @@ export const AppContextProvider = ({ children }: any) => {
 
   const getUser = async (refresh: string) => {
     const userRes = await refreshUser(refresh);
-    console.log(userRes);
+    // console.log(userRes);
     setUser(userRes);
     setLoading(false);
   };
