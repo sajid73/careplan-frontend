@@ -31,6 +31,7 @@ export const Pagination = (props: Props) => {
   const handlePerPage = (e: any) => {
     console.log(e.target.value);
     setItemPerPage(e.target.value);
+    setCurrentPage(1);
   };
 
   const gotoPrev = () => {

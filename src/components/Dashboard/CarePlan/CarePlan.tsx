@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { CarePlanBuilder } from "../../CarePlanBuilder";
-import { Modal } from "../../Modal";
 import { CareItem } from "./CareItem";
 
 const demoPlan = [
@@ -11,7 +10,6 @@ const demoPlan = [
 ];
 
 export const CarePlan = () => {
-  const [openModal, setOpenModal] = useState(false);
   return (
     <main>
       <h3 style={{ marginLeft: "10%" }}>
@@ -25,14 +23,9 @@ export const CarePlan = () => {
           <span>Stage of care</span>
         </div>
         {demoPlan.map((plan) => (
-          <CareItem onOpen={() => setOpenModal(true)} item={plan} key={plan.name} />
+          <CareItem onOpen={null} item={plan} key={plan.name} />
         ))}
       </div>
-      {openModal && (
-        <Modal onClose={() => setOpenModal(false)}>
-          <CarePlanBuilder />
-        </Modal>
-      )}
     </main>
   );
 };

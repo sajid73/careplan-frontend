@@ -13,4 +13,5 @@
   [ ] Add Care plan form modal
   [ ] Clone Care Plan
   [ ] Show Success/failed alert for updating data
-  [ ] Update data after adding
+  [x] Update data after adding
+  [ ] Mobile layout

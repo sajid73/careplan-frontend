@@ -21,7 +21,6 @@ export const MemberRow = ({ member }: Props) => {
   const handleChange = (e: any) => {
     let permissions: string[] = [];
     const { name, checked } = e.target;
-    console.log(name, checked);
     if (checked) permissions = [...(member.permissions || []), name];
     if (!checked) permissions = (member.permissions || []).filter((permission) => permission !== name);
     console.log(permissions, "permissions");

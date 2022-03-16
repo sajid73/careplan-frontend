@@ -22,20 +22,20 @@ const TeamMembers = () => {
 
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [newMember, SetNewMember] = useState<IUser>({});
+  const [newMember, setNewMember] = useState<IUser>({});
   const showModal = () => {
     setVisible(true);
   };
   const handleChange = (e: any) => {
     const updates = { ...newMember, [e.target.name]: e.target.value };
-    SetNewMember(updates);
+    setNewMember(updates);
   };
   const validateForm = () => {
     const { firstName, lastName, email, password } = newMember;
     if (firstName && lastName && email && password) {
-      console.log("valid first name");
+      return true;
     }
-    return true;
+    return false;
   };
   const handleAddMember = async () => {
     const isValid = validateForm();
@@ -46,10 +46,12 @@ const TeamMembers = () => {
     setLoading(true);
 
     const addResponse = await addTeamMember(newMember);
+    console.log(addResponse);
     if (addResponse) {
       setVisible(false);
       setLoading(false);
-      SetNewMember({});
+      setNewMember({});
+      setMembers([...members, addResponse]);
       return;
     }
     setLoading(false);

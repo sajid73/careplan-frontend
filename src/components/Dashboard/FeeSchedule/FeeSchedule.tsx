@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
-import { FaPlusCircle, FaWrench } from "react-icons/fa";
+import { FaWrench } from "react-icons/fa";
 import { getAllSchedule } from "../../../api";
 import { ISchedule } from "../../../types";
-import { Modal } from "../../Modal";
+import { AddSchedule } from "./AddSchedule";
 import styles from "./FeeSchedule.module.scss";
-import NewFeeSchedule from "./NewFeeSchedule";
 
 const FeeSchedule = () => {
   const [schedules, setSchedules] = useState<ISchedule[]>([]);
@@ -17,13 +16,9 @@ const FeeSchedule = () => {
   useEffect(() => {
     getSchedules();
   }, []);
-  const [modal, setModal] = useState(false);
   return (
     <div>
-      <h2>Total Schedules: {schedules.length}</h2>
-      <h3 className={styles.add} onClick={() => setModal(true)}>
-        <FaPlusCircle /> Add Fee Schedule
-      </h3>
+      <AddSchedule />
       <table className={styles.feeScheduleTable}>
         <thead>
           <th>Fee Schedule</th>
@@ -40,11 +35,6 @@ const FeeSchedule = () => {
           ))}
         </tbody>
       </table>
-      {modal && (
-        <Modal onClose={() => setModal(false)}>
-          <NewFeeSchedule />
-        </Modal>
-      )}
     </div>
   );
 };
