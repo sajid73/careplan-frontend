@@ -21,7 +21,7 @@ export const CarePlan = () => {
         style={{ marginLeft: "10%", cursor: "pointer" }}
         onClick={openBuilder}
       >
-        <FaPlusCircle /> Add Fee Schedule
+        <FaPlusCircle /> Add Care Plan
       </h3>
       <h2>Care Plan builder</h2>
       <div className="care_list">
@@ -45,7 +45,7 @@ export const CarePlan = () => {
           // onOk={handleAddMember}
           // confirmLoading={loading}
           onCancel={() => setOpenModal(false)}
-          width={1200}
+          width={1300}
           footer={null}
         >
           <CarePlanBuilder />

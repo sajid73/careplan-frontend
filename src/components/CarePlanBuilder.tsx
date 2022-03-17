@@ -1,12 +1,12 @@
-import { Button, Col, Input, Radio, Row, Space } from "antd";
+import { Button, Col, Form, Input, Radio, Row, Select, Space } from "antd";
 import React, { useContext, useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../states/app.context";
+import { ICareplan } from "../types";
 
 export const CarePlanBuilder = () => {
-  const [editName, setEditName] = useState(false);
-  const [builderInfo, setBuilderInfo] = useState({});
+  const [builderInfo, setBuilderInfo] = useState<ICareplan>();
   const { user } = useContext(AppContext);
   const navigate = useNavigate();
   const hasPermission = user?.permissions?.includes("care-plan");
@@ -18,23 +18,22 @@ export const CarePlanBuilder = () => {
   }, []);
   const handleChange = (e: any) => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
-    setBuilderInfo(updatedInfo);
-    // console.log(updatedInfo);
+    console.log(updatedInfo);
   };
   const handleBuildSubmit = async () => {
+    console.log(builderInfo);
     console.log("Handleing submit");
   };
   return (
-    <div className="care_plan_builder">
+    <Form className="care_plan_builder" onFinish={handleBuildSubmit}>
       <div className="menu">
         <div>
           <Input
             type="text"
             placeholder="Demo Care Plan"
-            readOnly={!editName}
             name="planName"
             onChange={handleChange}
-            prefix={<FaWrench onClick={() => setEditName(!editName)} />}
+            prefix={<FaWrench />}
           />
         </div>
         <div>
@@ -155,108 +154,94 @@ export const CarePlanBuilder = () => {
           </Col>
         </Row>
         <Row gutter={16}>
-          <Col span={2}>
-            <select placeholder="Stage of Care">
-              <option value="jack">Jack</option>
-              <option value="lucy">Lucy</option>
-              <option value="Yiminghe">yiminghe</option>
-            </select>
-            <Radio.Group>
-              <Space direction="vertical">
-                <Radio value={1}>option A</Radio>
-                <Radio value={2}>option B</Radio>
-                <Radio value={3}>option C</Radio>
-              </Space>
-            </Radio.Group>
-          </Col>
-          <Col>
-            Qty:
-            <Input type="number" className="inputNumber" defaultValue={36} />
-          </Col>
-          <Col span={2}>
-            <select placeholder="Stage of Care">
-              <option value="jack">Jack</option>
-              <option value="lucy">Lucy</option>
-              <option value="Yiminghe">yiminghe</option>
-            </select>
-            <Radio.Group>
-              <Space direction="vertical">
-                <Radio value={1}>option A</Radio>
-                <Radio value={2}>option B</Radio>
-                <Radio value={3}>option C</Radio>
-              </Space>
-            </Radio.Group>
-          </Col>
-          <Col>
-            Qty:
-            <Input
-              type="number"
-              name="adjustmentsqty"
-              className="inputNumber"
-              defaultValue={36}
-            />
-          </Col>
-          <Col span={2}>
-            <select placeholder="Stage of Care">
-              <option value="jack">Jack</option>
-              <option value="lucy">Lucy</option>
-              <option value="Yiminghe">yiminghe</option>
-            </select>
-            <Radio.Group>
-              <Space direction="vertical">
-                <Radio value={1}>option A</Radio>
-                <Radio value={2}>option B</Radio>
-                <Radio value={3}>option C</Radio>
-              </Space>
-            </Radio.Group>
-          </Col>
-          <Col>
-            Qty:
-            <Input type="number" className="inputNumber" defaultValue={36} />
-          </Col>
-          <Col span={2}>
-            <select placeholder="Stage of Care">
-              <option value="jack">Jack</option>
-              <option value="lucy">Lucy</option>
-              <option value="Yiminghe">yiminghe</option>
-            </select>
-            <Radio.Group>
-              <Space direction="vertical">
-                <Radio value={1}>option A</Radio>
-                <Radio value={2}>option B</Radio>
-                <Radio value={3}>option C</Radio>
-              </Space>
-            </Radio.Group>
-          </Col>
-          <Col>
-            Qty:
-            <Input type="number" className="inputNumber" defaultValue={36} />
-          </Col>
-          <Col span={2}>
-            <select placeholder="Stage of Care">
-              <option value="jack">Jack</option>
-              <option value="lucy">Lucy</option>
-              <option value="Yiminghe">yiminghe</option>
-            </select>
-            <Radio.Group>
-              <Space direction="vertical">
-                <Radio value={1}>option A</Radio>
-                <Radio value={2}>option B</Radio>
-                <Radio value={3}>option C</Radio>
-              </Space>
-            </Radio.Group>
-          </Col>
-          <Col>
-            Qty:
-            <Input type="number" className="inputNumber" defaultValue={36} />
-          </Col>
+          <Space size={"small"}>
+            <Col>
+              <Select defaultValue={"adjustment"} onChange={handleChange}>
+                <Select.Option value="adjustment">Adjustment</Select.Option>
+                <Select.Option value="lucy">Lucy</Select.Option>
+                <Select.Option value="Yiminghe">yiminghe</Select.Option>
+              </Select>
+              <Radio.Group defaultValue={"98940"}>
+                <Radio value={"98940"}>98940</Radio>
+                <Radio value={"98941"}>98941</Radio>
+                <Radio value={"98942"}>98942</Radio>
+              </Radio.Group>
+            </Col>
+            <Col>
+              Qty: <br />
+              <Input type="number" className="inputNumber" defaultValue={36} />
+            </Col>
+            <Col>
+              <Select defaultValue={"exam"} onChange={handleChange}>
+                <Select.Option value="exam">Exams</Select.Option>
+                <Select.Option value="lucy">Lucy</Select.Option>
+                <Select.Option value="Yiminghe">yiminghe</Select.Option>
+              </Select>
+              <Radio.Group defaultValue={"99212"}>
+                <Radio value={"99212"}>99212</Radio>
+                <Radio value={"99213"}>99213</Radio>
+                <Radio value={"99214"}>99214</Radio>
+                <Radio value={"99215"}>99215</Radio>
+              </Radio.Group>
+            </Col>
+            <Col>
+              Qty: <br />
+              <Input type="number" className="inputNumber" defaultValue={36} />
+            </Col>
+            <Col>
+              <Select defaultValue={"x-rays"} onChange={handleChange}>
+                <Select.Option value="x-rays">X-rays</Select.Option>
+                <Select.Option value="lucy">Lucy</Select.Option>
+                <Select.Option value="Yiminghe">yiminghe</Select.Option>
+              </Select>
+              <Radio.Group defaultValue={"98940"}>
+                <Radio value={"98940"}>98940</Radio>
+                <Radio value={"98941"}>98941</Radio>
+                <Radio value={"98942"}>98942</Radio>
+              </Radio.Group>
+            </Col>
+            <Col>
+              Qty: <br />
+              <Input type="number" className="inputNumber" defaultValue={36} />
+            </Col>
+            <Col>
+              <Select defaultValue={"adjustment"} onChange={handleChange}>
+                <Select.Option value="adjustment">Adjustment</Select.Option>
+                <Select.Option value="lucy">Lucy</Select.Option>
+                <Select.Option value="Yiminghe">yiminghe</Select.Option>
+              </Select>
+              <Radio.Group defaultValue={"98940"}>
+                <Radio value={"98940"}>98940</Radio>
+                <Radio value={"98941"}>98941</Radio>
+                <Radio value={"98942"}>98942</Radio>
+              </Radio.Group>
+            </Col>
+            <Col>
+              Qty: <br />
+              <Input type="number" className="inputNumber" defaultValue={36} />
+            </Col>
+            <Col>
+              <Select defaultValue={"adjustment"} onChange={handleChange}>
+                <Select.Option value="adjustment">Adjustment</Select.Option>
+                <Select.Option value="lucy">Lucy</Select.Option>
+                <Select.Option value="Yiminghe">yiminghe</Select.Option>
+              </Select>
+              <Radio.Group defaultValue={"98940"}>
+                <Radio value={"98940"}>98940</Radio>
+                <Radio value={"98941"}>98941</Radio>
+                <Radio value={"98942"}>98942</Radio>
+              </Radio.Group>
+            </Col>
+            <Col>
+              Qty: <br />
+              <Input type="number" className="inputNumber" defaultValue={36} />
+            </Col>
+          </Space>
         </Row>
       </div>
       <div>
-        <Button type="primary" onClick={handleBuildSubmit}>
-          Save
-        </Button>
+        <Button type="primary">Save</Button>
       </div>
-    </div>
+    </Form>
   );
 };
