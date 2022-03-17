@@ -165,7 +165,6 @@ export const updateUser = async (user: IUser) => {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    console.log(user);
     const res = await axios.patch(`${base}/users/update`, user, {
       headers,
     });
@@ -205,6 +204,18 @@ export const updateFeeSchedule = async (schedule: ISchedule) => {
     });
     console.log(res);
     return res.data.schedule;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+export const deleteMember = async (tid: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/team-member/${tid}`, { headers });
+    return res;
   } catch ({ message }) {
     console.log(message);
   }

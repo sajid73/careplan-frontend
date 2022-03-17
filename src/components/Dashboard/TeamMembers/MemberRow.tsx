@@ -1,22 +1,25 @@
-import { Button } from "antd";
+import DeleteOutlined from "@ant-design/icons/DeleteOutlined";
+import { Button, message } from "antd";
 import React, { useContext } from "react";
-import { FaWrench } from "react-icons/fa";
-import { updateTeamMember } from "../../../api";
+import { deleteMember, updateTeamMember } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import { IUser } from "../../../types";
-import DeleteOutlined from "@ant-design/icons/DeleteOutlined";
-
 import styles from "./TeamMembers.module.scss";
 
 type Props = {
   member: IUser;
+  setprocess: any;
+  getTeam: any;
 };
 
-export const MemberRow = ({ member }: Props) => {
+export const MemberRow = ({ member, setprocess, getTeam }: Props) => {
   const { user } = useContext(AppContext);
   const isAdmin = user.role === "administrator";
   const updateMember = async (data: any) => {
+    setprocess(true);
     const updateRes = await updateTeamMember(member._id || "", data);
+    setprocess(false);
+    getTeam();
     console.log(updateRes);
   };
 
@@ -24,15 +27,38 @@ export const MemberRow = ({ member }: Props) => {
     let permissions: string[] = [];
     const { name, checked } = e.target;
     if (checked) permissions = [...(member.permissions || []), name];
-    if (!checked) permissions = (member.permissions || []).filter((permission) => permission !== name);
+    if (!checked)
+      permissions = (member.permissions || []).filter(
+        (permission) => permission !== name
+      );
     console.log(permissions, "permissions");
     updateMember({ permissions });
+  };
+
+  const handleDelete = async () => {
+    setprocess(true);
+    const res = await deleteMember(member._id);
+    if (!res) {
+      message.error("Something wrong!");
+      setprocess(false);
+      return;
+    }
+    message.success("Member deleted successful!");
+    setprocess(false);
+    getTeam();
   };
 
   return (
     <tr>
       <td>
-        <Button type="primary" danger size="small" icon={<DeleteOutlined />}></Button>
+        <Button
+          onClick={handleDelete}
+          disabled={!isAdmin}
+          type="primary"
+          danger
+          size="small"
+          icon={<DeleteOutlined />}
+        ></Button>
       </td>
       <td>
         {/* {isAdmin && <FaWrench />} */}
