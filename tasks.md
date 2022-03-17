@@ -16,3 +16,6 @@
   [x] Update data after adding
   [ ] Mobile layout
   [ ] Fix patient list table style
+  [ ] Patient add insurance
+  [ ] Patient select / add care plan
+  [ ] Previous care plan list
