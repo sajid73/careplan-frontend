@@ -47,8 +47,8 @@ export interface IInsurance {
   family_deductable_Met?: number;
   start_meeting_deductable?: string;
   benefitsBase?: {
-    type: "Calendar" | "Benefit";
-    date: Date;
+    type?: "Calendar" | "Benefit";
+    date?: Date;
   };
   visits_allowed?: number;
   visits_used?: number;
@@ -57,7 +57,7 @@ export interface IInsurance {
   visit_co_pay?: number;
   exam_co_pay?: number;
   co_insurance?: string;
-  x_ray_coverage?: boolean;
+  x_ray_coverage?: "yes" | "no" | "n/a";
   x_ray_percent_coverage?: number;
   x_rays_subject_to_deductable?: boolean;
 }

@@ -11,13 +11,27 @@ const NewInsurance = () => {
   };
 
   const handleBenefitsType = (e: any) => {
-    console.log(e);
+    console.log(e.target.value);
+    setEdited({
+      ...edited,
+      benefitsBase: { type: "Benefit", date: new Date() },
+    });
+    if (e.target.value === "Calendar") {
+      setEdited({
+        ...edited,
+        benefitsBase: {
+          type: "Calendar",
+          date: new Date(new Date().getFullYear(), 0, 1),
+        },
+      });
+    }
   };
 
   const handleBenefitsDate = (e: any) => {
-    console.log(e);
+    console.log(e.target.value);
   };
   const updateInsurance = () => {
+    console.log(edited);
     console.log("updating insurance..");
   };
   return (
@@ -29,7 +43,7 @@ const NewInsurance = () => {
               <label htmlFor="companyName">Insurance Company</label>
             </td>
             <td>
-              <input
+              <Input
                 type="text"
                 name="company"
                 defaultValue={insurance.company}
@@ -43,7 +57,7 @@ const NewInsurance = () => {
               <label htmlFor="effectiveDate">Effective Date</label>
             </td>
             <td>
-              <input
+              <Input
                 type="date"
                 placeholder={insurance.effective_date?.toDateString()}
                 onChange={handleChange}
@@ -57,7 +71,7 @@ const NewInsurance = () => {
               <label htmlFor="expirationDate">Expiration Date</label>
             </td>
             <td>
-              <input
+              <Input
                 type="date"
                 placeholder={insurance.expiration_date?.toDateString()}
                 onChange={handleChange}
@@ -73,7 +87,7 @@ const NewInsurance = () => {
               </label>
             </td>
             <td>
-              <input
+              <Input
                 type="text"
                 name="individual_deductable"
                 onChange={handleChange}
@@ -89,7 +103,7 @@ const NewInsurance = () => {
               </label>
             </td>
             <td>
-              <input
+              <Input
                 type="text"
                 defaultValue={insurance.individual_deductable_Met}
                 onChange={handleChange}
@@ -103,7 +117,7 @@ const NewInsurance = () => {
               <label htmlFor="familyDeductable">Family Deductable</label>
             </td>
             <td>
-              <input
+              <Input
                 type="text"
                 defaultValue={insurance.family_deductable}
                 onChange={handleChange}
@@ -117,7 +131,7 @@ const NewInsurance = () => {
               <label htmlFor="familyDeductableMet">Family Deductable Met</label>
             </td>
             <td>
-              <input
+              <Input
                 type="text"
                 onChange={handleChange}
                 defaultValue={insurance.family_deductable_Met}
@@ -138,8 +152,8 @@ const NewInsurance = () => {
                 defaultValue={insurance.start_meeting_deductable}
                 id="start_meeting_deductable"
               >
-                <option value="Yes">Yes</option>
-                <option value="No">No</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
                 <option value="n/a">Not applicable</option>
               </select>
             </td>
@@ -152,65 +166,113 @@ const NewInsurance = () => {
               <select
                 name="benefitsBaase"
                 onChange={handleBenefitsType}
-                defaultValue={insurance?.benefitsBase?.type}
+                defaultValue={edited?.benefitsBase?.type}
                 id="optionsForBenefits"
               >
                 <option value="Benefit">Benefit Year</option>
                 <option value="Calendar">Calendar Year</option>
-                {insurance?.benefitsBase?.type === "Benefit" && (
-                  <Input
-                    onChange={handleBenefitsDate}
-                    placeholder={insurance.benefitsBase.date.toDateString()}
-                    type="date"
-                  />
-                )}
               </select>
+              {edited?.benefitsBase?.type === "Benefit" && (
+                <Input
+                  onChange={handleBenefitsDate}
+                  placeholder={
+                    edited?.benefitsBase?.date?.toDateString() ||
+                    new Date().toDateString()
+                  }
+                  type="date"
+                />
+              )}
             </td>
           </tr>
           <tr>
             <td>Number of Visits allowed</td>
             <td>
-              <input type="number" name="allowedVisits" id="allowedVisits" />
+              <Input
+                type="number"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.visits_allowed}
+                name="visits_allowed"
+                id="visits_allowed"
+              />
             </td>
           </tr>
           <tr>
             <td>Number of Visits used</td>
             <td>
-              <input type="number" name="usedVisits" id="usedVisits" />
+              <Input
+                type="number"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.visits_used}
+                name="visits_used"
+                id="visits_used"
+              />
             </td>
           </tr>
           <tr>
             <td>Allowed Percentage</td>
             <td>
-              <input
+              <Input
                 type="number"
-                name="allowedpercentage"
-                id="allowedpercentage"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.allowed_percentage}
+                name="allowed_percentage"
+                id="allowed_percentage"
               />
             </td>
           </tr>
           <tr>
             <td>Amount Max per visit</td>
             <td>
-              <input type="number" name="maxPerVisit" id="maxPerVisit" />
+              <Input
+                type="number"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.amount_max_per_visit}
+                name="amount_max_per_visit"
+                id="amount_max_per_visit"
+              />
             </td>
           </tr>
           <tr>
             <td>Visit Co Pay</td>
             <td>
-              <input type="number" name="visitCoPay" id="visitCoPay" />
+              <Input
+                type="number"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.visit_co_pay}
+                name="visit_co_pay"
+                id="visit_co_pay"
+              />
             </td>
           </tr>
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <input type="number" name="examCoPay" id="examCoPay" />
+              <Input
+                type="number"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.exam_co_pay}
+                name="exam_co_pay"
+                id="exam_co_pay"
+              />
             </td>
           </tr>
           <tr>
             <td>Co - Insurance</td>
             <td>
-              <input type="text" name="coInsurance" id="coInsurance" />
+              <Input
+                type="number"
+                min={0}
+                onChange={handleChange}
+                defaultValue={edited?.co_insurance}
+                name="co_insurance"
+                id="co_insurance"
+              />
             </td>
           </tr>
           <tr>
@@ -218,19 +280,32 @@ const NewInsurance = () => {
               <label htmlFor="xrayCoverage">X-ray coverage</label>
             </td>
             <td>
-              <select name="x_ray_Coverage" id="xrayCoverage">
+              <select
+                name="x_ray_coverage"
+                onChange={handleChange}
+                defaultValue={edited?.x_ray_coverage}
+                id="xrayCoverage"
+              >
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
-                <option value="notApplicable">Not Applicable</option>
+                <option value="n/a">Not Applicable</option>
               </select>
             </td>
           </tr>
-          <tr>
-            <td>X-ray Percent coverage</td>
-            <td>
-              <input type="number" name="xrayPercentage" id="xrayPercentage" />
-            </td>
-          </tr>
+          {edited?.x_ray_coverage === "yes" && (
+            <tr>
+              <td>X-ray Percent coverage</td>
+              <td>
+                <Input
+                  min={0}
+                  defaultValue={edited?.x_ray_percent_coverage}
+                  type="number"
+                  name="x_ray_percent_coverage"
+                  id="x_ray_percent_coverage"
+                />
+              </td>
+            </tr>
+          )}
           <tr>
             <td>
               <label htmlFor="xrayDeductable">
