@@ -1,9 +1,14 @@
 import { Button, Checkbox, Input, Modal } from "antd";
 import React, { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
+import { addFeeSchedule } from "../../../api";
 import { ISchedule, IUser } from "../../../types";
 
-export const AddSchedule = () => {
+type IProps = {
+  setSchedules: any;
+};
+
+export const AddSchedule = ({ setSchedules }: IProps) => {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [newSchedule, setNewSchedule] = useState<ISchedule>({});
@@ -15,13 +20,13 @@ export const AddSchedule = () => {
     setNewSchedule(updates);
   };
   const toggleAllow = (e: any) => {
-  const { name, checked } = e.target;
-  if (checked) {
-    setNewSchedule({...newSchedule, [name]: true})
-  }
-  if(!checked){
-    setNewSchedule({ ...newSchedule, [name]: false })
-  }
+    const { name, checked } = e.target;
+    if (checked) {
+      setNewSchedule({ ...newSchedule, [name]: true });
+    }
+    if (!checked) {
+      setNewSchedule({ ...newSchedule, [name]: false });
+    }
   };
   const validateForm = () => {
     const { scheduleName, code, description, category, amount } = newSchedule;
@@ -30,7 +35,7 @@ export const AddSchedule = () => {
     }
     return true;
   };
-  const handleAddMember = async () => {
+  const handleAddSchedule = async () => {
     const isValid = validateForm();
     if (!isValid) {
       alert("Please fill all the information");
@@ -38,15 +43,15 @@ export const AddSchedule = () => {
     }
     setLoading(true);
 
-    // const addResponse = await addTeamMember(newMember);
-    // console.log(addResponse);
-    // if (addResponse) {
-    //   setVisible(false);
-    //   setLoading(false);
-    //   setNewMember({});
-    //   setMembers([...members, addResponse]);
-    //   return;
-    // }
+    const addResponse = await addFeeSchedule(newSchedule);
+    console.log(addResponse);
+    if (addResponse) {
+      setVisible(false);
+      setLoading(false);
+      setNewSchedule({});
+      setSchedules((schedules: ISchedule[]) => [...schedules, addResponse]);
+      return;
+    }
     setLoading(false);
     alert("Failed to add patient. Please try again.");
   };
@@ -57,20 +62,20 @@ export const AddSchedule = () => {
   };
   return (
     <div>
-      <Button type="primary" onClick={showModal}>
+      <Button type="primary" className="addmember" onClick={showModal}>
         <FaPlusCircle /> Add Schedule
       </Button>
       <Modal
         title="Add New Schedule"
         visible={visible}
-        onOk={handleAddMember}
+        onOk={handleAddSchedule}
         confirmLoading={loading}
         onCancel={handleCancel}
         footer={[
           <Button key="back" onClick={handleCancel}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" loading={loading} onClick={handleAddMember}>
+          <Button key="submit" type="primary" loading={loading} onClick={handleAddSchedule}>
             Add Schedule
           </Button>,
         ]}
@@ -90,12 +95,26 @@ export const AddSchedule = () => {
             placeholder="Category"
             type="text"
           />
-          <Input onChange={handleChange} value={newSchedule.amount} name="amount" type="number" placeholder="amount" />
-          <Input onChange={handleChange} value={newSchedule.code} name="code" type="number" placeholder="Code" />
+          <Input
+            onChange={handleChange}
+            value={newSchedule.amount}
+            name="amount"
+            min={0}
+            type="number"
+            placeholder="amount"
+          />
+          <Input
+            onChange={handleChange}
+            value={newSchedule.code}
+            name="code"
+            min={0}
+            type="number"
+            placeholder="Code"
+          />
           <Input
             onChange={handleChange}
             value={newSchedule.caseType}
-            name="casetype"
+            name="caseType"
             placeholder="Case type"
             type="text"
           />
@@ -104,9 +123,11 @@ export const AddSchedule = () => {
             value={newSchedule.discount}
             name="discount"
             type="number"
+            min={0}
             aria-label="Discount"
+            placeholder="Discount"
           />
-          <Checkbox onChange={toggleAllow} checked={newSchedule.disallow}>
+          <Checkbox onChange={toggleAllow} name="disallow" checked={newSchedule.disallow}>
             Disallow
           </Checkbox>
           <br />

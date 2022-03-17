@@ -1,5 +1,5 @@
 import axios from "axios";
-import { IUser } from "../types";
+import { IUser, ISchedule } from "../types";
 
 // const base = "http://localhost:3305";
 const base = "https://secret-mesa-25481.herokuapp.com";
@@ -173,5 +173,19 @@ export const updateUser = async (user: IUser) => {
   } catch (error) {
     console.log(error);
     return error;
+  }
+};
+
+export const addFeeSchedule = async (schedule: ISchedule) => {
+  console.log("adding schedule..");
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/fee-schedule`, schedule, { headers });
+    console.log(res);
+    return res.data.schedule;
+  } catch ({ message }) {
+    console.log(message);
   }
 };

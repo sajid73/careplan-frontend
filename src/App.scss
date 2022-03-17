@@ -189,5 +189,14 @@ a:visited {
   max-width: 1200px;
   margin: auto;
   width: 90%;
-  // border: 1px solid red;
+}
+.addmember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2rem 0;
+}
+
+table td, table th {
+  padding: 5px .5rem;
 }

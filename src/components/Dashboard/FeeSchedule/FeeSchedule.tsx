@@ -18,10 +18,13 @@ const FeeSchedule = () => {
   }, []);
   return (
     <div>
-      <AddSchedule />
+      <h2>Total Schedule: {schedules.length}</h2>
+      <AddSchedule setSchedules={setSchedules} />
       <table className={styles.feeScheduleTable}>
         <thead>
-          <th>Fee Schedule</th>
+          <th>Fee Schedule Name</th>
+          <th>Description</th>
+          <th>Amount</th>
           <th>Case Type</th>
         </thead>
         <tbody>
@@ -30,6 +33,8 @@ const FeeSchedule = () => {
               <td>
                 <FaWrench /> {item.scheduleName}
               </td>
+              <td>{item.description} </td>
+              <td>$ {item.amount} </td>
               <td>{item.caseType} </td>
             </tr>
           ))}
