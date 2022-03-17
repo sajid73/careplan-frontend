@@ -183,3 +183,19 @@ a:visited {
 .inputNumber {
   width: 90px;
 }
+
+.care_plan_builder {
+  max-width: 1200px;
+  margin: auto;
+  width: 90%;
+}
+.addmember {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2rem 0;
+}
+
+table td, table th {
+  padding: 5px .5rem;
+}

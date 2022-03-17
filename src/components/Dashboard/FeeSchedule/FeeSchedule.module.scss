@@ -1,6 +1,9 @@
 .feeScheduleTable {
-  text-align: center;
-  min-width: 30%;
+  min-width: 40%;
+  padding-left: 2rem;
+  th, td {
+    padding: 0.5rem;
+  }
 }
 .add {
   margin-left: 10%;

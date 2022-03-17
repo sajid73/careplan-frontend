@@ -22,20 +22,20 @@ const TeamMembers = () => {
 
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [newMember, SetNewMember] = useState<IUser>({});
+  const [newMember, setNewMember] = useState<IUser>({});
   const showModal = () => {
     setVisible(true);
   };
   const handleChange = (e: any) => {
     const updates = { ...newMember, [e.target.name]: e.target.value };
-    SetNewMember(updates);
+    setNewMember(updates);
   };
   const validateForm = () => {
     const { firstName, lastName, email, password } = newMember;
     if (firstName && lastName && email && password) {
-      console.log("valid first name");
+      return true;
     }
-    return true;
+    return false;
   };
   const handleAddMember = async () => {
     const isValid = validateForm();
@@ -46,10 +46,12 @@ const TeamMembers = () => {
     setLoading(true);
 
     const addResponse = await addTeamMember(newMember);
+    console.log(addResponse);
     if (addResponse) {
       setVisible(false);
       setLoading(false);
-      SetNewMember({});
+      setNewMember({});
+      setMembers([...members, addResponse]);
       return;
     }
     setLoading(false);
@@ -63,15 +65,16 @@ const TeamMembers = () => {
 
   return (
     <div>
-      <h2>Teams: {members.length}</h2>
+      <h2>Total members: {members.length}</h2>
       {isAdmin && (
         <Button type="primary" className={styles.addmember} onClick={showModal}>
-          <FaPlusCircle /> Add New Team Member
+          <FaPlusCircle /> Add Team Member
         </Button>
       )}
       {members.length !== 0 ? (
         <table className={styles.teamTable}>
           <thead>
+            <th></th>
             <th>Team Member Name</th>
             <th>Email</th>
             <th>Permissions</th>
@@ -95,36 +98,15 @@ const TeamMembers = () => {
           <Button key="back" onClick={handleCancel}>
             Cancel
           </Button>,
-          <Button
-            key="submit"
-            type="primary"
-            loading={loading}
-            onClick={handleAddMember}
-          >
+          <Button key="submit" type="primary" loading={loading} onClick={handleAddMember}>
             Add Member
           </Button>,
         ]}
       >
         <div className="form">
-          <Input
-            onChange={handleChange}
-            value={newMember.firstName}
-            name="firstName"
-            placeholder="First name"
-          />
-          <Input
-            onChange={handleChange}
-            value={newMember.lastName}
-            name="lastName"
-            placeholder="Last name"
-          />
-          <Input
-            onChange={handleChange}
-            value={newMember.email}
-            name="email"
-            placeholder="Email"
-            type="email"
-          />
+          <Input onChange={handleChange} value={newMember.firstName} name="firstName" placeholder="First name" />
+          <Input onChange={handleChange} value={newMember.lastName} name="lastName" placeholder="Last name" />
+          <Input onChange={handleChange} value={newMember.email} name="email" placeholder="Email" type="email" />
           <Input
             onChange={handleChange}
             value={newMember.password}

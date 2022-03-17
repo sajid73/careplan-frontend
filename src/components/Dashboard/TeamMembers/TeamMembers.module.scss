@@ -1,6 +1,5 @@
 .teamTable {
   width: 100%;
-  // text-align: center;
   td {
     label {
       margin: 0 1rem;
@@ -12,6 +11,8 @@
   }
 }
 .addmember {
-  margin: 1rem 0;
-  margin-left: 20%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2rem 0;
 }

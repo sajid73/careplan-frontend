@@ -6,7 +6,6 @@ import { addPatient, getAllPatient } from "../../../api";
 import { IUser } from "../../../types";
 import { Pagination } from "../../Pagination";
 import styles from "./PatientList.module.scss";
-// import { AntTable } from "./Table";
 
 const PatientList = () => {
   const [patients, setPatients] = useState<IUser[]>([]);
@@ -15,6 +14,8 @@ const PatientList = () => {
   const [detailsModal, setDetailsModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [newPatient, setNewPatient] = useState<IUser>({});
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<IUser[]>([]);
   const showModal = () => {
     setVisible(true);
   };
@@ -43,6 +44,7 @@ const PatientList = () => {
       setLoading(false);
       setNewPatient({});
       setPatients([...patients, addResponse]);
+      setFilter([...patients, addResponse]);
       return;
     }
     setLoading(false);
@@ -56,14 +58,35 @@ const PatientList = () => {
 
   const getPatients = async () => {
     const patientsRes = await getAllPatient();
-    if (patientsRes) setPatients(patientsRes);
+    if (patientsRes) {
+      setPatients(patientsRes);
+      setFilter(patientsRes);
+    }
+  };
+
+  const handleSearch = (e: any) => {
+    const q = e.target.value;
+    setQuery(q);
+    if (q) {
+      const filtered = patients.filter(
+        (patient) =>
+          patient.firstName?.toLowerCase().includes(q.toLowerCase()) ||
+          patient.lastName?.toLowerCase().includes(q.toLowerCase()) ||
+          patient.email?.toLowerCase().includes(q.toLowerCase())
+      );
+      setFilter(filtered);
+      return;
+    }
+    setFilter(patients);
   };
   useEffect(() => {
     getPatients();
   }, []);
   const [itemPerPage, setItemPerPage] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPage, setTotalPage] = useState(() => Math.ceil(patients.length / itemPerPage));
+  const [totalPage, setTotalPage] = useState(() =>
+    Math.ceil(patients.length / itemPerPage)
+  );
 
   const getCurrentRange = () => {
     return [itemPerPage * (currentPage - 1), itemPerPage * currentPage];
@@ -77,14 +100,24 @@ const PatientList = () => {
         <div className="sub_menu">
           <div className="search_field">
             <BsSearch />
-            <input type="text" placeholder="search" />
+            <input type="text" onChange={handleSearch} placeholder="search" />
           </div>
           <div className="add_patient">
-            <Button type="primary" style={{ display: "flex", alignItems: "center", gap: "10px" }} onClick={showModal}>
+            <Button
+              type="primary"
+              style={{ display: "flex", alignItems: "center", gap: "10px" }}
+              onClick={showModal}
+            >
               <FaPlusCircle /> Add New Patient
             </Button>
           </div>
-          <h2>Total Patients: {patients.length}</h2>
+          {query ? (
+            <h2>
+              Showing results for {query} ({filter.length})
+            </h2>
+          ) : (
+            <h2>Total Patients: {patients.length}</h2>
+          )}
         </div>
         <table className={styles.patientTable}>
           <thead>
@@ -94,11 +127,15 @@ const PatientList = () => {
             <th>Fee Schedule</th>
           </thead>
           <tbody>
-            {patients.slice(...getCurrentRange()).map((patient) => (
+            {filter.slice(...getCurrentRange()).map((patient) => (
               <tr key={patient._id}>
                 <td>
                   <div>
-                    <FaPlusCircle onClick={() => setDetailsModal(true)} /> {patient.firstName} {patient.lastName}
+                    <FaPlusCircle
+                      style={{ cursor: "pointer" }}
+                      onClick={() => setDetailsModal(true)}
+                    />{" "}
+                    {patient.firstName} {patient.lastName}
                   </div>
                 </td>
                 <td>{patient.currentCarePlan?.planName || "No Care Plan"}</td>
@@ -127,15 +164,36 @@ const PatientList = () => {
           <Button key="back" onClick={handleCancel}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" loading={loading} onClick={handleAddPatient}>
+          <Button
+            key="submit"
+            type="primary"
+            loading={loading}
+            onClick={handleAddPatient}
+          >
             Add Patient
           </Button>,
         ]}
       >
         <div className="form">
-          <Input onChange={handleChange} value={newPatient.firstName} name="firstName" placeholder="First name" />
-          <Input onChange={handleChange} value={newPatient.lastName} name="lastName" placeholder="Last name" />
-          <Input onChange={handleChange} value={newPatient.email} name="email" placeholder="Email" type="email" />
+          <Input
+            onChange={handleChange}
+            value={newPatient.firstName}
+            name="firstName"
+            placeholder="First name"
+          />
+          <Input
+            onChange={handleChange}
+            value={newPatient.lastName}
+            name="lastName"
+            placeholder="Last name"
+          />
+          <Input
+            onChange={handleChange}
+            value={newPatient.email}
+            name="email"
+            placeholder="Email"
+            type="email"
+          />
           <Input
             onChange={handleChange}
             value={newPatient.password}

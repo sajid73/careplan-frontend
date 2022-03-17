@@ -1,17 +1,19 @@
+import { Button } from "antd";
 import React, { useState } from "react";
+import { IInsurance } from "../../types";
 
 const NewInsurance = () => {
-  const [values, setValues] = useState({});
-  const handleChanges = (e: any) => {
-    const updatedValue = { ...values, [e.target.name]: [e.target.value] };
-    setValues(updatedValue);
+  const [insurance, setInsurance] = useState<IInsurance>({} as IInsurance);
+  const [edited, setEdited] = useState<IInsurance>({ ...insurance });
+  const handleChange = (e: any) => {
+    const updated = { ...edited, [e.target.name]: e.target.value };
+    setEdited(updated);
   };
-  const handleInsurance = (e: any) => {
-    console.log(values);
-    e.preventDefault();
+  const updateInsurance = () => {
+    console.log("updating insurance..");
   };
   return (
-    <form onSubmit={handleInsurance}>
+    <form>
       <table>
         <tbody>
           <tr>
@@ -21,9 +23,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="text"
-                name="companyName"
-                id="companyName"
-                onChange={handleChanges}
+                name="company"
+                defaultValue={insurance.company}
+                onChange={handleChange}
+                id="company"
               />
             </td>
           </tr>
@@ -34,9 +37,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="date"
-                name="effectiveDate"
-                id="effectiveDate"
-                onChange={handleChanges}
+                placeholder={insurance.effective_date?.toDateString()}
+                onChange={handleChange}
+                name="effective_date"
+                id="effective_date"
               />
             </td>
           </tr>
@@ -47,9 +51,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="date"
-                name="expirationDate"
+                placeholder={insurance.expiration_date?.toDateString()}
+                onChange={handleChange}
+                name="expiration_date"
                 id="expirationDate"
-                onChange={handleChanges}
               />
             </td>
           </tr>
@@ -62,9 +67,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="text"
-                name="individualDeductable"
+                name="individual_deductable"
+                onChange={handleChange}
+                defaultValue={insurance.individual_deductable}
                 id="individualDeductable"
-                onChange={handleChanges}
               />
             </td>
           </tr>
@@ -77,9 +83,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="text"
-                name="individualDeductableMet"
+                defaultValue={insurance.individual_deductable_Met}
+                onChange={handleChange}
+                name="individual_deductable_Met"
                 id="individualDeductableMet"
-                onChange={handleChanges}
               />
             </td>
           </tr>
@@ -90,9 +97,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="text"
-                name="familyDeductable"
+                defaultValue={insurance.family_deductable}
+                onChange={handleChange}
+                name="family_deductable"
                 id="familyDeductable"
-                onChange={handleChanges}
               />
             </td>
           </tr>
@@ -103,9 +111,10 @@ const NewInsurance = () => {
             <td>
               <input
                 type="text"
-                name="familyDeductableMet"
+                onChange={handleChange}
+                defaultValue={insurance.family_deductable_Met}
+                name="family_deductable_Met"
                 id="familyDeductableMet"
-                onChange={handleChanges}
               />
             </td>
           </tr>
@@ -116,15 +125,12 @@ const NewInsurance = () => {
               </label>
             </td>
             <td>
-              <select
-                name="optionsForDeductable"
-                id="optionsForDeductable"
-                onChange={handleChanges}
-              >
-                <option value="yes">Yes</option>
-                <option value="no">No</option>
-                <option value="notApplicable">Not Applicable</option>
-              </select>
+              <input
+                type="checkbox"
+                defaultChecked={insurance.start_meeting_deductable}
+                name="start_meeting_deductable"
+              />
+              <span>Yes</span>
             </td>
           </tr>
           <tr>
@@ -132,11 +138,7 @@ const NewInsurance = () => {
               <label htmlFor="optionsForBenefits">Benefits based on</label>
             </td>
             <td>
-              <select
-                name="optionsForBenefits"
-                id="optionsForBenefits"
-                onChange={handleChanges}
-              >
+              <select name="optionsForBenefits" id="optionsForBenefits">
                 <option value="benefit">Benefit Year</option>
                 <option value="calendar">Calendar Year</option>
               </select>
@@ -145,23 +147,13 @@ const NewInsurance = () => {
           <tr>
             <td>Number of Visits allowed</td>
             <td>
-              <input
-                type="number"
-                name="allowedVisits"
-                id="allowedVisits"
-                onChange={handleChanges}
-              />
+              <input type="number" name="allowedVisits" id="allowedVisits" />
             </td>
           </tr>
           <tr>
             <td>Number of Visits used</td>
             <td>
-              <input
-                type="number"
-                name="usedVisits"
-                id="usedVisits"
-                onChange={handleChanges}
-              />
+              <input type="number" name="usedVisits" id="usedVisits" />
             </td>
           </tr>
           <tr>
@@ -171,52 +163,31 @@ const NewInsurance = () => {
                 type="number"
                 name="allowedpercentage"
                 id="allowedpercentage"
-                onChange={handleChanges}
               />
             </td>
           </tr>
           <tr>
             <td>Amount Max per visit</td>
             <td>
-              <input
-                type="number"
-                name="maxPerVisit"
-                id="maxPerVisit"
-                onChange={handleChanges}
-              />
+              <input type="number" name="maxPerVisit" id="maxPerVisit" />
             </td>
           </tr>
           <tr>
             <td>Visit Co Pay</td>
             <td>
-              <input
-                type="number"
-                name="visitCoPay"
-                id="visitCoPay"
-                onChange={handleChanges}
-              />
+              <input type="number" name="visitCoPay" id="visitCoPay" />
             </td>
           </tr>
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <input
-                type="number"
-                name="examCoPay"
-                id="examCoPay"
-                onChange={handleChanges}
-              />
+              <input type="number" name="examCoPay" id="examCoPay" />
             </td>
           </tr>
           <tr>
             <td>Co - Insurance</td>
             <td>
-              <input
-                type="text"
-                name="coInsurance"
-                id="coInsurance"
-                onChange={handleChanges}
-              />
+              <input type="text" name="coInsurance" id="coInsurance" />
             </td>
           </tr>
           <tr>
@@ -224,11 +195,7 @@ const NewInsurance = () => {
               <label htmlFor="xrayCoverage">X-ray coverage</label>
             </td>
             <td>
-              <select
-                name="x_ray_Coverage"
-                id="xrayCoverage"
-                onChange={handleChanges}
-              >
+              <select name="x_ray_Coverage" id="xrayCoverage">
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
                 <option value="notApplicable">Not Applicable</option>
@@ -238,12 +205,7 @@ const NewInsurance = () => {
           <tr>
             <td>X-ray Percent coverage</td>
             <td>
-              <input
-                type="number"
-                name="xrayPercentage"
-                id="xrayPercentage"
-                onChange={handleChanges}
-              />
+              <input type="number" name="xrayPercentage" id="xrayPercentage" />
             </td>
           </tr>
           <tr>
@@ -253,11 +215,7 @@ const NewInsurance = () => {
               </label>
             </td>
             <td>
-              <select
-                name="xrayDeductable"
-                id="xrayDeductable"
-                onChange={handleChanges}
-              >
+              <select name="xrayDeductable" id="xrayDeductable">
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>
@@ -266,6 +224,9 @@ const NewInsurance = () => {
         </tbody>
         <input type="submit" value="Submit" />
       </table>
+      <Button type="primary" onClick={updateInsurance}>
+        Update
+      </Button>
     </form>
   );
 };
