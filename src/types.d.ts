@@ -45,7 +45,11 @@ export interface IInsurance {
   individual_deductable_Met?: number;
   family_deductable?: number;
   family_deductable_Met?: number;
-  start_meeting_deductable?: boolean;
+  start_meeting_deductable?: string;
+  benefitsBase?: {
+    type: "Calendar" | "Benefit";
+    date: Date;
+  };
   visits_allowed?: number;
   visits_used?: number;
   allowed_percentage?: number;
