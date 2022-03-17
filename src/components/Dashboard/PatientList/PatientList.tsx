@@ -5,13 +5,13 @@ import { FaPlusCircle } from "react-icons/fa";
 import { addPatient, getAllPatient } from "../../../api";
 import { IUser } from "../../../types";
 import { Pagination } from "../../Pagination";
+import PatientDetails from "./PatientDetails";
 import styles from "./PatientList.module.scss";
 
 const PatientList = () => {
   const [patients, setPatients] = useState<IUser[]>([]);
 
   const [visible, setVisible] = useState(false);
-  const [detailsModal, setDetailsModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [newPatient, setNewPatient] = useState<IUser>({});
   const [query, setQuery] = useState("");
@@ -128,20 +128,7 @@ const PatientList = () => {
           </thead>
           <tbody>
             {filter.slice(...getCurrentRange()).map((patient) => (
-              <tr key={patient._id}>
-                <td>
-                  <div>
-                    <FaPlusCircle
-                      style={{ cursor: "pointer" }}
-                      onClick={() => setDetailsModal(true)}
-                    />{" "}
-                    {patient.firstName} {patient.lastName}
-                  </div>
-                </td>
-                <td>{patient.currentCarePlan?.planName || "No Care Plan"}</td>
-                <td>{patient.cash || "Not Defined"}</td>
-                <td>{patient.schedule?.scheduleName || "Not selected"}</td>
-              </tr>
+              <PatientDetails key={patient._id} patient={patient} />
             ))}
           </tbody>
         </table>
@@ -202,19 +189,6 @@ const PatientList = () => {
             placeholder="Password"
           />
         </div>
-      </Modal>
-      <Modal
-        title="Patient Details"
-        visible={detailsModal}
-        onCancel={() => setDetailsModal(false)}
-        footer={[
-          <Button key="back" onClick={() => setDetailsModal(false)}>
-            Close
-          </Button>,
-        ]}
-      >
-        {/* Patient Details will be here */}
-        Patient Details
       </Modal>
     </main>
   );

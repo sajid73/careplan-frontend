@@ -1,9 +1,10 @@
+import { Skeleton } from "antd";
 import { useEffect, useState } from "react";
-import { FaWrench } from "react-icons/fa";
 import { getAllSchedule } from "../../../api";
 import { ISchedule } from "../../../types";
 import { AddSchedule } from "./AddSchedule";
 import styles from "./FeeSchedule.module.scss";
+import FeeScheduleDetails from "./FeeScheduleDetails";
 
 const FeeSchedule = () => {
   const [schedules, setSchedules] = useState<ISchedule[]>([]);
@@ -20,26 +21,23 @@ const FeeSchedule = () => {
     <div>
       <h2>Total Schedule: {schedules.length}</h2>
       <AddSchedule setSchedules={setSchedules} />
-      <table className={styles.feeScheduleTable}>
-        <thead>
-          <th>Fee Schedule Name</th>
-          <th>Description</th>
-          <th>Amount</th>
-          <th>Case Type</th>
-        </thead>
-        <tbody>
-          {schedules.map((item) => (
-            <tr key={item._id}>
-              <td>
-                <FaWrench /> {item.scheduleName}
-              </td>
-              <td>{item.description} </td>
-              <td>$ {item.amount} </td>
-              <td>{item.caseType} </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {schedules.length !== 0 ? (
+        <table className={styles.feeScheduleTable}>
+          <thead>
+            <th>Fee Schedule Name</th>
+            <th>Description</th>
+            <th>Amount</th>
+            <th>Case Type</th>
+          </thead>
+          <tbody>
+            {schedules.map((item) => (
+              <FeeScheduleDetails key={item._id} item={item} />
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <Skeleton active />
+      )}
     </div>
   );
 };

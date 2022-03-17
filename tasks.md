@@ -5,8 +5,8 @@
 [x] Add fee Schedule Form modal
 [ ] Add Care Plan Modal and api
 [x] Logout api
-[ ] Patient Details Modal -
-[ ] Fee Schedule Edit Modal -
+[x] Patient Details Modal -
+[x] Fee Schedule Edit Modal -
 [x] Search patient
 [ ] Improve Patient table UI
 [ ] Show care plan Table

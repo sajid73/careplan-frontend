@@ -1,4 +1,4 @@
-import { Button } from "antd";
+import { Button, Input } from "antd";
 import React, { useState } from "react";
 import { IInsurance } from "../../types";
 
@@ -8,6 +8,14 @@ const NewInsurance = () => {
   const handleChange = (e: any) => {
     const updated = { ...edited, [e.target.name]: e.target.value };
     setEdited(updated);
+  };
+
+  const handleBenefitsType = (e: any) => {
+    console.log(e);
+  };
+
+  const handleBenefitsDate = (e: any) => {
+    console.log(e);
   };
   const updateInsurance = () => {
     console.log("updating insurance..");
@@ -120,17 +128,20 @@ const NewInsurance = () => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="optionsForDeductable">
+              <label htmlFor="start_meeting_deductable">
                 Do visits start while meeting the deductable
               </label>
             </td>
             <td>
-              <input
-                type="checkbox"
-                defaultChecked={insurance.start_meeting_deductable}
+              <select
                 name="start_meeting_deductable"
-              />
-              <span>Yes</span>
+                defaultValue={insurance.start_meeting_deductable}
+                id="start_meeting_deductable"
+              >
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="n/a">Not applicable</option>
+              </select>
             </td>
           </tr>
           <tr>
@@ -138,9 +149,21 @@ const NewInsurance = () => {
               <label htmlFor="optionsForBenefits">Benefits based on</label>
             </td>
             <td>
-              <select name="optionsForBenefits" id="optionsForBenefits">
-                <option value="benefit">Benefit Year</option>
-                <option value="calendar">Calendar Year</option>
+              <select
+                name="benefitsBaase"
+                onChange={handleBenefitsType}
+                defaultValue={insurance?.benefitsBase?.type}
+                id="optionsForBenefits"
+              >
+                <option value="Benefit">Benefit Year</option>
+                <option value="Calendar">Calendar Year</option>
+                {insurance?.benefitsBase?.type === "Benefit" && (
+                  <Input
+                    onChange={handleBenefitsDate}
+                    placeholder={insurance.benefitsBase.date.toDateString()}
+                    type="date"
+                  />
+                )}
               </select>
             </td>
           </tr>
