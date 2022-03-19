@@ -48,7 +48,21 @@ const index = () => {
   if (loading) return <LoadingScreen />;
   return (
     <Layout>
-      <Sider width={220}>
+      <Sider
+        width={220}
+        style={{
+          backgroundColor: "white",
+          overflow: "auto",
+          height: "100vh",
+          position: "sticky",
+          left: 0,
+          top: 0,
+          bottom: 0,
+        }}
+        breakpoint="sm"
+        collapsedWidth="1rem"
+      >
+        <div className="logo" />
         <Menu selectedKeys={[currentMenu]} mode="inline" theme="light">
           <div className="profile">
             {/* <LaptopOutlined /> */}

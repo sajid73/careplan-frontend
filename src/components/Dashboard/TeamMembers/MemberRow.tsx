@@ -18,9 +18,9 @@ export const MemberRow = ({ member, setprocess, getTeam }: Props) => {
   const updateMember = async (data: any) => {
     setprocess(true);
     const updateRes = await updateTeamMember(member._id || "", data);
-    setprocess(false);
     getTeam();
-    console.log(updateRes);
+    setprocess(false);
+    // console.log(updateRes);
   };
 
   const handleChange = (e: any) => {
@@ -44,8 +44,8 @@ export const MemberRow = ({ member, setprocess, getTeam }: Props) => {
       return;
     }
     message.success("Member deleted successful!");
-    setprocess(false);
     getTeam();
+    setprocess(false);
   };
 
   return (
