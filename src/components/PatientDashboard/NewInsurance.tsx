@@ -4,7 +4,10 @@ import { addPrimaryInsurance } from "../../api";
 import { IInsurance } from "../../types";
 
 const NewInsurance = () => {
-  const [edited, setEdited] = useState<IInsurance>({ x_ray_coverage: "yes" } as IInsurance);
+  const [edited, setEdited] = useState<IInsurance>({
+    x_ray_coverage: "yes",
+    benefitsBase: { type: "Calendar", date: new Date(new Date().getFullYear(), 0, 1) },
+  } as IInsurance);
   const handleChange = (e: any) => {
     const updated = { ...edited, [e.target.name]: e.target.value };
     setEdited(updated);
@@ -83,11 +86,12 @@ const NewInsurance = () => {
             </td>
             <td>
               <Input
-                type="text"
+                type="number"
                 name="individual_deductable"
                 onChange={handleChange}
                 defaultValue={edited.individual_deductable}
                 id="individualDeductable"
+                min={0}
               />
             </td>
           </tr>
@@ -97,7 +101,8 @@ const NewInsurance = () => {
             </td>
             <td>
               <Input
-                type="text"
+                type="number"
+                min={0}
                 defaultValue={edited.individual_deductable_Met}
                 onChange={handleChange}
                 name="individual_deductable_Met"
@@ -111,7 +116,8 @@ const NewInsurance = () => {
             </td>
             <td>
               <Input
-                type="text"
+                type="number"
+                min={0}
                 defaultValue={edited.family_deductable}
                 onChange={handleChange}
                 name="family_deductable"
@@ -125,7 +131,8 @@ const NewInsurance = () => {
             </td>
             <td>
               <Input
-                type="text"
+                type="number"
+                min={0}
                 onChange={handleChange}
                 defaultValue={edited.family_deductable_Met}
                 name="family_deductable_Met"
