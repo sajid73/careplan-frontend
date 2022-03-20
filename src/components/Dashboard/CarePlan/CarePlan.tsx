@@ -10,8 +10,8 @@ const demoPlan = [
 export const CarePlan = () => {
   return (
     <main>
-      <CarePlanBuilder />
       <h2>Care Plan builder</h2>
+      <CarePlanBuilder />
       <div className="care_list">
         <div>
           <span />

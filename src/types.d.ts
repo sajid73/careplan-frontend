@@ -11,26 +11,26 @@ export interface ICareplan {
     oneperweek: number;
     everyperweek: number;
   };
-  adjustments?: {
+  adjustments: {
     code: number;
     qty: number;
   };
-  exams?: {
+  exams: {
     code: number;
     qty: number;
   };
-  xrays?: {
+  xrays: {
     code: number;
     qty: number;
   };
-  therapies?: {
+  therapies: {
     code: number;
     qty: number;
   };
-  addon?: {
+  addon: {
     name: string;
     qty: number;
-  };
+  }[];
   isTemplate?: {
     type: boolean;
     select: false;
@@ -41,25 +41,25 @@ export interface IInsurance {
   company?: string;
   effective_date?: Date;
   expiration_date?: Date;
-  individual_deductable?: number;
-  individual_deductable_Met?: number;
-  family_deductable?: number;
-  family_deductable_Met?: number;
-  start_meeting_deductable?: string;
+  individual_deductable: number;
+  individual_deductable_Met: number;
+  family_deductable: number;
+  family_deductable_Met: number;
+  start_meeting_deductable: string;
   benefitsBase?: {
     type?: "Calendar" | "Benefit";
     date?: Date;
   };
-  visits_allowed?: number;
-  visits_used?: number;
-  allowed_percentage?: number;
-  amount_max_per_visit?: number;
-  visit_co_pay?: number;
-  exam_co_pay?: number;
-  co_insurance?: string;
-  x_ray_coverage?: "yes" | "no" | "n/a";
-  x_ray_percent_coverage?: number;
-  x_rays_subject_to_deductable?: boolean;
+  visits_allowed: number;
+  visits_used: number;
+  allowed_percentage: number;
+  amount_max_per_visit: number | undefined;
+  visit_co_pay: number;
+  exam_co_pay: number;
+  co_insurance?: number | string;
+  x_ray_coverage: "yes" | "no" | "n/a";
+  x_ray_percent_coverage: number | undefined;
+  x_rays_subject_to_deductable?: "yes" | "no";
 }
 
 export interface IUser {

@@ -4,19 +4,27 @@ import { refreshUser } from "../api";
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
   const [user, setUser] = useState<any>({});
+  const [primary, setPrimary] = useState<any>({});
   const [loading, setLoading] = useState(true);
   const context = {
     user,
     setUser,
     loading,
+    primary,
+    setPrimary,
   };
 
   const getUser = async (refresh: string) => {
-    const userRes = await refreshUser(refresh);
+    const { user, primary } = await refreshUser(refresh);
     // console.log(userRes);
-    setUser(userRes);
+    setUser({ ...user, primary });
     setLoading(false);
   };
+
+  useEffect(() => {
+    console.log(primary);
+    console.log(context);
+  }, [primary]);
 
   useEffect(() => {
     const refresh = localStorage.getItem("refresh");

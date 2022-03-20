@@ -19,3 +19,5 @@
 [ ] Patient add insurance
 [ ] Patient select / add care plan
 [ ] Previous care plan list
+[ ] Get insurance with user data
+[ ] Calculate care plan

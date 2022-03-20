@@ -6,7 +6,7 @@ import { AppContext } from "../states/app.context";
 import styles from "./Login.module.scss";
 
 export const Login = () => {
-  const { user, setUser, loading } = useContext(AppContext);
+  const { user, setUser, loading, setPrimary } = useContext(AppContext);
   const navigate = useNavigate();
   const [data, setData] = useState({ email: "", password: "" });
   const handleChange = (e: any) => {
@@ -17,7 +17,9 @@ export const Login = () => {
     e.preventDefault();
     const userRes = await loginUser(data);
     if (userRes) {
-      setUser(userRes);
+      setUser({ ...userRes.user, primary: userRes.primary });
+      console.log(userRes.primary);
+      setPrimary(userRes.primary);
     } else alert("User not found, please register first.");
   };
 

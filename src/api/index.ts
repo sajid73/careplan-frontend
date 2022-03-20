@@ -1,18 +1,9 @@
 import axios from "axios";
-import { ISchedule, IUser } from "../types";
+import { IInsurance, ISchedule, IUser } from "../types";
 
-// const base = "http://localhost:3305";
-const base = "https://secret-mesa-25481.herokuapp.com";
+const base = "http://localhost:3305";
+// const base = "https://secret-mesa-25481.herokuapp.com";
 // const base = "https://dry-wave-62399.herokuapp.com";
-
-export const getUsers = async () => {
-  try {
-    const res = await axios.get("https://jsonplaceholder.typicode.com/users");
-    return res.data;
-  } catch (error) {
-    console.log(error);
-  }
-};
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -34,7 +25,8 @@ export const refreshUser = async (refresh: string) => {
   try {
     const res = await axios.get(`${base}/users/refresh`, config);
     if (res.data) localStorage.setItem("token", res.data.token);
-    return res.data.user;
+    console.log(res.data);
+    return res.data;
   } catch (error) {
     console.log(error);
   }
@@ -45,7 +37,7 @@ export const loginUser = async (data: any) => {
     const res = await axios.post(`${base}/users/login`, data);
     if (res.data) localStorage.setItem("token", res.data.token);
     if (res.data) localStorage.setItem("refresh", res.data.refresh);
-    return res.data.user;
+    return res.data;
   } catch (error) {
     console.log(error);
   }
@@ -128,6 +120,20 @@ export const addPatient = async (member: IUser) => {
     const res = await axios.post(`${base}/patients`, member, { headers });
     console.log(res);
     return res.data.patient;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+export const addPrimaryInsurance = async (insurance: IInsurance) => {
+  console.log("saving primary insurance..");
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/patients/primary-insurance`, { primary: insurance }, { headers });
+    console.log(res);
+    return res.data;
   } catch ({ message }) {
     console.log(message);
   }

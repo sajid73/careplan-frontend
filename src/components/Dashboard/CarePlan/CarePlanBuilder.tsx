@@ -62,9 +62,9 @@ export const CarePlanBuilder = () => {
             </div>
             <div>
               <select name="stage" placeholder="Stage of Care" onChange={handleChange}>
-                <option value="jack">Jack</option>
-                <option value="lucy">Lucy</option>
-                <option value="Yiminghe">yiminghe</option>
+                <option value="Initial Intensive Care">Initial Intensive Care</option>
+                <option value="Corrective Care">Corrective Care</option>
+                <option value="Wellness Care">Wellness Care</option>
               </select>
             </div>
             <div>
@@ -85,7 +85,8 @@ export const CarePlanBuilder = () => {
                       type="number"
                       className="inputNumber"
                       name="visits"
-                      defaultValue={38}
+                      defaultValue={36}
+                      min={0}
                       onChange={handleChange}
                     />
                   </Col>
@@ -98,6 +99,7 @@ export const CarePlanBuilder = () => {
                       type="number"
                       className="inputNumber"
                       defaultValue={4}
+                      min={1}
                       onChange={handleChange}
                     />
                   </Col>
@@ -112,6 +114,7 @@ export const CarePlanBuilder = () => {
                     name="fiveperweek"
                     className="inputNumber"
                     defaultValue={0}
+                    min={0}
                     onChange={handleChange}
                   />{" "}
                   week(s)
@@ -123,6 +126,7 @@ export const CarePlanBuilder = () => {
                     name="fourperweek"
                     className="inputNumber"
                     defaultValue={0}
+                    min={0}
                     onChange={handleChange}
                   />{" "}
                   week(s)
@@ -134,6 +138,7 @@ export const CarePlanBuilder = () => {
                     name="threeperweek"
                     className="inputNumber"
                     defaultValue={4}
+                    min={0}
                     onChange={handleChange}
                   />{" "}
                   week(s)
@@ -145,6 +150,7 @@ export const CarePlanBuilder = () => {
                     name="twoperweek"
                     className="inputNumber"
                     defaultValue={12}
+                    min={0}
                     onChange={handleChange}
                   />{" "}
                   week(s)
@@ -156,6 +162,7 @@ export const CarePlanBuilder = () => {
                     name="oneperweek"
                     className="inputNumber"
                     defaultValue={0}
+                    min={0}
                     onChange={handleChange}
                   />{" "}
                   week(s)
@@ -167,6 +174,7 @@ export const CarePlanBuilder = () => {
                     name="everyperweek"
                     className="inputNumber"
                     defaultValue={0}
+                    min={0}
                     onChange={handleChange}
                   />{" "}
                   week(s)
@@ -190,7 +198,7 @@ export const CarePlanBuilder = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" defaultValue={36} />
+                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -208,7 +216,7 @@ export const CarePlanBuilder = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" name="adjustmentsqty" className="inputNumber" defaultValue={36} />
+                <Input type="number" name="adjustmentsqty" min={0} className="inputNumber" defaultValue={36} />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -226,7 +234,7 @@ export const CarePlanBuilder = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" defaultValue={36} />
+                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -244,7 +252,7 @@ export const CarePlanBuilder = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" defaultValue={36} />
+                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -262,7 +270,7 @@ export const CarePlanBuilder = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" defaultValue={36} />
+                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
               </Col>
             </Row>
           </div>

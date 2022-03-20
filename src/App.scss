@@ -199,3 +199,11 @@ a:visited {
 table td, table th {
   padding: 5px .5rem;
 }
+
+.grid-2 {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto auto;
+  grid-gap: 1rem;
+  margin: 0.5rem 0;
+}

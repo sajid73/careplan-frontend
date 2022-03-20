@@ -1,53 +1,89 @@
 import { Col, Input, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { AppContext } from "../../states/app.context";
+import { ICareplan } from "../../types";
+import { calculatePayment } from "../../utils/calculatePay";
 import CarePlanBuilderCard from "../Common/CarePlanBuilderCard";
 import SelectInput from "../Common/SelectInput";
 
+const stageOfCare = ["Initial Intensive Care", "Corrective Care", "Wellness Care", "Maintenance Care"];
+const stageOfDegenration = ["normal", "1", "2", "3", "4"];
+const caseType = ["Personal Injury", "Insurance", "Medicare", "Cash"];
+export const demoPlan: ICareplan = {
+  planName: "Care Plan 1",
+  frequency: {
+    fiveperweek: 0,
+    fourperweek: 4,
+    threeperweek: 4,
+    twoperweek: 0,
+    oneperweek: 8,
+    everyperweek: 0,
+  },
+  months: 4,
+  visits: 36,
+  adjustments: { code: 98302, qty: 12 },
+  exams: { code: 5454, qty: 1 },
+  xrays: { code: 34353, qty: 2 },
+  addon: [{ name: "denneroll", qty: 1 }],
+  therapies: { code: 34534, qty: 0 },
+};
+
 const BuildCarePlan = () => {
+  const { user } = useContext(AppContext);
+  const { primary } = user;
+  const [cost, setCost] = useState({ totalCost: 0, patientCost: 0 });
+
+  useEffect(() => {
+    const newCost = calculatePayment(demoPlan, primary);
+    console.log(newCost);
+    setCost(newCost);
+  }, [user]);
+
   return (
     <>
       <Row wrap={true}>
-        <Col span={6}>
-          <SelectInput
-            label="Case Type"
-            options={["ct", "cash"]}
-            placeholder="Case Type"
-          />
-          <SelectInput
-            label="Fee Schedule"
-            options={["Fee Schedule"]}
-            placeholder="Fee Schedule"
-          />
-          <SelectInput
-            label="Insurance Visits"
-            options={["Number"]}
-            placeholder="Case Type"
-          />
-          <SelectInput
-            label="Family Member"
-            options={["Number"]}
-            placeholder="Case Type"
-          />
-          <SelectInput
-            label="Stage of Care"
-            options={["Stage of Care"]}
-            placeholder="Stage of Care"
-          />
-          <SelectInput
-            label="Care Plan"
-            options={["Care Plan Name"]}
-            placeholder="Care Plan Name"
-          />
-          <SelectInput
-            label="Phase of Degeneration"
-            options={["Number"]}
-            placeholder="Number"
-          />
+        <Col span={8}>
+          <SelectInput label="Case Type" options={caseType} placeholder="Case Type" />
+          <SelectInput label="Fee Schedule" options={["Fee Schedule"]} placeholder="Fee Schedule" />
+          <div className="grid-2">
+            <label htmlFor="">Insurance Visits:</label>
+            <Input readOnly value={primary.visits_allowed} />
+          </div>
+          <div className="grid-2">
+            <label htmlFor="">Insurance Visits Left:</label>
+            <Input readOnly value={primary.visits_allowed - primary.visits_used} />
+          </div>
+          <div className="grid-2">
+            <label htmlFor="">Individual Deductable:</label>
+            <Input readOnly value={primary.individual_deductable} />
+          </div>
+          <div className="grid-2">
+            <label htmlFor="">Deductable left:</label>
+            <Input readOnly value={primary.individual_deductable - primary.individual_deductable_Met} />
+          </div>
+          <div className="grid-2">
+            <label htmlFor="">Family Deductable:</label>
+            <Input readOnly value={primary.family_deductable} />
+          </div>
+          <div className="grid-2">
+            <label htmlFor="">Family Deductable left:</label>
+            <Input readOnly value={primary.family_deductable - primary.family_deductable_Met} />
+          </div>
+          {/* <SelectInput label="Family Member" options={["Number"]} placeholder="Case Type" /> */}
+          <SelectInput label="Stage of Care" options={[...stageOfCare]} placeholder={stageOfCare[0]} />
+          <SelectInput label="Care Plan" options={["Care Plan Name"]} placeholder="Care Plan Name" />
+          <SelectInput label="Phase of Degeneration" options={stageOfDegenration} />
           <Input addonBefore="Credit" />
           <Input addonBefore="Balance" />
+          <p>
+            <strong>Total Cost:</strong> {cost.totalCost}
+          </p>
+          <p>
+            <strong>Patient Cost:</strong> {cost.patientCost}
+          </p>
         </Col>
-        <Col span={18}>
+        <Col span={16}>
           <Row wrap={true}>
             <CarePlanBuilderCard name="Adjustments" />
             <CarePlanBuilderCard name="Exams" />
