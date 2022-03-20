@@ -9,19 +9,19 @@ import SelectInput from "../Common/SelectInput";
 
 const stageOfCare = ["Initial Intensive Care", "Corrective Care", "Wellness Care", "Maintenance Care"];
 const stageOfDegenration = ["normal", "1", "2", "3", "4"];
-const caseType = ["Personal Injury", "Insurance", "Medicare", "Cash"];
+export const caseType = ["Personal Injury", "Insurance", "Medicare", "Cash"];
 export const demoPlan: ICareplan = {
   planName: "Care Plan 1",
   frequency: {
     fiveperweek: 0,
     fourperweek: 4,
     threeperweek: 4,
-    twoperweek: 0,
+    twoperweek: 4,
     oneperweek: 8,
     everyperweek: 0,
   },
   months: 4,
-  visits: 36,
+  visits: 40,
   adjustments: { code: 98302, qty: 12 },
   exams: { code: 5454, qty: 1 },
   xrays: { code: 34353, qty: 2 },
@@ -44,8 +44,14 @@ const BuildCarePlan = () => {
     <>
       <Row wrap={true}>
         <Col span={8}>
-          <SelectInput label="Case Type" options={caseType} placeholder="Case Type" />
-          <SelectInput label="Fee Schedule" options={["Fee Schedule"]} placeholder="Fee Schedule" />
+          <div className="grid-2">
+            <label htmlFor="">Case Type:</label>
+            <Input readOnly value={"Personal Injury"} />
+          </div>
+          <div className="grid-2">
+            <label htmlFor="">Fee Schedule:</label>
+            <Input readOnly value={"United"} />
+          </div>
           <div className="grid-2">
             <label htmlFor="">Insurance Visits:</label>
             <Input readOnly value={primary.visits_allowed} />

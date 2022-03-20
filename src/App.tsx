@@ -3,7 +3,6 @@ import "./App.scss";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
 import BuildCarePlan from "./components/PatientDashboard/BuildCarePlan";
-import NewInsurance from "./components/PatientDashboard/NewInsurance";
 import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
 import { CarePlanBuilderPage } from "./pages/CarePlanBuilderPage";
 import Dashboard from "./pages/Dashboard";

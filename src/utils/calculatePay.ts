@@ -1,10 +1,10 @@
 import { ICareplan, IInsurance } from "../types";
 const adjustment = 12;
-const xrayPrice = 45.78;
+const xrayPrice = 100;
 const fee = 50;
 
 export const calculatePayment = (plan: ICareplan, insurance: IInsurance) => {
-  const unCoveredVisits = plan.visits - (insurance.visits_allowed + insurance.visits_used);
+  const unCoveredVisits = plan.visits - (insurance.visits_allowed - insurance.visits_used);
   const coveredVisits = plan.visits - unCoveredVisits;
   const coveredExams = plan.exams.qty > 0 ? Math.floor(coveredVisits / adjustment) : 0;
   const unCoveredExams = plan.exams?.qty || 0 - coveredExams;

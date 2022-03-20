@@ -1,5 +1,6 @@
 import { Col, InputNumber, Radio, Row, Space } from "antd";
 import React from "react";
+import { caseType } from "../PatientDashboard/BuildCarePlan";
 
 const CarePlanBuilderCard = (props: any) => {
   return (
@@ -17,9 +18,13 @@ const CarePlanBuilderCard = (props: any) => {
           {props.name} <br />
           <Radio.Group>
             <Space direction="vertical">
-              <Radio value={1}>Option A</Radio>
-              <Radio value={2}>Option B</Radio>
-              <Radio value={3}>Option C</Radio>
+              {caseType.map((item, idx) => (
+                <Radio key={idx} value={idx}>
+                  {item}
+                </Radio>
+              ))}
+              {/* <Radio value={2}>9890322</Radio>
+              <Radio value={3}>9890322</Radio> */}
             </Space>
           </Radio.Group>
         </Col>
