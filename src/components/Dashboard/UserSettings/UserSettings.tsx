@@ -1,9 +1,11 @@
 import { Alert, Button, Form, Input, message } from "antd";
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { changePassword, updateUser } from "../../../api";
+import { AppContext } from "../../../states/app.context";
 import "./UserSettings.scss";
 
 const UserSettings = () => {
+  const { user } = useContext(AppContext);
   const [isError, setIsError] = useState(false);
 
   const handlePassChange = async (value: any) => {
@@ -35,23 +37,23 @@ const UserSettings = () => {
       <Form
         className="usersettings-basics"
         name="basic-user-settings"
-        labelCol={{ span: 8 }}
+        labelCol={{ span: 4 }}
         wrapperCol={{ span: 16 }}
         initialValues={{ remember: true }}
         onFinish={handleUserUpdate}
         autoComplete="off"
       >
         <Form.Item label="First Name" name="firstName">
-          <Input placeholder="Update your first name" />
+          <Input placeholder="Update your first name" defaultValue={user.firstName} />
         </Form.Item>
 
         <Form.Item label="Last Name" name="lastName">
-          <Input placeholder="Update your last name" />
+          <Input placeholder="Update your last name" defaultValue={user.lastName} />
         </Form.Item>
 
-        <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+        <Form.Item wrapperCol={{ offset: 4, span: 16 }}>
           <Button type="primary" htmlType="submit">
-            Submit
+            Update Name
           </Button>
         </Form.Item>
       </Form>
@@ -80,9 +82,7 @@ const UserSettings = () => {
           <Form.Item
             label="New Password"
             name="newPassword"
-            rules={[
-              { required: true, message: "Please input your new password!" },
-            ]}
+            rules={[{ required: true, message: "Please input your new password!" }]}
           >
             <Input.Password />
           </Form.Item>
@@ -113,7 +113,7 @@ const UserSettings = () => {
 
           <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
             <Button type="primary" htmlType="submit">
-              Submit
+              Update Password
             </Button>
           </Form.Item>
           <p className="muted">Can&apos;t remember your current password?</p>
