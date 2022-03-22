@@ -11,7 +11,12 @@ export const PrimaryInsurance = ({ insurance }: any) => {
               <label htmlFor="companyName">Insurance Company</label>
             </td>
             <td>
-              <Input type="text" name="company" value={insurance.company} id="company" />
+              <Input
+                type="text"
+                name="company"
+                value={insurance.company}
+                id="company"
+              />
             </td>
           </tr>
           <tr>
@@ -43,7 +48,9 @@ export const PrimaryInsurance = ({ insurance }: any) => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="individualDeductable">Individual Deductable</label>
+              <label htmlFor="individualDeductable">
+                Individual Deductable
+              </label>
             </td>
             <td>
               <Input
@@ -56,7 +63,9 @@ export const PrimaryInsurance = ({ insurance }: any) => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="individualDeductableMet">Individual Deductable Met</label>
+              <label htmlFor="individualDeductableMet">
+                Individual Deductable Met
+              </label>
             </td>
             <td>
               <Input
@@ -96,7 +105,9 @@ export const PrimaryInsurance = ({ insurance }: any) => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="start_meeting_deductable">Do visits start while meeting the deductable</label>
+              <label htmlFor="start_meeting_deductable">
+                Do visits start while meeting the deductable
+              </label>
             </td>
             <td>
               <span>{insurance.start_meeting_deductable}</span>
@@ -107,12 +118,21 @@ export const PrimaryInsurance = ({ insurance }: any) => {
               <label htmlFor="optionsForBenefits">Benefits based on</label>
             </td>
             <td>
-              <select name="benefitsBaase" defaultValue={insurance?.benefitsBase?.type} id="optionsForBenefits">
+              <select
+                name="benefitsBaase"
+                defaultValue={insurance?.benefitsBase?.type}
+                id="optionsForBenefits"
+              >
                 <option value="Benefit">Benefit Year</option>
                 <option value="Calendar">Calendar Year</option>
               </select>
               {insurance?.benefitsBase?.type === "Benefit" && (
-                <Input placeholder={new Date(insurance?.benefitsBase?.date || new Date()).toDateString()} type="date" />
+                <Input
+                  placeholder={new Date(
+                    insurance?.benefitsBase?.date || new Date()
+                  ).toDateString()}
+                  type="date"
+                />
               )}
             </td>
           </tr>
@@ -131,7 +151,13 @@ export const PrimaryInsurance = ({ insurance }: any) => {
           <tr>
             <td>Number of Visits used</td>
             <td>
-              <Input type="number" min={0} defaultValue={insurance?.visits_used} name="visits_used" id="visits_used" />
+              <Input
+                type="number"
+                min={0}
+                defaultValue={insurance?.visits_used}
+                name="visits_used"
+                id="visits_used"
+              />
             </td>
           </tr>
           <tr>
@@ -173,7 +199,13 @@ export const PrimaryInsurance = ({ insurance }: any) => {
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <Input type="number" min={0} defaultValue={insurance?.exam_co_pay} name="exam_co_pay" id="exam_co_pay" />
+              <Input
+                type="number"
+                min={0}
+                defaultValue={insurance?.exam_co_pay}
+                name="exam_co_pay"
+                id="exam_co_pay"
+              />
             </td>
           </tr>
           <tr>
@@ -193,7 +225,11 @@ export const PrimaryInsurance = ({ insurance }: any) => {
               <label htmlFor="xrayCoverage">X-ray coverage</label>
             </td>
             <td>
-              <select name="x_ray_coverage" defaultValue={insurance?.x_ray_coverage} id="xrayCoverage">
+              <select
+                name="x_ray_coverage"
+                defaultValue={insurance?.x_ray_coverage}
+                id="xrayCoverage"
+              >
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
                 <option value="n/a">Not Applicable</option>
@@ -217,10 +253,19 @@ export const PrimaryInsurance = ({ insurance }: any) => {
           )}
           <tr>
             <td>
-              <label htmlFor="xrayDeductable">X-rays subject to deductable</label>
+              <label htmlFor="xrayDeductable">
+                X-rays subject to deductable
+              </label>
             </td>
             <td>
-              <Input type="text" readOnly value={insurance.x_rays_subject_to_deductable} />
+              <select
+                name="x_rays_subject_to_deductable"
+                defaultValue={insurance?.x_rays_subject_to_deductable}
+                id="xrayDeductable"
+              >
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
         </tbody>

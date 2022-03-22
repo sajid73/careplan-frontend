@@ -6,12 +6,16 @@ import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
   const { user } = useContext(AppContext);
+  // console.log(user.primaryInsurence);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!user.email) navigate("/login");
     if (user?.role !== "patient") navigate("/");
   }, [user]);
-  if (user.primary?.company) return <PrimaryInsurance insurance={user.primary} />;
+  if (user.primaryInsurence?.primaryInsurence.company)
+    return (
+      <PrimaryInsurance insurance={user.primaryInsurence.primaryInsurence} />
+    );
   return <NewInsurance />;
 };

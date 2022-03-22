@@ -1,15 +1,19 @@
 import { Button, Input } from "antd";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { addPrimaryInsurance } from "../../api";
+import { AppContext } from "../../states/app.context";
 import { IInsurance } from "../../types";
 
-const NewInsurance = () => {
+const NewInsurance = ({ insuranceType }: any) => {
+  const { user } = useContext(AppContext);
+  const [loading, setLoading] = useState(false);
   const [edited, setEdited] = useState<IInsurance>({
     x_ray_coverage: "yes",
-    start_meeting_deductable: "yes",
-    benefitsBase: { type: "Benefit", date: new Date() },
+    benefitsBase: {
+      type: "Calendar",
+      date: new Date(new Date().getFullYear(), 0, 1),
+    },
   } as IInsurance);
-  const [loading, setLoading] = useState(false);
   const handleChange = (e: any) => {
     const updated = { ...edited, [e.target.name]: e.target.value };
     setEdited(updated);
@@ -40,7 +44,7 @@ const NewInsurance = () => {
     console.log(edited);
     console.log("updating insurance..");
     setLoading(true);
-    const res = await addPrimaryInsurance(edited);
+    const res = await addPrimaryInsurance(edited, user._id);
     setLoading(false);
     console.log(res);
   };
@@ -103,11 +107,11 @@ const NewInsurance = () => {
             <td>
               <Input
                 type="number"
-                min={0}
                 name="individual_deductable"
                 onChange={handleChange}
                 defaultValue={edited.individual_deductable}
                 id="individualDeductable"
+                min={0}
               />
             </td>
           </tr>

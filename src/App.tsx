@@ -32,7 +32,7 @@ function App() {
       </Route>
       {/* <Route path="patient" element={<PatientDashboard />}></Route> */}
       <Route path="/register" element={<Register />} />
-      <Route path="test" element={<Layout />} />
+      {/* <Route path="test" element={<Prescribe1 />} /> */}
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
