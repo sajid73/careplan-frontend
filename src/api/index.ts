@@ -126,7 +126,7 @@ export const addPatient = async (member: IUser) => {
 };
 
 export const addPrimaryInsurance = async (
-  insurance: IInsurance,
+  primaryInsurance: IInsurance,
   pid: string
 ) => {
   console.log("saving primary insurance..", pid);
@@ -136,7 +136,7 @@ export const addPrimaryInsurance = async (
     };
     const res = await axios.patch(
       `${base}/patients/primaryinsurance/${pid}`,
-      { primaryInsurence: insurance },
+      { primaryInsurance },
       { headers }
     );
     console.log(res);
@@ -147,14 +147,14 @@ export const addPrimaryInsurance = async (
 };
 
 export const addSecondaryInsurance = async (insurance: IInsurance) => {
-  console.log("saving primary insurance..");
+  console.log("saving secondary insurance..");
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.post(
       `${base}/patients/primary-insurance`,
-      { secondaryInsurence: insurance },
+      { insurance },
       { headers }
     );
     console.log(res);

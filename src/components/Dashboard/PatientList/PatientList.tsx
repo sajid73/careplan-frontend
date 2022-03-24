@@ -1,4 +1,4 @@
-import { Button, Input, Modal } from "antd";
+import { Button, Input, Modal, Skeleton } from "antd";
 import React, { useEffect, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
@@ -119,19 +119,23 @@ const PatientList = () => {
             <h2>Total Patients: {patients.length}</h2>
           )}
         </div>
-        <table className={styles.patientTable}>
-          <thead>
-            <th>Patient Name</th>
-            <th>Current Care Plan</th>
-            <th>Case Type</th>
-            <th>Fee Schedule</th>
-          </thead>
-          <tbody>
-            {filter.slice(...getCurrentRange()).map((patient) => (
-              <PatientDetails key={patient._id} patient={patient} />
-            ))}
-          </tbody>
-        </table>
+        {patients.length !== 0 ? (
+          <table className={styles.patientTable}>
+            <thead>
+              <th>Patient Name</th>
+              <th>Current Care Plan</th>
+              <th>Case Type</th>
+              <th>Fee Schedule</th>
+            </thead>
+            <tbody>
+              {filter.slice(...getCurrentRange()).map((patient) => (
+                <PatientDetails key={patient._id} patient={patient} />
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <Skeleton active />
+        )}
         {/* <AntTable /> */}
         <Pagination
           itemPerPage={itemPerPage}
