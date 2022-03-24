@@ -1,18 +1,18 @@
-import { Button, Input } from "antd";
+import { Button, Input, message } from "antd";
 import { useContext, useState } from "react";
-import { addPrimaryInsurance } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { IInsurance } from "../../types";
 
-const NewInsurance = ({ insuranceType }: any) => {
+const NewInsurance = ({ addInsurance }: any) => {
   const { user } = useContext(AppContext);
   const [loading, setLoading] = useState(false);
   const [edited, setEdited] = useState<IInsurance>({
-    x_ray_coverage: "yes",
+    x_ray_coverage: "no",
     benefitsBase: {
       type: "Calendar",
       date: new Date(new Date().getFullYear(), 0, 1),
     },
+    start_meeting_deductable: "yes",
   } as IInsurance);
   const handleChange = (e: any) => {
     const updated = { ...edited, [e.target.name]: e.target.value };
@@ -44,8 +44,13 @@ const NewInsurance = ({ insuranceType }: any) => {
     console.log(edited);
     console.log("updating insurance..");
     setLoading(true);
-    const res = await addPrimaryInsurance(edited, user._id);
+    const res = await addInsurance(edited, user._id);
     setLoading(false);
+    if (res.patient) {
+      message.success("Insurance added");
+    } else {
+      message.error("Something went wrong!");
+    }
     console.log(res);
   };
   return (
@@ -323,6 +328,7 @@ const NewInsurance = ({ insuranceType }: any) => {
                   type="number"
                   name="x_ray_percent_coverage"
                   id="x_ray_percent_coverage"
+                  required={edited?.x_ray_coverage === "yes"}
                 />
               </td>
             </tr>

@@ -1,9 +1,11 @@
 import { Input } from "antd";
+import Title from "antd/lib/typography/Title";
 import React from "react";
 
-export const PrimaryInsurance = ({ insurance }: any) => {
+export const PrimaryInsurance = ({ insurance, type }: any) => {
   return (
     <div>
+      <Title level={3}>{type}</Title>
       <table>
         <tbody>
           <tr>
@@ -75,6 +77,11 @@ export const PrimaryInsurance = ({ insurance }: any) => {
                 id="individualDeductableMet"
               />
             </td>
+            <span>
+              Deductable Left: $
+              {insurance.individual_deductable -
+                insurance.individual_deductable_Met}
+            </span>
           </tr>
           <tr>
             <td>
@@ -102,6 +109,10 @@ export const PrimaryInsurance = ({ insurance }: any) => {
                 readOnly
               />
             </td>
+            <span>
+              Family Deductable Left: $
+              {insurance.family_deductable - insurance.family_deductable_Met}
+            </span>
           </tr>
           <tr>
             <td>

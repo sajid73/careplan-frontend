@@ -146,15 +146,18 @@ export const addPrimaryInsurance = async (
   }
 };
 
-export const addSecondaryInsurance = async (insurance: IInsurance) => {
-  console.log("saving secondary insurance..");
+export const addSecondaryInsurance = async (
+  secondaryInsurance: IInsurance,
+  pid: string
+) => {
+  console.log("saving secondary insurance..", pid);
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.post(
-      `${base}/patients/primary-insurance`,
-      { insurance },
+    const res = await axios.patch(
+      `${base}/patients/secondaryinsurance/${pid}`,
+      { secondaryInsurance },
       { headers }
     );
     console.log(res);
