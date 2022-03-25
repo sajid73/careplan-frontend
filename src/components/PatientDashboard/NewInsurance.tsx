@@ -68,6 +68,7 @@ const NewInsurance = ({ addInsurance }: any) => {
                 defaultValue={edited.company}
                 onChange={handleChange}
                 id="company"
+                required
               />
             </td>
           </tr>
@@ -84,6 +85,7 @@ const NewInsurance = ({ addInsurance }: any) => {
                 onChange={handleChange}
                 name="effective_date"
                 id="effective_date"
+                required
               />
             </td>
           </tr>
@@ -100,6 +102,7 @@ const NewInsurance = ({ addInsurance }: any) => {
                 onChange={handleChange}
                 name="expiration_date"
                 id="expirationDate"
+                required
               />
             </td>
           </tr>

@@ -1,10 +1,12 @@
-import { Alert, Button, Form, Input, message } from "antd";
-import React, { useState } from "react";
+import { Alert, Button, Form, Input, message, Modal } from "antd";
+import React, { useContext, useState } from "react";
 import { changePassword, updateUser } from "../../../api";
+import { AppContext } from "../../../states/app.context";
 import "./UserSettings.scss";
 
 const UserSettings = () => {
   const [isError, setIsError] = useState(false);
+  const { user } = useContext(AppContext);
 
   const handlePassChange = async (value: any) => {
     if (value.newPassword === value.retypePass) {
@@ -21,12 +23,36 @@ const UserSettings = () => {
       return;
     }
   };
+  const validateEmail = (email: any) => {
+    const validEmail = String(email)
+      .toLowerCase()
+      .match(
+        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      );
+    return validEmail;
+  };
   const handleUserUpdate = async (value: any) => {
+    if (value.email) {
+      const response = validateEmail(value.email);
+      if (!response) {
+        Modal.error({
+          title: "There is an error!",
+          content: "Please enter correct email",
+        });
+        return;
+      }
+    }
     const res = await updateUser(value);
     if (res === 200) {
-      message.success("Name updated");
+      Modal.success({
+        title: "Settings updated",
+        content: "Your user data updated successfully",
+      });
     } else {
-      message.error("Network problem!");
+      Modal.error({
+        title: "This is an error message",
+        content: "Something wen wrong!",
+      });
     }
   };
 
@@ -42,11 +68,15 @@ const UserSettings = () => {
         autoComplete="off"
       >
         <Form.Item label="First Name" name="firstName">
-          <Input placeholder="Update your first name" />
+          <Input placeholder={user.firstName} />
         </Form.Item>
 
         <Form.Item label="Last Name" name="lastName">
-          <Input placeholder="Update your last name" />
+          <Input placeholder={user.lastName} />
+        </Form.Item>
+
+        <Form.Item label="Email" name="email">
+          <Input placeholder={user.email} type={"email"} />
         </Form.Item>
 
         <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
