@@ -7,7 +7,7 @@ const Dashboard = () => {
   const path = useLocation().pathname;
   const navigate = useNavigate();
   useEffect(() => {
-    console.log(user.email);
+    console.log(user);
     if (loading) return;
     if (!user.email) navigate("/login");
     if (user.role === "patient") navigate("/insurance");

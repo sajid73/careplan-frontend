@@ -1,5 +1,5 @@
 import { CareItem } from "./CareItem";
-import { CarePlanBuilder } from "./CarePlanBuilder";
+import { NewCarePlanTemplate } from "./CarePlanBuilder";
 
 const demoPlan = [
   { name: "11.54.23", stage: "Initial Intensive" },
@@ -11,7 +11,7 @@ export const CarePlan = () => {
   return (
     <main>
       <h2>Care Plan builder</h2>
-      <CarePlanBuilder />
+      <NewCarePlanTemplate />
       <div className="care_list">
         <div>
           <span />

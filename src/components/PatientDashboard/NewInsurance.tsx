@@ -1,12 +1,18 @@
-import { Button, Input } from "antd";
-import { useState } from "react";
-import { addPrimaryInsurance } from "../../api";
+import { Button, Input, message } from "antd";
+import { useContext, useState } from "react";
+import { AppContext } from "../../states/app.context";
 import { IInsurance } from "../../types";
 
-const NewInsurance = () => {
+const NewInsurance = ({ addInsurance }: any) => {
+  const { user } = useContext(AppContext);
+  const [loading, setLoading] = useState(false);
   const [edited, setEdited] = useState<IInsurance>({
-    x_ray_coverage: "yes",
-    benefitsBase: { type: "Calendar", date: new Date(new Date().getFullYear(), 0, 1) },
+    x_ray_coverage: "no",
+    benefitsBase: {
+      type: "Calendar",
+      date: new Date(new Date().getFullYear(), 0, 1),
+    },
+    start_meeting_deductable: "yes",
   } as IInsurance);
   const handleChange = (e: any) => {
     const updated = { ...edited, [e.target.name]: e.target.value };
@@ -37,7 +43,14 @@ const NewInsurance = () => {
     e.preventDefault();
     console.log(edited);
     console.log("updating insurance..");
-    const res = await addPrimaryInsurance(edited);
+    setLoading(true);
+    const res = await addInsurance(edited, user._id);
+    setLoading(false);
+    if (res.patient) {
+      message.success("Insurance added");
+    } else {
+      message.error("Something went wrong!");
+    }
     console.log(res);
   };
   return (
@@ -49,7 +62,14 @@ const NewInsurance = () => {
               <label htmlFor="companyName">Insurance Company</label>
             </td>
             <td>
-              <Input type="text" name="company" defaultValue={edited.company} onChange={handleChange} id="company" />
+              <Input
+                type="text"
+                name="company"
+                defaultValue={edited.company}
+                onChange={handleChange}
+                id="company"
+                required
+              />
             </td>
           </tr>
           <tr>
@@ -59,10 +79,13 @@ const NewInsurance = () => {
             <td>
               <Input
                 type="date"
-                placeholder={new Date(edited?.effective_date || new Date()).toDateString()}
+                placeholder={new Date(
+                  edited?.effective_date || new Date()
+                ).toDateString()}
                 onChange={handleChange}
                 name="effective_date"
                 id="effective_date"
+                required
               />
             </td>
           </tr>
@@ -73,16 +96,21 @@ const NewInsurance = () => {
             <td>
               <Input
                 type="date"
-                placeholder={new Date(edited?.expiration_date || new Date()).toDateString()}
+                placeholder={new Date(
+                  edited?.expiration_date || new Date()
+                ).toDateString()}
                 onChange={handleChange}
                 name="expiration_date"
                 id="expirationDate"
+                required
               />
             </td>
           </tr>
           <tr>
             <td>
-              <label htmlFor="individualDeductable">Individual Deductable</label>
+              <label htmlFor="individualDeductable">
+                Individual Deductable
+              </label>
             </td>
             <td>
               <Input
@@ -97,7 +125,9 @@ const NewInsurance = () => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="individualDeductableMet">Individual Deductable Met</label>
+              <label htmlFor="individualDeductableMet">
+                Individual Deductable Met
+              </label>
             </td>
             <td>
               <Input
@@ -142,7 +172,9 @@ const NewInsurance = () => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="start_meeting_deductable">Do visits start while meeting the deductable</label>
+              <label htmlFor="start_meeting_deductable">
+                Do visits start while meeting the deductable
+              </label>
             </td>
             <td>
               <select
@@ -173,7 +205,9 @@ const NewInsurance = () => {
               {edited?.benefitsBase?.type === "Benefit" && (
                 <Input
                   onChange={handleBenefitsDate}
-                  placeholder={new Date(edited?.benefitsBase?.date || new Date()).toDateString()}
+                  placeholder={new Date(
+                    edited?.benefitsBase?.date || new Date()
+                  ).toDateString()}
                   type="date"
                 />
               )}
@@ -297,23 +331,30 @@ const NewInsurance = () => {
                   type="number"
                   name="x_ray_percent_coverage"
                   id="x_ray_percent_coverage"
+                  required={edited?.x_ray_coverage === "yes"}
                 />
               </td>
             </tr>
           )}
           <tr>
             <td>
-              <label htmlFor="xrayDeductable">X-rays subject to deductable</label>
+              <label htmlFor="xrayDeductable">
+                X-rays subject to deductable
+              </label>
             </td>
             <td>
-              <select name="x_rays_subject_to_deductable" defaultValue={"no"} id="xrayDeductable">
+              <select
+                name="x_rays_subject_to_deductable"
+                defaultValue={"no"}
+                id="xrayDeductable"
+              >
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>
             </td>
           </tr>
         </tbody>
-        <Button type="primary" onClick={updateInsurance}>
+        <Button type="primary" onClick={updateInsurance} loading={loading}>
           Save Insurance
         </Button>
       </table>

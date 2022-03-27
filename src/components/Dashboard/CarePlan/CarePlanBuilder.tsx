@@ -1,9 +1,11 @@
-import { Button, Col, Input, Modal, Radio, Row, Space } from "antd";
+import { Button, Col, Input, Modal, Radio, Row, Select, Space } from "antd";
 import { useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
+import { ICareplan } from "../../../types";
 
-export const CarePlanBuilder = () => {
+export const NewCarePlanTemplate = () => {
   const [editName, setEditName] = useState(false);
+  const [newTemplate, setNewTemplate] = useState<ICareplan>({} as ICareplan);
   const [builderInfo, setBuilderInfo] = useState({});
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -61,11 +63,11 @@ export const CarePlanBuilder = () => {
               />
             </div>
             <div>
-              <select name="stage" placeholder="Stage of Care" onChange={handleChange}>
-                <option value="Initial Intensive Care">Initial Intensive Care</option>
-                <option value="Corrective Care">Corrective Care</option>
-                <option value="Wellness Care">Wellness Care</option>
-              </select>
+              <Select placeholder="Stage of Care" defaultValue={""} onChange={handleChange}>
+                <Select.Option value="Initial Intensive Care">Initial Intensive Care</Select.Option>
+                <Select.Option value="Corrective Care">Corrective Care</Select.Option>
+                <Select.Option value="Wellness Care">Wellness Care</Select.Option>
+              </Select>
             </div>
             <div>
               <select placeholder="Template">

@@ -31,10 +31,6 @@ export interface ICareplan {
     name: string;
     qty: number;
   }[];
-  isTemplate?: {
-    type: boolean;
-    select: false;
-  };
 }
 
 export interface IInsurance {
@@ -81,14 +77,37 @@ export interface IUser {
 }
 
 export interface ISchedule {
-  _id?: string;
+  _id?: string | number;
   scheduleName?: string;
-  code?: string;
+  code?: number | string;
   description?: string;
   category?: string;
   discount?: number;
-  caseType?: string;
+  caseType?: "Medicare" | "Cash" | "Personal Injury" | "Insurance";
   amount?: number;
   salesTax?: boolean;
   disallow?: boolean;
+}
+
+export interface IExams {
+  name: string;
+  code: number | string;
+  cost: number;
+}
+
+export interface IXrays {
+  name: string;
+  code: number | string;
+  cost: number;
+}
+export interface IAddons {
+  name: string;
+  code: number | string;
+  cost: number;
+}
+
+export interface ITherapy {
+  name: string;
+  code: number | string;
+  cost: number;
 }

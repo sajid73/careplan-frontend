@@ -1,0 +1,89 @@
+import { Col, Input, Row } from "antd";
+import { useContext, useEffect, useState } from "react";
+import { AppContext } from "../../states/app.context";
+import { examsDemoData } from "../../states/demoDb";
+import { IExams } from "../../types";
+
+export const ExamsCard = () => {
+  const { selectedExam, setSelectedExam } = useContext(AppContext);
+  const [total, setTotal] = useState(0);
+  const isChecked = (code: number | string): boolean => {
+    return !!selectedExam[code];
+  };
+  const getTotal = () => {
+    const sums = Object.values(selectedExam).map((item: any) => {
+      return item.exam.cost * item.qty;
+    });
+    setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
+  };
+
+  const handleCheck = (e: any, exam: IExams) => {
+    const { value, checked } = e.target;
+    if (checked) {
+      setSelectedExam({ ...selectedExam, [value]: { exam, qty: 1 } });
+    } else {
+      const newSelection = { ...selectedExam };
+      delete newSelection[value];
+      setSelectedExam(newSelection);
+    }
+  };
+
+  const handleQty = (e: any, code: number | string) => {
+    console.log(e, code);
+    if (selectedExam[code]) {
+      const update = { ...selectedExam[code], qty: e.target.valueAsNumber };
+      setSelectedExam({ ...selectedExam, [code]: update });
+    }
+  };
+
+  useEffect(() => {
+    console.log(selectedExam);
+    getTotal();
+  }, [selectedExam]);
+  return (
+    <div className="builder_item">
+      <div className="builder_card">
+        <p>Exams</p>
+        <p>Qty</p>
+        <p>Cost</p>
+      </div>
+      {examsDemoData.map((exam) => (
+        <div className="builder_card" key={exam.code}>
+          <span className="flex">
+            <input
+              type="checkbox"
+              value={exam.code}
+              onClick={(e) => handleCheck(e, exam)}
+              checked={isChecked(exam.code)}
+              key={exam.code}
+            />
+            {exam.code}
+          </span>
+          <span>
+            {" "}
+            <Input
+              size="small"
+              disabled={!isChecked(exam.code)}
+              type="number"
+              onChange={(e) => handleQty(e, exam.code)}
+              min={1}
+              value={selectedExam[exam.code]?.qty || 0}
+            />{" "}
+          </span>
+          <span>$ {exam.cost}</span>
+        </div>
+      ))}
+      <Row justify="space-around">
+        <Col>
+          Total <br />${total}
+        </Col>
+        <Col>
+          1x Payment <br />${total}
+        </Col>
+        <Col>
+          Monthly <br />${total / 4}
+        </Col>
+      </Row>
+    </div>
+  );
+};

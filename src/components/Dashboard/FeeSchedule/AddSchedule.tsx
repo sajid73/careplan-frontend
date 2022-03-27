@@ -1,4 +1,4 @@
-import { Button, Checkbox, Input, Modal } from "antd";
+import { Button, Checkbox, Input, Modal, Select } from "antd";
 import React, { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { addFeeSchedule } from "../../../api";
@@ -7,6 +7,8 @@ import { ISchedule, IUser } from "../../../types";
 type IProps = {
   setSchedules: any;
 };
+
+const caseType = ["Personal Injury", "Insurance", "Cash", "Medicare"];
 
 export const AddSchedule = ({ setSchedules }: IProps) => {
   const [visible, setVisible] = useState(false);
@@ -60,6 +62,10 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
     console.log("Clicked cancel button");
     setVisible(false);
   };
+  const handleCaseType = (e: any) => {
+    const updates = { ...newSchedule, caseType: e };
+    setNewSchedule(updates);
+  };
   return (
     <div>
       <Button type="primary" className="addmember" onClick={showModal}>
@@ -111,13 +117,13 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
             type="number"
             placeholder="Code"
           />
-          <Input
-            onChange={handleChange}
-            value={newSchedule.caseType}
-            name="caseType"
-            placeholder="Case type"
-            type="text"
-          />
+          <Select defaultValue={newSchedule.caseType} onChange={handleCaseType}>
+            {caseType.map((type) => (
+              <Select.Option value={type} key={type}>
+                {type}{" "}
+              </Select.Option>
+            ))}
+          </Select>
           <Input
             onChange={handleChange}
             value={newSchedule.discount}

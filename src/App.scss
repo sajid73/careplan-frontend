@@ -7,6 +7,10 @@
   padding: 0;
 }
 
+p {
+  margin: 0;
+}
+
 .error {
   font-size: 18px;
   color: orangered;
@@ -204,4 +208,55 @@ table td, table th {
   grid-template-columns: 150px auto;
   grid-gap: 1rem;
   margin: 0.5rem 0;
+}
+
+.care_plan_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  font-size: 14px;
+  max-width: 1280px;
+  padding: 1rem;
+  margin: auto;
+  grid-gap: .5rem;
+}
+
+.builder_card {
+  display: grid;
+  grid-template-columns: 1fr 80px 55px;
+  grid-gap: 5px;
+}
+
+.builder_item {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-gap: 0.5rem;
+  padding: 0.5rem;
+  border: 2px solid black;
+  height: 200px;
+  justify-content: start;
+}
+
+.builder_header {
+  max-width: 1280px;
+  margin: auto;
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-gap: 0.5rem;
+}
+
+.borderr {
+  border: 1px solid red;
+}
+
+// .builder_card > div:first-child select {
+//   width: 100%;
+//   border: 1px solid red;
+// }
+
+.flex {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: start;
 }

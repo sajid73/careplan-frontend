@@ -21,3 +21,5 @@
 [ ] Previous care plan list
 [ ] Get insurance with user data
 [ ] Calculate care plan
+
+[ ] Build Care Plan ui for patient user

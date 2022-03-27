@@ -27,3 +27,14 @@
   * CarePlan
   * PreviuosCarePlan
   * NotFound
+
+
+## Work flow
+  - Management will add fee schedule, care plan type, exams in their dashboard 
+  - User will add their insurance details 
+  - User can build a care plan with following data table
+    * caseType - cash/medicare/personal injury/Insurance
+    * feeSchedule - depending on selected caseType, relevent option will be shown (united, aethena..)
+    * cpt - depending on selected feeSchedule, relevent options will be shown (pulled from carePlanType collections)
+  - Now they can see total care cost, discounted price, insurance coverage if available, and amount they have to pay per months, and total.
+  - 

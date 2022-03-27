@@ -125,13 +125,41 @@ export const addPatient = async (member: IUser) => {
   }
 };
 
-export const addPrimaryInsurance = async (insurance: IInsurance) => {
-  console.log("saving primary insurance..");
+export const addPrimaryInsurance = async (
+  primaryInsurance: IInsurance,
+  pid: string
+) => {
+  console.log("saving primary insurance..", pid);
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.post(`${base}/patients/primary-insurance`, { primary: insurance }, { headers });
+    const res = await axios.patch(
+      `${base}/patients/primaryinsurance/${pid}`,
+      { primaryInsurance },
+      { headers }
+    );
+    console.log(res);
+    return res.data;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+export const addSecondaryInsurance = async (
+  secondaryInsurance: IInsurance,
+  pid: string
+) => {
+  console.log("saving secondary insurance..", pid);
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(
+      `${base}/patients/secondaryinsurance/${pid}`,
+      { secondaryInsurance },
+      { headers }
+    );
     console.log(res);
     return res.data;
   } catch ({ message }) {
