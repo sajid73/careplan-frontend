@@ -82,6 +82,9 @@ const index = () => {
               <Menu.Item key="4">
                 <Link to="/team-members">Team Members</Link>
               </Menu.Item>
+              <Menu.Item key="5">
+                <Link to="/update-options">Update Options</Link>
+              </Menu.Item>
             </>
           ) : (
             <>
@@ -96,10 +99,10 @@ const index = () => {
               </Menu.Item>
             </>
           )}
-          <Menu.Item key="5">
+          <Menu.Item key="6">
             <Link to="/user-settings">User Settings</Link>
           </Menu.Item>
-          <Menu.Item key={"6"}>
+          <Menu.Item key={"7"}>
             <button className="logout" onClick={logoutUser}>
               Logout
             </button>

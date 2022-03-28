@@ -1,11 +1,12 @@
 import { Col, Input, Row } from "antd";
 import { useContext, useEffect, useState } from "react";
+import { getExamList } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { examsDemoData } from "../../states/demoDb";
 import { IExams } from "../../types";
 
 export const ExamsCard = () => {
   const { selectedExam, setSelectedExam } = useContext(AppContext);
+  const [exams, setExams] = useState<IExams[]>([]);
   const [total, setTotal] = useState(0);
   const isChecked = (code: number | string): boolean => {
     return !!selectedExam[code];
@@ -36,9 +37,15 @@ export const ExamsCard = () => {
     }
   };
 
+  const gettingExamList = async () => {
+    const examList = await getExamList();
+    if (examList) setExams(examList);
+  };
+
   useEffect(() => {
     console.log(selectedExam);
     getTotal();
+    gettingExamList();
   }, [selectedExam]);
   return (
     <div className="builder_item">
@@ -47,7 +54,7 @@ export const ExamsCard = () => {
         <p>Qty</p>
         <p>Cost</p>
       </div>
-      {examsDemoData.map((exam) => (
+      {exams.map((exam) => (
         <div className="builder_card" key={exam.code}>
           <span className="flex">
             <input

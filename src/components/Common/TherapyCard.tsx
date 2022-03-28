@@ -1,11 +1,12 @@
 import { Col, Input, Row } from "antd";
 import { useContext, useEffect, useState } from "react";
+import { getTherapyList } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { therapiesDemoData } from "../../states/demoDb";
-import { IExams } from "../../types";
+import { IExams, ITherapy } from "../../types";
 
 export const TherapyCard = () => {
   const { selectedTherapy, setSelectedTherapy } = useContext(AppContext);
+  const [therapies, setTherapies] = useState<ITherapy[]>([]);
   const [total, setTotal] = useState(0);
   const isChecked = (code: number | string): boolean => {
     return !!selectedTherapy[code];
@@ -35,8 +36,15 @@ export const TherapyCard = () => {
     }
   };
 
+  const gettingTherapyList = async () => {
+    const therapyList = await getTherapyList();
+    console.log(therapyList);
+    if (therapyList) setTherapies(therapyList);
+  };
+
   useEffect(() => {
     getTotal();
+    gettingTherapyList();
   }, [selectedTherapy]);
   return (
     <div className="builder_item">
@@ -45,7 +53,7 @@ export const TherapyCard = () => {
         <p>Qty</p>
         <p>Cost</p>
       </div>
-      {therapiesDemoData.map((therapy) => (
+      {therapies.map((therapy) => (
         <div className="builder_card" key={therapy.code}>
           <span className="flex">
             <input
