@@ -86,6 +86,14 @@ const BuildCarePlan = () => {
           <strong>Patient Cost:</strong>
           <p>{0}</p>
         </p>
+        <p>
+          <strong>1x Payment:</strong>
+          <p>{getTotalCost()}</p>
+        </p>
+        <p>
+          <strong>Monthly:</strong>
+          <p>{getTotalCost() / 4}</p>
+        </p>
       </div>
       <div className="care_plan_container">
         <ScheduleCard />

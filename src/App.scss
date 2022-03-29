@@ -186,11 +186,6 @@ a:visited {
   width: 90px;
 }
 
-.care_plan_builder {
-  max-width: 1200px;
-  margin: auto;
-  width: 90%;
-}
 .addmember {
   display: flex;
   align-items: center;
@@ -216,7 +211,7 @@ table th {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   font-size: 14px;
   max-width: 1280px;
-  padding: 1rem .5rem;
+  padding: 1rem 0.5rem;
   margin: auto;
   grid-gap: 0.5rem;
 }

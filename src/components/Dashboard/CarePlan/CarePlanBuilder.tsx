@@ -1,12 +1,25 @@
-import { Button, Col, Input, Modal, Radio, Row, Select, Space } from "antd";
+import { Button, Col, Input, Modal, Radio, Row, Space } from "antd";
 import { useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import { ICareplan } from "../../../types";
 
 export const NewCarePlanTemplate = () => {
-  const [editName, setEditName] = useState(false);
   const [newTemplate, setNewTemplate] = useState<ICareplan>({} as ICareplan);
-  const [builderInfo, setBuilderInfo] = useState({});
+  const [builderInfo, setBuilderInfo] = useState({
+    planName: "",
+    stage: "",
+    visits: 0,
+    months: 0,
+    frequency: {
+      fiveperweek: 0,
+      fourperweek: 0,
+      threeperweek: 0,
+      twoperweek: 0,
+      oneperweek: 0,
+      everyperweek: 0,
+    },
+  });
+  const [visits, setVisits] = useState(0);
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const openBuilder = () => {
@@ -16,6 +29,7 @@ export const NewCarePlanTemplate = () => {
   const handleChange = (e: any) => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
     setBuilderInfo(updatedInfo);
+    console.log(updatedInfo);
   };
   const handleBuildSubmit = async () => {
     setLoading(true);
@@ -24,6 +38,32 @@ export const NewCarePlanTemplate = () => {
       setOpenModal(false);
     }, 2000);
     console.log("Handleing submit");
+    console.log(builderInfo);
+  };
+  const handleFrequency = (e: any) => {
+    let totalVisits = 0;
+    let totalWeeks = 0;
+    const values = e.target.value * 1;
+    const updateFrequency = {
+      ...builderInfo.frequency,
+      [e.target.name]: values,
+    };
+    for (const [key, value] of Object.entries(updateFrequency)) {
+      let times = 1;
+      if (key === "fiveperweek") times = 5;
+      if (key === "fourperweek") times = 4;
+      if (key === "threeperweek") times = 3;
+      if (key === "twoperweek") times = 2;
+      if (key === "oneperweek") times = 1;
+      if (key === "everyperweek") times = 7;
+      totalVisits = totalVisits + value * times;
+      totalWeeks = totalWeeks + value;
+    }
+    const updatedInfo = { ...builderInfo, frequency: updateFrequency };
+    updatedInfo.visits = totalVisits;
+    updatedInfo.months = Math.ceil(totalWeeks / 4);
+    setVisits(totalVisits);
+    setBuilderInfo(updatedInfo);
   };
   const handleCancel = () => {
     console.log("Clicked cancel button");
@@ -31,7 +71,11 @@ export const NewCarePlanTemplate = () => {
   };
   return (
     <>
-      <Button type="primary" style={{ display: "flex", alignItems: "center", gap: "10px" }} onClick={openBuilder}>
+      <Button
+        type="primary"
+        style={{ display: "flex", alignItems: "center", gap: "10px" }}
+        onClick={openBuilder}
+      >
         <FaPlusCircle /> Add Care Plan
       </Button>
       <Modal
@@ -45,7 +89,12 @@ export const NewCarePlanTemplate = () => {
           <Button key="back" onClick={handleCancel}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" loading={loading} onClick={handleBuildSubmit}>
+          <Button
+            key="submit"
+            type="primary"
+            loading={loading}
+            onClick={handleBuildSubmit}
+          >
             Add Care Plan
           </Button>,
         ]}
@@ -56,21 +105,29 @@ export const NewCarePlanTemplate = () => {
               <Input
                 type="text"
                 placeholder="Demo Care Plan"
-                readOnly={!editName}
                 name="planName"
                 onChange={handleChange}
-                prefix={<FaWrench onClick={() => setEditName(!editName)} />}
+                prefix={<FaWrench />}
               />
             </div>
             <div>
-              <Select placeholder="Stage of Care" defaultValue={""} onChange={handleChange}>
-                <Select.Option value="Initial Intensive Care">Initial Intensive Care</Select.Option>
-                <Select.Option value="Corrective Care">Corrective Care</Select.Option>
-                <Select.Option value="Wellness Care">Wellness Care</Select.Option>
-              </Select>
+              <select
+                placeholder="Stage of Care"
+                defaultValue={"Initial Intensive Care"}
+                onChange={handleChange}
+                name="stage"
+                style={{ marginLeft: "1.5rem" }}
+              >
+                <option value="Initial Intensive Care">
+                  Initial Intensive Care
+                </option>
+                <option value="Corrective Care">Corrective Care</option>
+                <option value="Wellness Care">Wellness Care</option>
+              </select>
             </div>
             <div>
-              <select placeholder="Template">
+              <select placeholder="Template" defaultValue={"template"}>
+                <option value="template">Template</option>
                 <option value="jack">Jack</option>
                 <option value="lucy">Lucy</option>
                 <option value="Yiminghe">yiminghe</option>
@@ -87,7 +144,7 @@ export const NewCarePlanTemplate = () => {
                       type="number"
                       className="inputNumber"
                       name="visits"
-                      defaultValue={36}
+                      value={visits}
                       min={0}
                       onChange={handleChange}
                     />
@@ -100,7 +157,7 @@ export const NewCarePlanTemplate = () => {
                       name="months"
                       type="number"
                       className="inputNumber"
-                      defaultValue={4}
+                      value={builderInfo.months}
                       min={1}
                       onChange={handleChange}
                     />
@@ -115,9 +172,9 @@ export const NewCarePlanTemplate = () => {
                     type="number"
                     name="fiveperweek"
                     className="inputNumber"
-                    defaultValue={0}
+                    defaultValue={builderInfo.frequency.fiveperweek}
                     min={0}
-                    onChange={handleChange}
+                    onChange={handleFrequency}
                   />{" "}
                   week(s)
                 </p>
@@ -127,9 +184,9 @@ export const NewCarePlanTemplate = () => {
                     type="number"
                     name="fourperweek"
                     className="inputNumber"
-                    defaultValue={0}
+                    defaultValue={builderInfo.frequency.fourperweek}
                     min={0}
-                    onChange={handleChange}
+                    onChange={handleFrequency}
                   />{" "}
                   week(s)
                 </p>
@@ -139,9 +196,9 @@ export const NewCarePlanTemplate = () => {
                     type="number"
                     name="threeperweek"
                     className="inputNumber"
-                    defaultValue={4}
+                    defaultValue={builderInfo.frequency.threeperweek}
                     min={0}
-                    onChange={handleChange}
+                    onChange={handleFrequency}
                   />{" "}
                   week(s)
                 </p>
@@ -151,9 +208,9 @@ export const NewCarePlanTemplate = () => {
                     type="number"
                     name="twoperweek"
                     className="inputNumber"
-                    defaultValue={12}
+                    defaultValue={builderInfo.frequency.twoperweek}
                     min={0}
-                    onChange={handleChange}
+                    onChange={handleFrequency}
                   />{" "}
                   week(s)
                 </p>
@@ -163,9 +220,9 @@ export const NewCarePlanTemplate = () => {
                     type="number"
                     name="oneperweek"
                     className="inputNumber"
-                    defaultValue={0}
+                    defaultValue={builderInfo.frequency.oneperweek}
                     min={0}
-                    onChange={handleChange}
+                    onChange={handleFrequency}
                   />{" "}
                   week(s)
                 </p>
@@ -175,9 +232,9 @@ export const NewCarePlanTemplate = () => {
                     type="number"
                     name="everyperweek"
                     className="inputNumber"
-                    defaultValue={0}
+                    defaultValue={builderInfo.frequency.everyperweek}
                     min={0}
-                    onChange={handleChange}
+                    onChange={handleFrequency}
                   />{" "}
                   week(s)
                 </p>
@@ -200,7 +257,12 @@ export const NewCarePlanTemplate = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
+                <Input
+                  type="number"
+                  className="inputNumber"
+                  min={0}
+                  defaultValue={36}
+                />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -218,7 +280,13 @@ export const NewCarePlanTemplate = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" name="adjustmentsqty" min={0} className="inputNumber" defaultValue={36} />
+                <Input
+                  type="number"
+                  name="adjustmentsqty"
+                  min={0}
+                  className="inputNumber"
+                  defaultValue={36}
+                />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -236,7 +304,12 @@ export const NewCarePlanTemplate = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
+                <Input
+                  type="number"
+                  className="inputNumber"
+                  min={0}
+                  defaultValue={36}
+                />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -254,7 +327,12 @@ export const NewCarePlanTemplate = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
+                <Input
+                  type="number"
+                  className="inputNumber"
+                  min={0}
+                  defaultValue={36}
+                />
               </Col>
               <Col span={2}>
                 <select placeholder="Stage of Care">
@@ -272,7 +350,12 @@ export const NewCarePlanTemplate = () => {
               </Col>
               <Col>
                 Qty:
-                <Input type="number" className="inputNumber" min={0} defaultValue={36} />
+                <Input
+                  type="number"
+                  className="inputNumber"
+                  min={0}
+                  defaultValue={36}
+                />
               </Col>
             </Row>
           </div>

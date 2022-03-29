@@ -68,15 +68,21 @@ const UserSettings = () => {
         autoComplete="off"
       >
         <Form.Item label="First Name" name="firstName">
-          <Input placeholder="Update your first name" defaultValue={user.firstName} />
+          <Input
+            placeholder="Update your first name"
+            defaultValue={user.firstName}
+          />
         </Form.Item>
 
         <Form.Item label="Last Name" name="lastName">
-          <Input placeholder="Update your last name" defaultValue={user.lastName} />
+          <Input
+            placeholder="Update your last name"
+            defaultValue={user.lastName}
+          />
         </Form.Item>
 
         <Form.Item label="Email" name="email">
-          <input readOnly defaultValue={user.email} type={"email"} />
+          <Input readOnly defaultValue={user.email} type={"email"} />
         </Form.Item>
 
         <Form.Item wrapperCol={{ offset: 4, span: 16 }}>
@@ -110,7 +116,9 @@ const UserSettings = () => {
           <Form.Item
             label="New Password"
             name="newPassword"
-            rules={[{ required: true, message: "Please input your new password!" }]}
+            rules={[
+              { required: true, message: "Please input your new password!" },
+            ]}
           >
             <Input.Password />
           </Form.Item>
