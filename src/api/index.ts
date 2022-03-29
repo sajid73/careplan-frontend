@@ -1,5 +1,6 @@
 import axios from "axios";
-import { IInsurance, ISchedule, IUser } from "../types";
+import { IExams, IInsurance, ISchedule, ITherapy, IUser } from "../types";
+import { IAddons } from "./../types.d";
 
 // const base = "http://localhost:3305";
 const base = "https://secret-mesa-25481.herokuapp.com";
@@ -252,5 +253,93 @@ export const deleteMember = async (tid: any) => {
     return res;
   } catch ({ message }) {
     console.log(message);
+  }
+};
+
+// addons api
+export const getAddonList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/addons`, { headers });
+    return res.data.addOnsList;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const createAddOn = async (info: IAddons) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/addons`, info, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// diagnosis api
+export const getDiagnosisList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/diagnosis`, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// exams api
+export const getExamList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/exams`, { headers });
+    return res.data.examList;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const createExam = async (info: IExams) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/exams`, info, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// therapies api
+export const getTherapyList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/therapies`, { headers });
+    return res.data.therapyList;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const createTherapy = async (info: ITherapy) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/therapies`, info, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
   }
 };

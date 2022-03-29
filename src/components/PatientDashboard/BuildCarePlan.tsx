@@ -3,14 +3,19 @@ import TextArea from "antd/lib/input/TextArea";
 import { useContext } from "react";
 import { AppContext } from "../../states/app.context";
 import { ICareplan } from "../../types";
+import { AddOnsCard } from "../Common/AddonsCard";
+import { ExamsCard } from "../Common/ExamsCard";
 import ScheduleCard from "../Common/ScheduleCard";
 import SelectInput from "../Common/SelectInput";
-import { ExamsCard } from "../Common/ExamsCard";
-import { XrayCard } from "../Common/XrayCard";
 import { TherapyCard } from "../Common/TherapyCard";
-import { AddOnsCard } from "../Common/AddonsCard";
+import { XrayCard } from "../Common/XrayCard";
 
-const stageOfCare = ["Initial Intensive Care", "Corrective Care", "Wellness Care", "Maintenance Care"];
+const stageOfCare = [
+  "Initial Intensive Care",
+  "Corrective Care",
+  "Wellness Care",
+  "Maintenance Care",
+];
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 export const demoPlan: ICareplan = {
   planName: "Care Plan 1",
@@ -45,15 +50,25 @@ const BuildCarePlan = () => {
       <div className="builder_header">
         <span>
           <p>Stage of Care</p>
-          <SelectInput options={[...stageOfCare]} placeholder={stageOfCare[0]} />
+          <SelectInput
+            options={[...stageOfCare]}
+            placeholder={stageOfCare[0]}
+          />
         </span>
         <span>
           <p>Care Plan</p>
-          <SelectInput options={["Care Plan Name"]} placeholder="Care Plan Name" />
+          <SelectInput
+            options={["Care Plan Name"]}
+            placeholder="Care Plan Name"
+          />
         </span>
         <span>
           <p>Phase of Degeneration</p>
-          <SelectInput size="small" options={stageOfDegenration} placeholder="phase of degen..." />
+          <SelectInput
+            size="small"
+            options={stageOfDegenration}
+            placeholder="phase of degen..."
+          />
         </span>
         <span>
           <p>Credit:</p>
@@ -77,7 +92,7 @@ const BuildCarePlan = () => {
         <ExamsCard />
         <XrayCard />
         <TherapyCard />
-        <AddOnsCard />,{" "}
+        <AddOnsCard />{" "}
       </div>
       <Row gutter={10}>
         <Col span={12}>

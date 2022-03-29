@@ -170,6 +170,7 @@ export const PrimaryInsurance = ({ insurance, type }: any) => {
                 id="visits_used"
               />
             </td>
+            Visits left: {insurance.visits_allowed - insurance.visits_used}
           </tr>
           <tr>
             <td>Allowed Percentage</td>

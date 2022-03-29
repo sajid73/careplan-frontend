@@ -1,26 +1,27 @@
 import { Col, Input, Row } from "antd";
 import { useContext, useEffect, useState } from "react";
+import { getTherapyList } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { therapiesDemoData } from "../../states/demoDb";
-import { IExams } from "../../types";
+import { ITherapy } from "../../types";
 
 export const TherapyCard = () => {
   const { selectedTherapy, setSelectedTherapy } = useContext(AppContext);
+  const [therapies, setTherapies] = useState<ITherapy[]>([]);
   const [total, setTotal] = useState(0);
   const isChecked = (code: number | string): boolean => {
     return !!selectedTherapy[code];
   };
   const getTotal = () => {
     const sums = Object.values(selectedTherapy).map((item: any) => {
-      return item.exam.cost * item.qty;
+      return item.therapy.cost * item.qty;
     });
     setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
   };
 
-  const handleCheck = (e: any, exam: IExams) => {
+  const handleCheck = (e: any, therapy: ITherapy) => {
     const { value, checked } = e.target;
     if (checked) {
-      setSelectedTherapy({ ...selectedTherapy, [value]: { exam, qty: 1 } });
+      setSelectedTherapy({ ...selectedTherapy, [value]: { therapy, qty: 1 } });
     } else {
       const newSelection = { ...selectedTherapy };
       delete newSelection[value];
@@ -35,8 +36,14 @@ export const TherapyCard = () => {
     }
   };
 
+  const gettingTherapyList = async () => {
+    const therapyList = await getTherapyList();
+    if (therapyList) setTherapies(therapyList);
+  };
+
   useEffect(() => {
     getTotal();
+    gettingTherapyList();
   }, [selectedTherapy]);
   return (
     <div className="builder_item">
@@ -45,7 +52,7 @@ export const TherapyCard = () => {
         <p>Qty</p>
         <p>Cost</p>
       </div>
-      {therapiesDemoData.map((therapy) => (
+      {therapies.map((therapy) => (
         <div className="builder_card" key={therapy.code}>
           <span className="flex">
             <input

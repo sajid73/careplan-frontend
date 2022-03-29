@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.scss";
+import OptionsExam from "./components/Dashboard/OptionsExam";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
 import BuildCarePlan from "./components/PatientDashboard/BuildCarePlan";
@@ -30,6 +31,7 @@ function App() {
         <Route path="user-settings" element={<UserSettings />} />
         <Route path="insurance" element={<Insurance />} />
         <Route path="care-plan" element={<CurrentCarePlan />} />
+        <Route path="update-options" element={<OptionsExam />} />
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
       </Route>
       <Route path="/register" element={<Register />} />

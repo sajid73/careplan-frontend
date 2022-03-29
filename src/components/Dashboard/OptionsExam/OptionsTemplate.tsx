@@ -1,0 +1,134 @@
+import {
+  Button,
+  Card,
+  Form,
+  Input,
+  InputNumber,
+  Modal,
+  notification,
+  Skeleton,
+} from "antd";
+import React, { useEffect, useState } from "react";
+
+interface IOptions {
+  name: string;
+  code: number | string;
+  cost: number;
+}
+
+const OptionsTemplate = ({ data, type, addData }: any) => {
+  const [modal, setModal] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [loadSkeleton, setLoadSkeleton] = useState(false);
+  const [list, setList] = useState([]);
+  const handleGettingData = async () => {
+    setLoadSkeleton(true);
+    const res = await data();
+    setLoadSkeleton(false);
+    setList(res);
+  };
+  const handleSubmit = async (values: any) => {
+    setLoading(true);
+    const res = await addData(values);
+    if (!res || res.status !== 201) {
+      setLoading(false);
+      setModal(false);
+      notification["error"]({
+        message: "Something went wrong!",
+        description: "Please try again.",
+      });
+      return;
+    } else {
+      setLoading(false);
+      setModal(false);
+      notification["success"]({
+        message: `A new ${type} added`,
+        description: "Data added sucessful",
+      });
+      handleGettingData();
+    }
+  };
+
+  useEffect(() => {
+    handleGettingData();
+  }, []);
+  return (
+    <>
+      {loadSkeleton ? (
+        <Skeleton active />
+      ) : (
+        <Card
+          title={type}
+          extra={
+            <Button type="primary" onClick={() => setModal(!modal)}>
+              Add
+            </Button>
+          }
+          style={{ width: 300, margin: "15px" }}
+        >
+          <table style={{ textAlign: "center", width: "100%" }}>
+            <tr>
+              <th>Code</th>
+              <th>Name</th>
+              <th>Cost</th>
+            </tr>
+            {list.map((item: IOptions) => (
+              <tr key={item.code}>
+                <td>{item.code}</td>
+                <td>{item.name}</td>
+                <td>{item.cost}</td>
+              </tr>
+            ))}
+          </table>
+        </Card>
+      )}
+      {/* modal section  */}
+      <Modal
+        title={`Add new ${type}`}
+        visible={modal}
+        confirmLoading={loading}
+        onCancel={() => setModal(false)}
+        // width={600}
+        footer={null}
+      >
+        <Form
+          name={type}
+          labelCol={{ span: 8 }}
+          wrapperCol={{ span: 16 }}
+          onFinish={handleSubmit}
+        >
+          <Form.Item
+            label="Name"
+            name="name"
+            rules={[{ required: true, message: "Please input name" }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item
+            label="Code"
+            name="code"
+            rules={[{ required: true, message: "Please input code" }]}
+          >
+            <InputNumber min={0} style={{ width: "100%" }} />
+          </Form.Item>
+
+          <Form.Item
+            label="Cost"
+            name="cost"
+            rules={[{ required: true, message: "Please input cost" }]}
+          >
+            <InputNumber min={0} style={{ width: "100%" }} />
+          </Form.Item>
+          <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+            <Button type="primary" htmlType="submit">
+              Submit
+            </Button>
+          </Form.Item>
+        </Form>
+      </Modal>
+    </>
+  );
+};
+
+export default OptionsTemplate;
