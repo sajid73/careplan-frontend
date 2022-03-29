@@ -1,32 +1,17 @@
-import React, { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { refreshUser } from "../api";
-import { IExams, ISchedule, ITherapy, IXrays } from "../types";
-import { caseType, examsDemoData } from "./demoDb";
-
-type ScheduleData = {
-  caseType?: string;
-  feeSchedule?: ISchedule;
-  quantity: number;
-  total: number;
-};
-
-export type ExamData = {
-  exam: IExams;
-  qty: number;
-};
-export type XrayData = {
-  xray: IXrays;
-  qty: number;
-};
-export type TherapyData = {
-  therapy: ITherapy;
-  qty: number;
-};
-
-export type AddonsData = {
-  therapy: ITherapy;
-  qty: number;
-};
+import {
+  AddonsData,
+  ExamData,
+  IExams,
+  ISchedule,
+  ITherapy,
+  IXrays,
+  ScheduleData,
+  TherapyData,
+  XrayData,
+} from "../types";
+import { caseType } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {

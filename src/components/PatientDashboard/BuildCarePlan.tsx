@@ -1,6 +1,6 @@
 import { Col, Input, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { AppContext } from "../../states/app.context";
 import { ICareplan } from "../../types";
 import ScheduleCard from "../Common/ScheduleCard";
@@ -32,8 +32,7 @@ export const demoPlan: ICareplan = {
 };
 
 const BuildCarePlan = () => {
-  const { user, getTotalCost } = useContext(AppContext);
-  const [cost, setCost] = useState({ totalCost: 0, patientCost: 0 });
+  const { getTotalCost } = useContext(AppContext);
 
   // useEffect(() => {
   //   const newCost = calculatePayment(demoPlan, user?.primary);
@@ -70,7 +69,7 @@ const BuildCarePlan = () => {
         </p>
         <p>
           <strong>Patient Cost:</strong>
-          <p>{cost?.patientCost}</p>
+          <p>{0}</p>
         </p>
       </div>
       <div className="care_plan_container">

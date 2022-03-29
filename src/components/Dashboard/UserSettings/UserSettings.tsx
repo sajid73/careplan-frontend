@@ -73,15 +73,10 @@ const UserSettings = () => {
 
         <Form.Item label="Last Name" name="lastName">
           <Input placeholder="Update your last name" defaultValue={user.lastName} />
-          <Input placeholder={user.firstName} />
-        </Form.Item>
-
-        <Form.Item label="Last Name" name="lastName">
-          <Input placeholder={user.lastName} />
         </Form.Item>
 
         <Form.Item label="Email" name="email">
-          <Input placeholder={user.email} type={"email"} />
+          <input readOnly defaultValue={user.email} type={"email"} />
         </Form.Item>
 
         <Form.Item wrapperCol={{ offset: 4, span: 16 }}>

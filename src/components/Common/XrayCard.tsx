@@ -2,7 +2,7 @@ import { Col, Input, Row } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../../states/app.context";
 import { xraysDemoData } from "../../states/demoDb";
-import { IExams, IXrays } from "../../types";
+import { IXrays } from "../../types";
 
 export const XrayCard = () => {
   const { selectedXray, setSelectedXray } = useContext(AppContext);

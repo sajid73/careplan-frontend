@@ -111,3 +111,43 @@ export interface ITherapy {
   code: number | string;
   cost: number;
 }
+
+export type ScheduleData = {
+  caseType?: string;
+  feeSchedule?: ISchedule;
+  quantity: number;
+  total: number;
+};
+
+export type ExamData = {
+  exam: IExams;
+  qty: number;
+};
+export type XrayData = {
+  xray: IXrays;
+  qty: number;
+};
+export type TherapyData = {
+  therapy: ITherapy;
+  qty: number;
+};
+
+export type AddonsData = {
+  therapy: ITherapy;
+  qty: number;
+};
+
+export interface IFullCarePlan {
+  schedule: ScheduleData;
+  exams: ExamData;
+  therapy: TherapyData;
+  addons: AddonsData;
+  xray: XrayData;
+  stageOfCare: string;
+  carePlan: ICareplan;
+  phaseOfDegeneration: string;
+  credit: number;
+  balance: number;
+  patientID: string;
+}
+

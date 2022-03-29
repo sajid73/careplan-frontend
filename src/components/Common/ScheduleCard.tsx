@@ -1,5 +1,5 @@
-import { Col, Input, InputNumber, Radio, Row, Select, Space } from "antd";
-import React, { useContext, useEffect, useState } from "react";
+import { Col, Input, Radio, Row, Select, Space } from "antd";
+import { useContext, useEffect, useState } from "react";
 import { AppContext } from "../../states/app.context";
 import { caseType, feeSchedulesData } from "../../states/demoDb";
 import { ISchedule } from "../../types";
