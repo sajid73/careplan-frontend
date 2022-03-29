@@ -2,7 +2,7 @@ import { Col, Input, Row } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { getAddonList } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { IAddons, IExams } from "../../types";
+import { IAddons } from "../../types";
 
 export const AddOnsCard = () => {
   const { selectedAddons, setSelectedAddons } = useContext(AppContext);
@@ -13,15 +13,15 @@ export const AddOnsCard = () => {
   };
   const getTotal = () => {
     const sums = Object.values(selectedAddons).map((item: any) => {
-      return item.exam.cost * item.qty;
+      return item.addon.cost * item.qty;
     });
     setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
   };
 
-  const handleCheck = (e: any, exam: IExams) => {
+  const handleCheck = (e: any, addon: IAddons) => {
     const { value, checked } = e.target;
     if (checked) {
-      setSelectedAddons({ ...selectedAddons, [value]: { exam, qty: 1 } });
+      setSelectedAddons({ ...selectedAddons, [value]: { addon, qty: 1 } });
     } else {
       const newSelection = { ...selectedAddons };
       delete newSelection[value];

@@ -43,7 +43,6 @@ export const ExamsCard = () => {
   };
 
   useEffect(() => {
-    console.log(selectedExam);
     getTotal();
     gettingExamList();
   }, [selectedExam]);
