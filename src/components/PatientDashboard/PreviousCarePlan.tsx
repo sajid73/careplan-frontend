@@ -1,8 +1,17 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import { FaWrench } from "react-icons/fa";
 import { VscCopy } from "react-icons/vsc";
+import { useNavigate } from "react-router-dom";
+import { AppContext } from "../../states/app.context";
 
 const PreviousCarePlan = () => {
+  const { user } = useContext(AppContext);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!user.email) navigate("/login");
+    if (user?.role !== "patient") navigate("/");
+  }, [user]);
   return (
     <div>
       <p>Previous Care Plans</p>

@@ -41,8 +41,8 @@ export interface IInsurance {
   individual_deductable_Met: number;
   family_deductable: number;
   family_deductable_Met: number;
-  start_meeting_deductable: string;
-  benefitsBase?: {
+  start_meeting_deductable: "yes" | "no" | "n/a";
+  benefitsBase: {
     type?: "Calendar" | "Benefit";
     date?: Date;
   };
@@ -52,10 +52,10 @@ export interface IInsurance {
   amount_max_per_visit: number | undefined;
   visit_co_pay: number;
   exam_co_pay: number;
-  co_insurance?: number | string;
+  co_insurance: number | string;
   x_ray_coverage: "yes" | "no" | "n/a";
   x_ray_percent_coverage: number | undefined;
-  x_rays_subject_to_deductable?: "yes" | "no";
+  x_rays_subject_to_deductable: "yes" | "no";
 }
 
 export interface IUser {
@@ -93,23 +93,35 @@ export interface IExams {
   name: string;
   code: number | string;
   cost: number;
+  companyCost: {
+    [key: string]: number;
+  };
 }
 
 export interface IXrays {
   name: string;
   code: number | string;
   cost: number;
+  companyCost: {
+    [key: string]: number;
+  };
 }
 export interface IAddons {
   name: string;
   code: number | string;
   cost: number;
+  companyCost: {
+    [key: string]: number;
+  };
 }
 
 export interface ITherapy {
   name: string;
   code: number | string;
   cost: number;
+  companyCost: {
+    [key: string]: number;
+  };
 }
 
 export type ScheduleData = {

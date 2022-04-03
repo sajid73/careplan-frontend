@@ -1,4 +1,4 @@
-import { IAddons, IExams, ISchedule, ITherapy, IXrays } from "../types";
+import { IAddons, IExams, IInsurance, ISchedule, ITherapy, IXrays } from "../types";
 
 export const users = [
   {
@@ -87,24 +87,46 @@ export const feeSchedulesData: ISchedule[] = [
 ];
 
 export const examsDemoData: IExams[] = [
-  { name: "Demo Exams 1", code: 55011, cost: 35 },
-  { name: "Demo Exams 2", code: 55021, cost: 44 },
-  { name: "Demo Exams 3", code: 55012, cost: 45 },
+  { name: "Demo Exams 1", code: 55011, cost: 35, companyCost: { red: 30, blue: 32 } },
+  { name: "Demo Exams 2", code: 55021, cost: 44, companyCost: { red: 30 } },
+  { name: "Demo Exams 3", code: 55012, cost: 45, companyCost: { red: 30 } },
 ];
 
 export const xraysDemoData: IXrays[] = [
-  { name: "Demo xrays 1", code: 75011, cost: 55 },
-  { name: "Demo xrays 2", code: 75021, cost: 50 },
-  { name: "Demo xrays 3", code: 75012, cost: 48 },
+  { name: "Demo xrays 1", code: 75011, cost: 55, companyCost: { red: 30 } },
+  { name: "Demo xrays 2", code: 75021, cost: 50, companyCost: { red: 30 } },
+  { name: "Demo xrays 3", code: 75012, cost: 48, companyCost: {} },
 ];
 
 export const therapiesDemoData: ITherapy[] = [
-  { name: "Therapy demo 1", code: 88011, cost: 24 },
-  { name: "Therapy demo 2", code: 88012, cost: 30 },
+  { name: "Therapy demo 1", code: 88011, cost: 24, companyCost: { red: 30 } },
+  { name: "Therapy demo 2", code: 88012, cost: 30, companyCost: { red: 30 } },
 ];
 export const addonsDemoData: IAddons[] = [
-  { name: "Foam Roller", code: 33011, cost: 20 },
-  { name: "Denne Roller", code: 33012, cost: 20 },
+  { name: "Foam Roller", code: 33011, cost: 20, companyCost: { red: 30 } },
+  { name: "Denne Roller", code: 33012, cost: 20, companyCost: { red: 30 } },
 ];
 
 export const caseType = ["Personal Injury", "Insurance", "Medicare", "Cash"];
+
+export const demoInsurance: IInsurance = {
+  company: "Blue Dragon",
+  effective_date: new Date("1 Jan, 2022"),
+  expiration_date: new Date("31 Dec, 2022"),
+  exam_co_pay: 80,
+  family_deductable: 3000,
+  family_deductable_Met: 1000,
+  individual_deductable: 2000,
+  individual_deductable_Met: 1200,
+  start_meeting_deductable: "yes",
+  visits_allowed: 30,
+  benefitsBase: { type: "Benefit", date: new Date() },
+  visits_used: 5,
+  allowed_percentage: 80,
+  amount_max_per_visit: 50,
+  visit_co_pay: 20,
+  co_insurance: 50,
+  x_ray_coverage: "yes",
+  x_ray_percent_coverage: 50,
+  x_rays_subject_to_deductable: "yes",
+};

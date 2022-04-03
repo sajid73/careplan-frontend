@@ -1,5 +1,6 @@
 import { Alert, Button, Form, Input, message, Modal } from "antd";
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { changePassword, updateUser } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import "./UserSettings.scss";
@@ -7,6 +8,11 @@ import "./UserSettings.scss";
 const UserSettings = () => {
   const { user } = useContext(AppContext);
   const [isError, setIsError] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!user.email) navigate("/login");
+  }, [user]);
 
   const handlePassChange = async (value: any) => {
     if (value.newPassword === value.retypePass) {
@@ -68,17 +74,11 @@ const UserSettings = () => {
         autoComplete="off"
       >
         <Form.Item label="First Name" name="firstName">
-          <Input
-            placeholder="Update your first name"
-            defaultValue={user.firstName}
-          />
+          <Input placeholder="Update your first name" defaultValue={user.firstName} />
         </Form.Item>
 
         <Form.Item label="Last Name" name="lastName">
-          <Input
-            placeholder="Update your last name"
-            defaultValue={user.lastName}
-          />
+          <Input placeholder="Update your last name" defaultValue={user.lastName} />
         </Form.Item>
 
         <Form.Item label="Email" name="email">
@@ -116,9 +116,7 @@ const UserSettings = () => {
           <Form.Item
             label="New Password"
             name="newPassword"
-            rules={[
-              { required: true, message: "Please input your new password!" },
-            ]}
+            rules={[{ required: true, message: "Please input your new password!" }]}
           >
             <Input.Password />
           </Form.Item>

@@ -6,15 +6,10 @@ import { AppContext } from "../../states/app.context";
 import { LoadingScreen } from "../LoadingScreen";
 const { Content, Sider } = Layout;
 
-const adminMenus = [
-  "patient-list",
-  "fee-schedule",
-  "care-plans-builder",
-  "team-members",
-];
-const patientMenus = ["insurance", "care-plan", "previous-plan", "schedule"];
+const adminMenus = ["patient-list", "fee-schedule", "care-plans-builder", "team-members", "update-options"];
+const patientMenus = ["insurance", "care-plan", "previous-care-plans", "schedule"];
 
-const index = () => {
+const Index = () => {
   const { user, setUser, loading } = useContext(AppContext);
   const [currentMenu, setCurrentMenu] = useState("1");
   const navigate = useNavigate();
@@ -30,11 +25,9 @@ const index = () => {
   const isManagement = ["administrator", "management"].includes(user.role);
 
   useEffect(() => {
-    if (routeLocation === "user-settings") setCurrentMenu("5");
+    if (routeLocation === "user-settings") setCurrentMenu("6");
     else {
-      const menu = isManagement
-        ? adminMenus.indexOf(routeLocation) + 1
-        : patientMenus.indexOf(routeLocation) + 1;
+      const menu = isManagement ? adminMenus.indexOf(routeLocation) + 1 : patientMenus.indexOf(routeLocation) + 1;
       setCurrentMenu(menu.toString());
     }
   }, [user, routeLocation]);
@@ -122,4 +115,4 @@ const index = () => {
   );
 };
 
-export default index;
+export default Index;
