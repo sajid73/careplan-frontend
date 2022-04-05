@@ -30,7 +30,6 @@ export const ExamsCard = () => {
   };
 
   const handleQty = (e: any, code: number | string) => {
-    console.log(e, code);
     if (selectedExam[code]) {
       const update = { ...selectedExam[code], qty: e.target.valueAsNumber };
       setSelectedExam({ ...selectedExam, [code]: update });

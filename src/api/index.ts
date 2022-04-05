@@ -66,7 +66,7 @@ export const getAllSchedule = async () => {
       },
     };
     const res = await axios.get(`${base}/fee-schedule`, config);
-    return res.data.schedules;
+    return res.data;
   } catch (error) {
     console.log(error);
   }
@@ -338,6 +338,20 @@ export const createTherapy = async (info: ITherapy) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.post(`${base}/therapies`, info, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const createCarePlan = async (info: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/careplan/template`, info, {
+      headers,
+    });
     return res;
   } catch (error) {
     console.log(error);

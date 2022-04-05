@@ -1,9 +1,20 @@
-import { Button, Col, Input, Modal, Radio, Row, Space } from "antd";
-import { useState } from "react";
+import { Button, Col, Input, Modal, notification, Row } from "antd";
+import { useContext, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
+import { getAddonList, getExamList, getTherapyList } from "../../../api";
+import { AppContext } from "../../../states/app.context";
 import { ICareplan } from "../../../types";
+import CareOptionsTemplate from "./CareOptionsTemplate";
 
 export const NewCarePlanTemplate = () => {
+  const {
+    selectedExam,
+    setSelectedExam,
+    selectedAddons,
+    setSelectedAddons,
+    selectedTherapy,
+    setSelectedTherapy,
+  } = useContext(AppContext);
   const [newTemplate, setNewTemplate] = useState<ICareplan>({} as ICareplan);
   const [builderInfo, setBuilderInfo] = useState({
     planName: "",
@@ -39,6 +50,11 @@ export const NewCarePlanTemplate = () => {
     }, 2000);
     console.log("Handleing submit");
     console.log(builderInfo);
+    notification["warn"]({
+      message: "API integration isn't completed yet",
+      description:
+        "API integration is in process. After that, submission will be available",
+    });
   };
   const handleFrequency = (e: any) => {
     let totalVisits = 0;
@@ -241,122 +257,24 @@ export const NewCarePlanTemplate = () => {
               </Col>
             </Row>
             <Row gutter={16}>
-              <Col span={2}>
-                <select placeholder="Stage of Care">
-                  <option value="jack">Jack</option>
-                  <option value="lucy">Lucy</option>
-                  <option value="Yiminghe">yiminghe</option>
-                </select>
-                <Radio.Group>
-                  <Space direction="vertical">
-                    <Radio value={1}>option A</Radio>
-                    <Radio value={2}>option B</Radio>
-                    <Radio value={3}>option C</Radio>
-                  </Space>
-                </Radio.Group>
-              </Col>
-              <Col>
-                Qty:
-                <Input
-                  type="number"
-                  className="inputNumber"
-                  min={0}
-                  defaultValue={36}
-                />
-              </Col>
-              <Col span={2}>
-                <select placeholder="Stage of Care">
-                  <option value="jack">Jack</option>
-                  <option value="lucy">Lucy</option>
-                  <option value="Yiminghe">yiminghe</option>
-                </select>
-                <Radio.Group>
-                  <Space direction="vertical">
-                    <Radio value={1}>option A</Radio>
-                    <Radio value={2}>option B</Radio>
-                    <Radio value={3}>option C</Radio>
-                  </Space>
-                </Radio.Group>
-              </Col>
-              <Col>
-                Qty:
-                <Input
-                  type="number"
-                  name="adjustmentsqty"
-                  min={0}
-                  className="inputNumber"
-                  defaultValue={36}
-                />
-              </Col>
-              <Col span={2}>
-                <select placeholder="Stage of Care">
-                  <option value="jack">Jack</option>
-                  <option value="lucy">Lucy</option>
-                  <option value="Yiminghe">yiminghe</option>
-                </select>
-                <Radio.Group>
-                  <Space direction="vertical">
-                    <Radio value={1}>option A</Radio>
-                    <Radio value={2}>option B</Radio>
-                    <Radio value={3}>option C</Radio>
-                  </Space>
-                </Radio.Group>
-              </Col>
-              <Col>
-                Qty:
-                <Input
-                  type="number"
-                  className="inputNumber"
-                  min={0}
-                  defaultValue={36}
-                />
-              </Col>
-              <Col span={2}>
-                <select placeholder="Stage of Care">
-                  <option value="jack">Jack</option>
-                  <option value="lucy">Lucy</option>
-                  <option value="Yiminghe">yiminghe</option>
-                </select>
-                <Radio.Group>
-                  <Space direction="vertical">
-                    <Radio value={1}>option A</Radio>
-                    <Radio value={2}>option B</Radio>
-                    <Radio value={3}>option C</Radio>
-                  </Space>
-                </Radio.Group>
-              </Col>
-              <Col>
-                Qty:
-                <Input
-                  type="number"
-                  className="inputNumber"
-                  min={0}
-                  defaultValue={36}
-                />
-              </Col>
-              <Col span={2}>
-                <select placeholder="Stage of Care">
-                  <option value="jack">Jack</option>
-                  <option value="lucy">Lucy</option>
-                  <option value="Yiminghe">yiminghe</option>
-                </select>
-                <Radio.Group>
-                  <Space direction="vertical">
-                    <Radio value={1}>option A</Radio>
-                    <Radio value={2}>option B</Radio>
-                    <Radio value={3}>option C</Radio>
-                  </Space>
-                </Radio.Group>
-              </Col>
-              <Col>
-                Qty:
-                <Input
-                  type="number"
-                  className="inputNumber"
-                  min={0}
-                  defaultValue={36}
-                />
-              </Col>
+              <CareOptionsTemplate
+                type="Add ons"
+                options={selectedAddons}
+                setoptions={setSelectedAddons}
+                gettingData={getAddonList}
+              />
+              <CareOptionsTemplate
+                type="Exams"
+                options={selectedExam}
+                setoptions={setSelectedExam}
+                gettingData={getExamList}
+              />
+              <CareOptionsTemplate
+                type="Therapies"
+                options={selectedTherapy}
+                setoptions={setSelectedTherapy}
+                gettingData={getTherapyList}
+              />
             </Row>
           </div>
         </div>

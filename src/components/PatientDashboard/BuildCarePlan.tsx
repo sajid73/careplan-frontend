@@ -1,6 +1,8 @@
-import { Col, Input, Row } from "antd";
+import { Button, Col, Input, notification, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { createCarePlan, getAllSchedule } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { ICareplan } from "../../types";
 import { AddOnsCard } from "../Common/AddonsCard";
@@ -37,13 +39,94 @@ export const demoPlan: ICareplan = {
 };
 
 const BuildCarePlan = () => {
-  const { getTotalCost } = useContext(AppContext);
+  const navigate = useNavigate();
+  const { getTotalCost, selectedExam, selectedAddons, selectedTherapy, user } =
+    useContext(AppContext);
+  const [carePlan, setCarePlan] = useState({
+    balance: 0,
+    credit: 0,
+    totalCost: getTotalCost(),
+    totalPay: getTotalCost(),
+    monthlyPay: getTotalCost() / 4,
+  });
+  const [soc, setSoc] = useState();
+  const [cp, setCp] = useState();
+  const [pod, setPod] = useState();
+  const [fs, setFs] = useState([]);
+  const [schedules, setSchedules] = useState();
+  const fList: any[] = [];
 
   // useEffect(() => {
   //   const newCost = calculatePayment(demoPlan, user?.primary);
   //   console.log(newCost);
   //   setCost(newCost);
   // }, [user]);
+  const handleChange = (e: any) => {
+    const updatedInfo = {
+      ...carePlan,
+      [e.target.name]: e.target.value,
+    };
+    setCarePlan(updatedInfo);
+  };
+
+  const submitCarePlan = async () => {
+    if (!soc || !cp || !pod) {
+      notification["warn"]({
+        message: "Select an option!",
+        description: "Please select an option",
+      });
+      return;
+    }
+    const newCarePlan = {
+      ...carePlan,
+      stageOfCare: soc,
+      carePlanType: cp,
+      phaseOfDegeneration: pod,
+      selectedAddons,
+      selectedExam,
+      selectedTherapy,
+      schedules,
+      totalCost: getTotalCost(),
+      totalPay: getTotalCost(),
+      monthlyPay: getTotalCost() / 4,
+    };
+    for (const [key, value] of Object.entries(newCarePlan)) {
+      if (value === 0) {
+        notification["warn"]({
+          message: "Validation error!",
+          description: `Please check ${key} input field. It cann't be zero or empty`,
+        });
+        return;
+      }
+    }
+
+    console.log(newCarePlan);
+
+    const res = await createCarePlan(newCarePlan);
+    if (res?.status === 404) {
+      notification["error"]({
+        message: "Can not submit",
+        description: "Try again",
+      });
+    } else {
+      notification["success"]({
+        message: "Submitting",
+        description: "Please wait...",
+      });
+    }
+  };
+
+  const gettingFeeSchedules = async () => {
+    const fsList = await getAllSchedule();
+    if (fsList) {
+      const result = fsList.schedules.map((a: any) => a.scheduleName);
+      setFs(result);
+    }
+  };
+
+  useEffect(() => {
+    gettingFeeSchedules();
+  }, [soc]);
 
   return (
     <>
@@ -51,13 +134,23 @@ const BuildCarePlan = () => {
         <span>
           <p>Stage of Care</p>
           <SelectInput
+            setOption={setSoc}
             options={[...stageOfCare]}
             placeholder={stageOfCare[0]}
           />
         </span>
         <span>
+          <p>Fee Schedule</p>
+          <SelectInput
+            setOption={setSchedules}
+            options={[...fs]}
+            placeholder={fs[0]}
+          />
+        </span>
+        <span>
           <p>Care Plan</p>
           <SelectInput
+            setOption={setCp}
             options={["Care Plan Name"]}
             placeholder="Care Plan Name"
           />
@@ -65,6 +158,7 @@ const BuildCarePlan = () => {
         <span>
           <p>Phase of Degeneration</p>
           <SelectInput
+            setOption={setPod}
             size="small"
             options={stageOfDegenration}
             placeholder="phase of degen..."
@@ -72,11 +166,21 @@ const BuildCarePlan = () => {
         </span>
         <span>
           <p>Credit:</p>
-          <Input type="number" placeholder="credit" />
+          <Input
+            type="number"
+            name="credit"
+            placeholder="credit"
+            onChange={handleChange}
+          />
         </span>
         <span>
           <p>Balance:</p>
-          <Input type="number" placeholder="balance" />
+          <Input
+            type="number"
+            name="balance"
+            placeholder="balance"
+            onChange={handleChange}
+          />
         </span>
         <p>
           <strong>Total Cost:</strong>
@@ -94,6 +198,20 @@ const BuildCarePlan = () => {
           <strong>Monthly:</strong>
           <p>{getTotalCost() / 4}</p>
         </p>
+        <br />
+        <p>
+          <strong>Insurance Coverage: </strong>
+          <p>$ {user.primaryInsurance.individual_deductable}</p>
+        </p>
+        <p>
+          <strong>Insurance Out of Pocket: </strong>
+          <p>
+            ${" "}
+            {getTotalCost() - user.primaryInsurance.individual_deductable <= 0
+              ? 0
+              : getTotalCost() - user.primaryInsurance.individual_deductable}
+          </p>
+        </p>
       </div>
       <div className="care_plan_container">
         <ScheduleCard />
@@ -102,6 +220,13 @@ const BuildCarePlan = () => {
         <TherapyCard />
         <AddOnsCard />{" "}
       </div>
+      <Button
+        type="primary"
+        style={{ marginBottom: "1rem" }}
+        onClick={submitCarePlan}
+      >
+        Add Care Plan
+      </Button>
       <Row gutter={10}>
         <Col span={12}>
           <TextArea rows={24} placeholder="PDF area" />

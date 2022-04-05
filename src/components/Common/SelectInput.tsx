@@ -5,7 +5,7 @@ const { Option } = Select;
 
 const SelectInput = (props: any) => {
   const handleChange = (value: any) => {
-    console.log(`selected ${value}`);
+    props.setOption(value);
   };
   return (
     <>
