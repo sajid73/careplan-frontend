@@ -1,8 +1,7 @@
 import { Button, Col, Input, notification, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { createCarePlan, getAllSchedule } from "../../api";
+import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { ICareplan } from "../../types";
 import { AddOnsCard } from "../Common/AddonsCard";
@@ -39,7 +38,6 @@ export const demoPlan: ICareplan = {
 };
 
 const BuildCarePlan = () => {
-  const navigate = useNavigate();
   const { getTotalCost, selectedExam, selectedAddons, selectedTherapy, user } =
     useContext(AppContext);
   const [carePlan, setCarePlan] = useState({
@@ -53,8 +51,8 @@ const BuildCarePlan = () => {
   const [cp, setCp] = useState();
   const [pod, setPod] = useState();
   const [fs, setFs] = useState([]);
+  const [carePlanType, setCarePlanType] = useState([]);
   const [schedules, setSchedules] = useState();
-  const fList: any[] = [];
 
   // useEffect(() => {
   //   const newCost = calculatePayment(demoPlan, user?.primary);
@@ -80,7 +78,7 @@ const BuildCarePlan = () => {
     const newCarePlan = {
       ...carePlan,
       stageOfCare: soc,
-      carePlanType: cp,
+      carePlan: cp,
       phaseOfDegeneration: pod,
       selectedAddons,
       selectedExam,
@@ -119,13 +117,22 @@ const BuildCarePlan = () => {
   const gettingFeeSchedules = async () => {
     const fsList = await getAllSchedule();
     if (fsList) {
-      const result = fsList.schedules.map((a: any) => a.scheduleName);
+      const result = fsList.schedules.map((s: any) => s.scheduleName);
       setFs(result);
+    }
+  };
+
+  const gettingCarePlanTypes = async () => {
+    const CPList = await getCarePlanTypeList();
+    if (CPList) {
+      const result = CPList.plansType.map((cp: any) => cp.planName);
+      setCarePlanType(result);
     }
   };
 
   useEffect(() => {
     gettingFeeSchedules();
+    gettingCarePlanTypes();
   }, [soc]);
 
   return (
@@ -144,15 +151,15 @@ const BuildCarePlan = () => {
           <SelectInput
             setOption={setSchedules}
             options={[...fs]}
-            placeholder={fs[0]}
+            placeholder={"Selecte Fee Schedule"}
           />
         </span>
         <span>
           <p>Care Plan</p>
           <SelectInput
             setOption={setCp}
-            options={["Care Plan Name"]}
-            placeholder="Care Plan Name"
+            options={[...carePlanType]}
+            placeholder="Select Care Plan"
           />
         </span>
         <span>
@@ -171,6 +178,7 @@ const BuildCarePlan = () => {
             name="credit"
             placeholder="credit"
             onChange={handleChange}
+            required
           />
         </span>
         <span>

@@ -2,8 +2,8 @@ import axios from "axios";
 import { IExams, IInsurance, ISchedule, ITherapy, IUser } from "../types";
 import { IAddons } from "./../types.d";
 
-// const base = "http://localhost:3305";
-const base = "https://secret-mesa-25481.herokuapp.com";
+const base = "http://localhost:3305";
+// const base = "https://secret-mesa-25481.herokuapp.com";
 // const base = "https://dry-wave-62399.herokuapp.com";
 
 export const registerUser = async (user: IUser) => {
@@ -350,6 +350,46 @@ export const createCarePlan = async (info: any) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.post(`${base}/careplan/template`, info, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const createCarePlanType = async (info: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/careplan/type`, info, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getCarePlanTypeList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/careplan/type`, { headers });
+    return res.data.data;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getCarePlanTypeBySOC = async (stageOfCare: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/careplan/type`, stageOfCare, {
       headers,
     });
     return res;

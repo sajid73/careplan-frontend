@@ -6,8 +6,19 @@ import { AppContext } from "../../states/app.context";
 import { LoadingScreen } from "../LoadingScreen";
 const { Content, Sider } = Layout;
 
-const adminMenus = ["patient-list", "fee-schedule", "care-plans-builder", "team-members", "update-options"];
-const patientMenus = ["insurance", "care-plan", "previous-care-plans", "schedule"];
+const adminMenus = [
+  "patient-list",
+  "fee-schedule",
+  "care-plans-builder",
+  "team-members",
+  "update-options",
+];
+const patientMenus = [
+  "insurance",
+  "care-plan",
+  "previous-care-plans",
+  "schedule",
+];
 
 const Index = () => {
   const { user, setUser, loading } = useContext(AppContext);
@@ -27,7 +38,9 @@ const Index = () => {
   useEffect(() => {
     if (routeLocation === "user-settings") setCurrentMenu("6");
     else {
-      const menu = isManagement ? adminMenus.indexOf(routeLocation) + 1 : patientMenus.indexOf(routeLocation) + 1;
+      const menu = isManagement
+        ? adminMenus.indexOf(routeLocation) + 1
+        : patientMenus.indexOf(routeLocation) + 1;
       setCurrentMenu(menu.toString());
     }
   }, [user, routeLocation]);
@@ -37,6 +50,7 @@ const Index = () => {
     if (!res) return;
     setUser({});
     localStorage.clear();
+    navigate("/");
   };
   if (loading) return <LoadingScreen />;
   return (

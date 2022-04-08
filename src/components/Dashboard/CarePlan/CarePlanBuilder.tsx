@@ -1,9 +1,13 @@
-import { Button, Col, Input, Modal, notification, Row } from "antd";
+import { Button, Col, Input, Modal, Row } from "antd";
 import { useContext, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
-import { getAddonList, getExamList, getTherapyList } from "../../../api";
+import {
+  createCarePlanType,
+  getAddonList,
+  getExamList,
+  getTherapyList,
+} from "../../../api";
 import { AppContext } from "../../../states/app.context";
-import { ICareplan } from "../../../types";
 import CareOptionsTemplate from "./CareOptionsTemplate";
 
 export const NewCarePlanTemplate = () => {
@@ -15,10 +19,7 @@ export const NewCarePlanTemplate = () => {
     selectedTherapy,
     setSelectedTherapy,
   } = useContext(AppContext);
-  const [newTemplate, setNewTemplate] = useState<ICareplan>({} as ICareplan);
   const [builderInfo, setBuilderInfo] = useState({
-    planName: "",
-    stage: "",
     visits: 0,
     months: 0,
     frequency: {
@@ -33,11 +34,14 @@ export const NewCarePlanTemplate = () => {
   const [visits, setVisits] = useState(0);
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [exams, setExams] = useState([]);
+  const [therapies, setTherapies] = useState([]);
+  const [addons, setAddons] = useState([]);
   const openBuilder = () => {
     setOpenModal(true);
   };
 
-  const handleChange = (e: any) => {
+  const handleChange = async (e: any) => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
     setBuilderInfo(updatedInfo);
     console.log(updatedInfo);
@@ -46,16 +50,19 @@ export const NewCarePlanTemplate = () => {
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
-      setOpenModal(false);
+      // setOpenModal(false);
     }, 2000);
-    console.log("Handleing submit");
-    console.log(builderInfo);
-    notification["warn"]({
-      message: "API integration isn't completed yet",
-      description:
-        "API integration is in process. After that, submission will be available",
-    });
+    const careBuilder = {
+      ...builderInfo,
+      exams: exams,
+      addon: addons,
+      therapies: therapies,
+    };
+    console.log(careBuilder);
+    const res = await createCarePlanType(careBuilder);
+    console.log(res);
   };
+
   const handleFrequency = (e: any) => {
     let totalVisits = 0;
     let totalWeeks = 0;
@@ -82,7 +89,6 @@ export const NewCarePlanTemplate = () => {
     setBuilderInfo(updatedInfo);
   };
   const handleCancel = () => {
-    console.log("Clicked cancel button");
     setOpenModal(false);
   };
   return (
@@ -124,14 +130,14 @@ export const NewCarePlanTemplate = () => {
                 name="planName"
                 onChange={handleChange}
                 prefix={<FaWrench />}
+                required
               />
             </div>
             <div>
               <select
                 placeholder="Stage of Care"
-                defaultValue={"Initial Intensive Care"}
                 onChange={handleChange}
-                name="stage"
+                name="stageOfCare"
                 style={{ marginLeft: "1.5rem" }}
               >
                 <option value="Initial Intensive Care">
@@ -139,16 +145,17 @@ export const NewCarePlanTemplate = () => {
                 </option>
                 <option value="Corrective Care">Corrective Care</option>
                 <option value="Wellness Care">Wellness Care</option>
+                <option value="Maintenance Care">Maintenance Care</option>
               </select>
             </div>
-            <div>
+            {/* <div>
               <select placeholder="Template" defaultValue={"template"}>
                 <option value="template">Template</option>
                 <option value="jack">Jack</option>
                 <option value="lucy">Lucy</option>
                 <option value="Yiminghe">yiminghe</option>
               </select>
-            </div>
+            </div> */}
           </div>
           <div>
             <Row justify="start">
@@ -262,18 +269,24 @@ export const NewCarePlanTemplate = () => {
                 options={selectedAddons}
                 setoptions={setSelectedAddons}
                 gettingData={getAddonList}
+                setData={setAddons}
+                data={addons}
               />
               <CareOptionsTemplate
                 type="Exams"
                 options={selectedExam}
                 setoptions={setSelectedExam}
                 gettingData={getExamList}
+                setData={setExams}
+                data={exams}
               />
               <CareOptionsTemplate
                 type="Therapies"
                 options={selectedTherapy}
                 setoptions={setSelectedTherapy}
                 gettingData={getTherapyList}
+                setData={setTherapies}
+                data={therapies}
               />
             </Row>
           </div>

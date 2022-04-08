@@ -7,9 +7,10 @@ const CareOptionsTemplate = ({
   options,
   setoptions,
   gettingData,
+  setData,
+  data,
 }: any) => {
   const [values, setValues] = useState<IExams[]>([]);
-  console.log(options);
 
   const isChecked = (code: number | string): boolean => {
     return !!options[code];
@@ -19,10 +20,20 @@ const CareOptionsTemplate = ({
     const { value, checked } = e.target;
     if (checked) {
       setoptions({ ...options, [value]: { item, qty: 1 } });
+      data.push({
+        code: item.code,
+        cost: item.cost,
+        qty: 1,
+        companyCost: { ...item.companyCost },
+      });
+      setData(data);
     } else {
       const newSelection = { ...options };
       delete newSelection[value];
       setoptions(newSelection);
+      const found = data.find((element: any) => element.code === item.code);
+      const index = data.indexOf(found);
+      data.splice(index, 1);
     }
   };
 
@@ -31,6 +42,16 @@ const CareOptionsTemplate = ({
       const update = { ...options[code], qty: e.target.valueAsNumber };
       setoptions({ ...options, [code]: update });
     }
+    const found = data.find((element: any) => element.code === code);
+    const index = data.indexOf(found);
+    data.splice(index, 1);
+    data.push({
+      code: found.code,
+      cost: found.cost,
+      qty: e.target.valueAsNumber,
+      companyCost: { ...found.companyCost },
+    });
+    setData(data);
   };
 
   const getData = async () => {
