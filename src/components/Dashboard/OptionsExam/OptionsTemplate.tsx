@@ -6,21 +6,38 @@ import {
   InputNumber,
   Modal,
   notification,
+  Select,
   Skeleton,
 } from "antd";
 import React, { useEffect, useState } from "react";
+import UpdateModal from "./UpdateModal";
+const { Option } = Select;
 
 interface IOptions {
   name: string;
   code: number | string;
   cost: number;
+  companyCost: {
+    [key: string]: number;
+  };
 }
 
-const OptionsTemplate = ({ data, type, addData }: any) => {
+const OptionsTemplate = ({
+  data,
+  type,
+  addData,
+  updateData,
+  deleteData,
+}: any) => {
   const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [loadSkeleton, setLoadSkeleton] = useState(false);
   const [list, setList] = useState([]);
+
+  // update modal section
+  const [updateModal, setUpdateModal] = useState(false);
+  const [UpdateLoading, setUpdateLoading] = useState(false);
+
   const handleGettingData = async () => {
     setLoadSkeleton(true);
     const res = await data();
@@ -30,6 +47,7 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
   const handleSubmit = async (values: any) => {
     setLoading(true);
     const res = await addData(values);
+
     if (!res || res.status !== 201) {
       setLoading(false);
       setModal(false);
@@ -67,18 +85,23 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
           style={{ width: 300, margin: "15px" }}
         >
           <table style={{ textAlign: "center", width: "100%" }}>
-            <tr>
+            <thead>
+              <th> </th>
               <th>Code</th>
               <th>Name</th>
               <th>Cost</th>
-            </tr>
-            {list.map((item: IOptions) => (
-              <tr key={item.code}>
-                <td>{item.code}</td>
-                <td>{item.name}</td>
-                <td>{item.cost}</td>
-              </tr>
-            ))}
+            </thead>
+            <tbody>
+              {list.map((item: IOptions) => (
+                <UpdateModal
+                  key={item.code}
+                  item={item}
+                  updateData={updateData}
+                  loadData={handleGettingData}
+                  deleteData={deleteData}
+                />
+              ))}
+            </tbody>
           </table>
         </Card>
       )}
@@ -88,13 +111,12 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
         visible={modal}
         confirmLoading={loading}
         onCancel={() => setModal(false)}
-        // width={600}
         footer={null}
       >
         <Form
           name={type}
-          labelCol={{ span: 8 }}
-          wrapperCol={{ span: 16 }}
+          labelCol={{ span: 6 }}
+          wrapperCol={{ span: 18 }}
           onFinish={handleSubmit}
         >
           <Form.Item
@@ -120,6 +142,32 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
           >
             <InputNumber min={0} style={{ width: "100%" }} />
           </Form.Item>
+          {/* Company cost section */}
+          <Form.Item label="Company Cost">
+            <Input.Group compact>
+              <Form.Item
+                name={["companyCost", "name"]}
+                noStyle
+                rules={[{ required: false, message: "Name is required" }]}
+              >
+                <Select placeholder="Select name">
+                  <Option value="red">Red</Option>
+                  <Option value="yellow">Yellow</Option>
+                </Select>
+              </Form.Item>
+              <Form.Item
+                name={["companyCost", "cost"]}
+                noStyle
+                rules={[{ required: false, message: "Cost is required" }]}
+              >
+                <Input
+                  style={{ width: "50%" }}
+                  placeholder="Input company cost"
+                />
+              </Form.Item>
+            </Input.Group>
+          </Form.Item>
+          {/* Company cost section */}
           <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
             <Button type="primary" htmlType="submit">
               Submit

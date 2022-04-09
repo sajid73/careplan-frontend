@@ -1,5 +1,12 @@
 import axios from "axios";
-import { IExams, IInsurance, ISchedule, ITherapy, IUser } from "../types";
+import {
+  IExams,
+  IInsurance,
+  ISchedule,
+  ITherapy,
+  IUser,
+  IXrays,
+} from "../types";
 import { IAddons } from "./../types.d";
 
 const base = "http://localhost:3305";
@@ -281,16 +288,80 @@ export const createAddOn = async (info: IAddons) => {
   }
 };
 
-// diagnosis api
-export const getDiagnosisList = async () => {
+export const updateAddon = async (id: string, update: any) => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.patch(`${base}/addons/${id}`, update, config);
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const deleteAddon = async (id: any) => {
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.get(`${base}/diagnosis`, { headers });
+    const res = await axios.delete(`${base}/addons/${id}`, { headers });
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+// xray api
+export const createXray = async (info: IXrays) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/xrays`, info, { headers });
     return res;
   } catch (error) {
     console.log(error);
+  }
+};
+
+export const getXrayList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/xrays`, { headers });
+    return res.data.XrayList;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const updateXray = async (id: string, update: any) => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.patch(`${base}/xrays/${id}`, update, config);
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const deleteXray = async (id: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/xrays/${id}`, { headers });
+    return res;
+  } catch ({ message }) {
+    console.log(message);
   }
 };
 
@@ -319,6 +390,32 @@ export const createExam = async (info: IExams) => {
   }
 };
 
+export const updateExam = async (id: string, update: any) => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.patch(`${base}/exams/${id}`, update, config);
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const deleteExam = async (id: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/exams/${id}`, { headers });
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
 // therapies api
 export const getTherapyList = async () => {
   try {
@@ -344,6 +441,33 @@ export const createTherapy = async (info: ITherapy) => {
   }
 };
 
+export const updateTherapy = async (id: string, update: any) => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.patch(`${base}/therapies/${id}`, update, config);
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const deleteTherapy = async (id: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/therapies/${id}`, { headers });
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+// care plan api
 export const createCarePlan = async (info: any) => {
   try {
     const headers = {
