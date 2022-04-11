@@ -33,6 +33,7 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
   const handleSubmit = async (values: any) => {
     setLoading(true);
     const res = await addData({ ...values, companyCost: allCompanyCost });
+    console.log({ ...values, companyCost: allCompanyCost });
     if (!res || res.status !== 201) {
       setLoading(false);
       setModal(false);
@@ -53,7 +54,9 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
   };
 
   const handleCompanyName = (e: any) => {
-    setCompanyCost({ [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0 });
+    setCompanyCost({
+      [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0,
+    });
   };
   const handleCompanyCost = (cost: number) => {
     setCompanyCost({ [Object.keys(companyCost)?.[0]]: cost });
@@ -67,10 +70,16 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
   const addCompanyCost = () => {
     const isExisting = isCompanyExists();
     if (isExisting) {
-      alert("company name already exists");
+      Modal.error({
+        title: "company name already exists",
+        content: "Make sure to enter correct company name",
+      });
       return;
     }
-    setAllCompanyCost({ ...allCompanyCost, [Object.keys(companyCost)[0]]: Object.values(companyCost)[0] });
+    setAllCompanyCost({
+      ...allCompanyCost,
+      [Object.keys(companyCost)[0]]: Object.values(companyCost)[0],
+    });
     setCompanyCost({});
   };
 
@@ -116,24 +125,42 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
         // width={600}
         footer={null}
       >
-        <Form name={type} labelCol={{ span: 8 }} wrapperCol={{ span: 16 }} onFinish={handleSubmit}>
-          <Form.Item label="Name" name="name" rules={[{ required: true, message: "Please input name" }]}>
+        <Form
+          name={type}
+          labelCol={{ span: 8 }}
+          wrapperCol={{ span: 16 }}
+          onFinish={handleSubmit}
+        >
+          <Form.Item
+            label="Name"
+            name="name"
+            rules={[{ required: true, message: "Please input name" }]}
+          >
             <Input />
           </Form.Item>
 
-          <Form.Item label="Code" name="code" rules={[{ required: true, message: "Please input code" }]}>
+          <Form.Item
+            label="Code"
+            name="code"
+            rules={[{ required: true, message: "Please input code" }]}
+          >
             <InputNumber min={0} style={{ width: "100%" }} />
           </Form.Item>
 
-          <Form.Item label="Cost" name="cost" rules={[{ required: true, message: "Please input cost" }]}>
+          <Form.Item
+            label="Cost"
+            name="cost"
+            rules={[{ required: true, message: "Please input cost" }]}
+          >
             <InputNumber min={0} style={{ width: "100%" }} />
           </Form.Item>
-          <div>
+          <Form.Item label="Company Cost">
             <Input
               type="text"
               value={Object.keys(companyCost)?.[0] || ""}
               onChange={handleCompanyName}
               placeholder="Enter company name"
+              style={{ width: "50%", marginRight: "10px" }}
             />
             <InputNumber
               min={0}
@@ -141,11 +168,16 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
               placeholder="Company cost"
               onChange={handleCompanyCost}
             />
-            <button type="button" onClick={addCompanyCost}>
+            <Button
+              type="primary"
+              ghost
+              onClick={addCompanyCost}
+              style={{ marginTop: "10px" }}
+            >
               Add Company Cost
-            </button>
-          </div>
-          <div>
+            </Button>
+          </Form.Item>
+          <div style={{ textAlign: "center", margin: "20px" }}>
             {Object.keys(allCompanyCost)?.map((cost) => (
               <p key={cost}>
                 <strong>{cost}</strong>: {allCompanyCost[cost]}{" "}
