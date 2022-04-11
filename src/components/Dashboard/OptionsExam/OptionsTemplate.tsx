@@ -6,12 +6,11 @@ import {
   InputNumber,
   Modal,
   notification,
-  Select,
   Skeleton,
 } from "antd";
 import React, { useEffect, useState } from "react";
+import { CompanyCost } from "../../../types";
 import UpdateModal from "./UpdateModal";
-const { Option } = Select;
 
 interface IOptions {
   name: string;
@@ -31,6 +30,8 @@ const OptionsTemplate = ({
 }: any) => {
   const [modal, setModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [allCompanyCost, setAllCompanyCost] = useState<CompanyCost>({});
+  const [companyCost, setCompanyCost] = useState<CompanyCost>({});
   const [loadSkeleton, setLoadSkeleton] = useState(false);
   const [list, setList] = useState([]);
 
@@ -46,8 +47,7 @@ const OptionsTemplate = ({
   };
   const handleSubmit = async (values: any) => {
     setLoading(true);
-    const res = await addData(values);
-
+    const res = await addData({ ...values, companyCost: allCompanyCost });
     if (!res || res.status !== 201) {
       setLoading(false);
       setModal(false);
@@ -65,6 +65,33 @@ const OptionsTemplate = ({
       });
       handleGettingData();
     }
+  };
+
+  const handleCompanyName = (e: any) => {
+    setCompanyCost({
+      [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0,
+    });
+  };
+  const handleCompanyCost = (cost: number) => {
+    setCompanyCost({ [Object.keys(companyCost)?.[0]]: cost });
+  };
+
+  const isCompanyExists = () => {
+    if (Object.keys(companyCost)[0] in allCompanyCost) return true;
+    return false;
+  };
+
+  const addCompanyCost = () => {
+    const isExisting = isCompanyExists();
+    if (isExisting) {
+      alert("company name already exists");
+      return;
+    }
+    setAllCompanyCost({
+      ...allCompanyCost,
+      [Object.keys(companyCost)[0]]: Object.values(companyCost)[0],
+    });
+    setCompanyCost({});
   };
 
   useEffect(() => {
@@ -115,8 +142,8 @@ const OptionsTemplate = ({
       >
         <Form
           name={type}
-          labelCol={{ span: 6 }}
-          wrapperCol={{ span: 18 }}
+          labelCol={{ span: 8 }}
+          wrapperCol={{ span: 16 }}
           onFinish={handleSubmit}
         >
           <Form.Item
@@ -142,32 +169,30 @@ const OptionsTemplate = ({
           >
             <InputNumber min={0} style={{ width: "100%" }} />
           </Form.Item>
-          {/* Company cost section */}
-          <Form.Item label="Company Cost">
-            <Input.Group compact>
-              <Form.Item
-                name={["companyCost", "name"]}
-                noStyle
-                rules={[{ required: false, message: "Name is required" }]}
-              >
-                <Select placeholder="Select name">
-                  <Option value="red">Red</Option>
-                  <Option value="yellow">Yellow</Option>
-                </Select>
-              </Form.Item>
-              <Form.Item
-                name={["companyCost", "cost"]}
-                noStyle
-                rules={[{ required: false, message: "Cost is required" }]}
-              >
-                <Input
-                  style={{ width: "50%" }}
-                  placeholder="Input company cost"
-                />
-              </Form.Item>
-            </Input.Group>
-          </Form.Item>
-          {/* Company cost section */}
+          <div>
+            <Input
+              type="text"
+              value={Object.keys(companyCost)?.[0] || ""}
+              onChange={handleCompanyName}
+              placeholder="Enter company name"
+            />
+            <InputNumber
+              min={0}
+              value={companyCost[Object.keys(companyCost)?.[0]] || 0}
+              placeholder="Company cost"
+              onChange={handleCompanyCost}
+            />
+            <button type="button" onClick={addCompanyCost}>
+              Add Company Cost
+            </button>
+          </div>
+          <div>
+            {Object.keys(allCompanyCost)?.map((cost) => (
+              <p key={cost}>
+                <strong>{cost}</strong>: {allCompanyCost[cost]}{" "}
+              </p>
+            ))}
+          </div>
           <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
             <Button type="primary" htmlType="submit">
               Submit

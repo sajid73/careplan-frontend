@@ -54,7 +54,7 @@ const ScheduleCard = () => {
           ))}
         </Select>
         <Input type="number" size="small" min={1} defaultValue={0} onChange={handleQty} name="numberOfVisits" />
-        <p>${selectedData.feeSchedule?.amount}</p>
+        <p>${selectedData.feeSchedule?.cost}</p>
       </div>
       <div>
         <Radio.Group value={selectedData?.feeSchedule?.code || availableSchedule?.[0]?.code}>

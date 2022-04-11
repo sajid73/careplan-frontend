@@ -1,8 +1,8 @@
-import { Button, Checkbox, Input, Modal, Select } from "antd";
+import { Button, Checkbox, Input, InputNumber, Modal, Select } from "antd";
 import React, { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { addFeeSchedule } from "../../../api";
-import { ISchedule, IUser } from "../../../types";
+import { CompanyCost, ISchedule, IUser } from "../../../types";
 
 type IProps = {
   setSchedules: any;
@@ -13,7 +13,11 @@ const caseType = ["Personal Injury", "Insurance", "Cash", "Medicare"];
 export const AddSchedule = ({ setSchedules }: IProps) => {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [newSchedule, setNewSchedule] = useState<ISchedule>({});
+  const [newSchedule, setNewSchedule] = useState<ISchedule>({} as ISchedule);
+
+  const [allCompanyCost, setAllCompanyCost] = useState<CompanyCost>({});
+  const [companyCost, setCompanyCost] = useState<CompanyCost>({});
+
   const showModal = () => {
     setVisible(true);
   };
@@ -31,12 +35,34 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
     }
   };
   const validateForm = () => {
-    const { scheduleName, code, description, category, amount } = newSchedule;
-    if (scheduleName && code && description && category && amount) {
+    const { scheduleName, code, description, category, cost } = newSchedule;
+    if (scheduleName && code && description && category && cost) {
       console.log("valid first name");
     }
     return true;
   };
+  const handleCompanyName = (e: any) => {
+    setCompanyCost({ [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0 });
+  };
+  const handleCompanyCost = (cost: number) => {
+    setCompanyCost({ [Object.keys(companyCost)?.[0]]: cost });
+  };
+
+  const isCompanyExists = () => {
+    if (Object.keys(companyCost)[0] in allCompanyCost) return true;
+    return false;
+  };
+
+  const addCompanyCost = () => {
+    const isExisting = isCompanyExists();
+    if (isExisting) {
+      alert("company name already exists");
+      return;
+    }
+    setAllCompanyCost({ ...allCompanyCost, [Object.keys(companyCost)[0]]: Object.values(companyCost)[0] });
+    setCompanyCost({});
+  };
+
   const handleAddSchedule = async () => {
     const isValid = validateForm();
     if (!isValid) {
@@ -45,12 +71,12 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
     }
     setLoading(true);
 
-    const addResponse = await addFeeSchedule(newSchedule);
+    const addResponse = await addFeeSchedule({ ...newSchedule, companyCost: allCompanyCost });
     console.log(addResponse);
     if (addResponse) {
       setVisible(false);
       setLoading(false);
-      setNewSchedule({});
+      setNewSchedule({} as ISchedule);
       setSchedules((schedules: ISchedule[]) => [...schedules, addResponse]);
       return;
     }
@@ -103,20 +129,45 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
           />
           <Input
             onChange={handleChange}
-            value={newSchedule.amount}
-            name="amount"
-            min={0}
-            type="number"
-            placeholder="amount"
-          />
-          <Input
-            onChange={handleChange}
             value={newSchedule.code}
             name="code"
             min={0}
             type="number"
             placeholder="Code"
           />
+          <Input
+            onChange={handleChange}
+            value={newSchedule.cost}
+            name="cost"
+            min={0}
+            type="number"
+            placeholder="cost"
+          />
+          <div>
+            <Input
+              type="text"
+              value={Object.keys(companyCost)?.[0] || ""}
+              onChange={handleCompanyName}
+              placeholder="Enter company name"
+            />
+            <InputNumber
+              min={0}
+              value={companyCost[Object.keys(companyCost)?.[0]] || 0}
+              placeholder="Company cost"
+              onChange={handleCompanyCost}
+            />
+            <button type="button" onClick={addCompanyCost}>
+              Add Company Cost
+            </button>
+          </div>
+          <div>
+            {Object.keys(allCompanyCost)?.map((cost) => (
+              <p key={cost}>
+                <strong>{cost}</strong>: {allCompanyCost[cost]}{" "}
+              </p>
+            ))}
+          </div>
+
           <Select defaultValue={newSchedule.caseType} onChange={handleCaseType}>
             {caseType.map((type) => (
               <Select.Option value={type} key={type}>
