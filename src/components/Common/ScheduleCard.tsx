@@ -13,8 +13,7 @@ const ScheduleCard = () => {
   };
 
   const updateTotal = () => {
-    const total =
-      (selectedData.feeSchedule?.amount || 0) * selectedData.quantity;
+    const total = (selectedData.feeSchedule?.cost || 0) * selectedData.quantity;
     updateData({ total });
   };
 

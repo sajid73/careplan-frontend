@@ -57,11 +57,11 @@ export const AppContextProvider = ({ children }: any) => {
   };
   const getCarePlan = () => {
     return {
-      adjustment: selectedData,
+      adjustments: selectedData,
       exams: selectedExam,
-      xray: selectedXray,
+      xrays: selectedXray,
       addons: selectedAddons,
-      therapy: selectedTherapy,
+      therapies: selectedTherapy,
     };
   };
   const context = {

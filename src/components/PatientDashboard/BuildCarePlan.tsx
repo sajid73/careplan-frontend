@@ -1,7 +1,7 @@
 import { Button, Col, Input, notification, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
-import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
+import { getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
@@ -49,7 +49,13 @@ const BuildCarePlan = () => {
 
   const submitCarePlan = async () => {
     const plan = getCarePlan();
-    console.log(plan);
+    // console.log(plan);
+    // const { insuranceCost, userCost } = calculateCost(
+    //   plan,
+    //   user.primaryInsurance
+    // );
+    // console.log(insuranceCost);
+    // console.log("user cost : ", userCost);
     if (!soc || !cp || !pod) {
       notification["warn"]({
         message: "Select an option!",
@@ -62,7 +68,7 @@ const BuildCarePlan = () => {
       stageOfCare: soc,
       carePlan: cp,
       phaseOfDegeneration: pod,
-      plan,
+      ...plan,
       schedules,
       totalCost: getTotalCost(),
       totalPay: getTotalCost(),
@@ -80,18 +86,20 @@ const BuildCarePlan = () => {
 
     console.log(newCarePlan);
 
-    const res = await createCarePlan(newCarePlan);
-    if (res?.status === 404) {
-      notification["error"]({
-        message: "Can not submit",
-        description: "Try again",
-      });
-    } else {
-      notification["success"]({
-        message: "Submitting",
-        description: "Please wait...",
-      });
-    }
+    // const res = await createCarePlan(newCarePlan);
+    // if (res?.status === 404) {
+    //   notification["error"]({
+    //     message: "Can not submit",
+    //     description: "Try again",
+    //   });
+    //   console.log(res.data);
+    //   console.log(res.data._id);
+    // } else {
+    //   notification["success"]({
+    //     message: "Submitting",
+    //     description: "Please wait...",
+    //   });
+    // }
   };
 
   const gettingFeeSchedules = async () => {

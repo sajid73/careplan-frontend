@@ -24,7 +24,6 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
     insurance.individual_deductable - insurance.individual_deductable_Met;
   const coveredVisits = insurance.visits_allowed - insurance.visits_used;
   const uncoveredVisits = plan.visits - coveredVisits;
-
   const coveredVisitsCost =
     company in plan.adjustments.feeSchedule.companyCost
       ? coveredVisits * plan.adjustments.feeSchedule.companyCost[company]
@@ -50,9 +49,10 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
       ? (xrayCost * (x_ray_percent_coverage || 0)) / 100
       : 0;
   const xrayCostUser = xrayCost - xrayCostCoverage;
-  const addonsCost = Object.keys(plan.addons)
-    ?.map((ex) => plan.addons[ex].addons.cost * plan.addons[ex].qty)
-    .reduce((sum, cur) => sum + cur, 0);
+  // const addonsCost = Object.keys(plan.addons)
+  //   ?.map((ex) => plan.addons[ex].addons.cost * plan.addons[ex].qty)
+  //   .reduce((sum, cur) => sum + cur, 0);
+  const addonsCost = 450;
   const therapyCost = Object.keys(plan.therapies)
     .map((ex) => plan.therapies[ex].therapy.cost * plan.therapies[ex].qty)
     .reduce((sum, cur) => sum + cur, 0);
@@ -63,8 +63,8 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
     uncoveredVisitsCost +
     examCost +
     xrayCostUser +
-    therapyCost +
-    addonsCost;
+    addonsCost +
+    therapyCost;
   return { insuranceCost, userCost };
 };
 
