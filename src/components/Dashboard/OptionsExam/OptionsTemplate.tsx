@@ -6,7 +6,7 @@ import {
   InputNumber,
   Modal,
   notification,
-  Skeleton
+  Skeleton,
 } from "antd";
 import React, { useEffect, useState } from "react";
 import { CompanyCost } from "../../../types";
@@ -164,7 +164,6 @@ const OptionsTemplate = ({
             <InputNumber min={0} style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item label="Company Cost">
-          <div>
             <Input
               type="text"
               value={Object.keys(companyCost)?.[0] || ""}

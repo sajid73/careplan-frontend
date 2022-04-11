@@ -1,7 +1,7 @@
 import { Button, Col, Input, notification, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
-import { useContext, useState } from "react";
-import { getAllSchedule, getCarePlanTypeList } from "../../api";
+import { useContext, useEffect, useState } from "react";
+import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
@@ -40,11 +40,11 @@ const BuildCarePlan = () => {
   //   setCost(newCost);
   // }, [user]);
   const handleChange = (e: any) => {
-    // const updatedInfo = {
-    //   ...carePlan,
-    //   [e.target.name]: e.target.value,
-    // };
-    // setCarePlan(updatedInfo);
+    const updatedInfo = {
+      ...carePlan,
+      [e.target.name]: e.target.value,
+    };
+    setCarePlan(updatedInfo);
   };
 
   const submitCarePlan = async () => {
@@ -80,49 +80,40 @@ const BuildCarePlan = () => {
 
     console.log(newCarePlan);
 
-    // const res = await createCarePlan(newCarePlan);
-    // if (res?.status === 404) {
-    //   notification["error"]({
-    //     message: "Can not submit",
-    //     description: "Try again",
-    //   });
-    // } else {
-    //   notification["success"]({
-    //     message: "Submitting",
-    //     description: "Please wait...",
-    //   });
-    // }
+    const res = await createCarePlan(newCarePlan);
+    if (res?.status === 404) {
+      notification["error"]({
+        message: "Can not submit",
+        description: "Try again",
+      });
+    } else {
+      notification["success"]({
+        message: "Submitting",
+        description: "Please wait...",
+      });
+    }
   };
 
   const gettingFeeSchedules = async () => {
     const fsList = await getAllSchedule();
     if (fsList) {
-      const result = fsList.schedules.map((s: any) => s.scheduleName);
-      // setFs(result);
+      const result = fsList.map((s: any) => s.scheduleName);
+      setFs(result);
     }
   };
 
   const gettingCarePlanTypes = async () => {
     const CPList = await getCarePlanTypeList();
     if (CPList) {
-      const result = CPList.plansType.map((cp: any) => cp.planName);
-      // setCarePlanType(result);
+      const result = CPList.map((cp: any) => cp.planName);
+      setCarePlanType(result);
     }
   };
 
-  // useEffect(() => {
-  //   gettingFeeSchedules();
-  //   gettingCarePlanTypes();
-  // }, [soc]);
-
-  const saveCarePlan = () => {
-    const plan = getCarePlan();
-    // get insurance info
-    // calculate payment
-    // make a careplan object
-    // save careplan to database
-    console.log(plan);
-  };
+  useEffect(() => {
+    gettingFeeSchedules();
+    gettingCarePlanTypes();
+  }, [soc]);
 
   return (
     <>
@@ -130,28 +121,31 @@ const BuildCarePlan = () => {
         <span>
           <p>Stage of Care</p>
           <SelectInput
+            setOption={setSoc}
             options={[...stageOfCare]}
             placeholder={stageOfCare[0]}
           />
         </span>
         <span>
           <p>Fee Schedule</p>
-          {/* <SelectInput
+          <SelectInput
             setOption={setSchedules}
             options={[...fs]}
             placeholder={"Selecte Fee Schedule"}
-          /> */}
+          />
         </span>
         <span>
           <p>Care Plan</p>
           <SelectInput
-            options={["Care Plan Name"]}
+            setOption={setCp}
+            options={carePlanType}
             placeholder="Care Plan Name"
           />
         </span>
         <span>
           <p>Phase of Degeneration</p>
           <SelectInput
+            setOption={setPod}
             size="small"
             options={stageOfDegenration}
             placeholder="phase of degen..."
@@ -192,8 +186,19 @@ const BuildCarePlan = () => {
           <strong>Monthly:</strong>
           <p>{getTotalCost() / 4}</p>
         </p>
+        <br />
         <p>
-          <button onClick={saveCarePlan}>Save Plan</button>
+          <strong>Insurance Coverage: </strong>
+          <p>$ {user.primaryInsurance.individual_deductable}</p>
+        </p>
+        <p>
+          <strong>Insurance Out of Pocket: </strong>
+          <p>
+            ${" "}
+            {getTotalCost() - user.primaryInsurance.individual_deductable <= 0
+              ? 0
+              : getTotalCost() - user.primaryInsurance.individual_deductable}
+          </p>
         </p>
       </div>
       <div className="care_plan_container">
