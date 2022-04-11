@@ -17,24 +17,24 @@ const stageOfCare = [
   "Maintenance Care",
 ];
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
-export const demoPlan: ICareplan = {
-  planName: "Care Plan 1",
-  frequency: {
-    fiveperweek: 0,
-    fourperweek: 4,
-    threeperweek: 4,
-    twoperweek: 4,
-    oneperweek: 8,
-    everyperweek: 0,
-  },
-  months: 4,
-  visits: 40,
-  adjustments: { code: 98302, qty: 12 },
-  exams: { code: 5454, qty: 1 },
-  xrays: { code: 34353, qty: 2 },
-  addon: [{ name: "denneroll", qty: 1 }],
-  therapies: { code: 34534, qty: 0 },
-};
+// export const demoPlan: ICareplan = {
+//   planName: "Care Plan 1",
+//   frequency: {
+//     fiveperweek: 0,
+//     fourperweek: 4,
+//     threeperweek: 4,
+//     twoperweek: 4,
+//     oneperweek: 8,
+//     everyperweek: 0,
+//   },
+//   months: 4,
+//   visits: 40,
+//   adjustments: { code: 98302, qty: 12 },
+//   exams: { code: 5454, qty: 1 },
+//   xrays: { code: 34353, qty: 2 },
+//   addon: [{ name: "denneroll", qty: 1 }],
+//   therapies: { code: 34534, qty: 0 },
+// };
 
 const BuildCarePlan = () => {
   const { getTotalCost, getCarePlan } = useContext(AppContext);
@@ -47,6 +47,7 @@ const BuildCarePlan = () => {
 
   const saveCarePlan = () => {
     const plan = getCarePlan();
+    // get insurance info
     // calculate payment
     // make a careplan object
     // save careplan to database

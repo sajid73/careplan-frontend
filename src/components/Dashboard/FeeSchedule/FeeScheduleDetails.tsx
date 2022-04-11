@@ -26,12 +26,11 @@ const FeeScheduleDetails = ({ item }: Props) => {
     }
   };
   const validateForm = () => {
-    const { scheduleName, code, description, category, amount } =
-      updateSchedule;
-    if (scheduleName && code && description && category && amount) {
-      console.log("valid first name");
+    const { scheduleName, code, description, category, cost } = updateSchedule;
+    if (scheduleName && code && description && category && cost) {
+      return true;
     }
-    return true;
+    return false;
   };
   const handleAddSchedule = async () => {
     const isValid = validateForm();
@@ -45,7 +44,7 @@ const FeeScheduleDetails = ({ item }: Props) => {
     console.log(addResponse);
     if (addResponse) {
       setLoading(false);
-      setUpdateSchedule({});
+      setUpdateSchedule({} as ISchedule);
       setScheduleModal(false);
       message.success("Fee schedule updated");
       return;
@@ -57,14 +56,10 @@ const FeeScheduleDetails = ({ item }: Props) => {
     <>
       <tr>
         <td>
-          <FaWrench
-            style={{ cursor: "pointer" }}
-            onClick={() => setScheduleModal(true)}
-          />{" "}
-          {item.scheduleName}
+          <FaWrench style={{ cursor: "pointer" }} onClick={() => setScheduleModal(true)} /> {item.scheduleName}
         </td>
         <td>{item.description} </td>
-        <td>$ {item.amount} </td>
+        <td>$ {item.cost} </td>
         <td>{item.caseType} </td>
       </tr>
       <Modal
@@ -76,12 +71,7 @@ const FeeScheduleDetails = ({ item }: Props) => {
           <Button key="back" onClick={() => setScheduleModal(false)}>
             Cancel
           </Button>,
-          <Button
-            key="submit"
-            type="primary"
-            loading={loading}
-            onClick={handleAddSchedule}
-          >
+          <Button key="submit" type="primary" loading={loading} onClick={handleAddSchedule}>
             Update Schedule
           </Button>,
         ]}
@@ -108,11 +98,11 @@ const FeeScheduleDetails = ({ item }: Props) => {
           />
           <Input
             onChange={handleChange}
-            value={updateSchedule.amount}
-            name="amount"
+            value={updateSchedule.cost}
+            name="cost"
             min={0}
             type="number"
-            placeholder="amount"
+            placeholder="cost"
           />
           <Input
             onChange={handleChange}
@@ -138,19 +128,11 @@ const FeeScheduleDetails = ({ item }: Props) => {
             aria-label="Discount"
             placeholder="Discount"
           />
-          <Checkbox
-            onChange={toggleAllow}
-            name="disallow"
-            checked={updateSchedule.disallow}
-          >
+          <Checkbox onChange={toggleAllow} name="disallow" checked={updateSchedule.disallow}>
             Disallow
           </Checkbox>
           <br />
-          <Checkbox
-            onChange={toggleAllow}
-            checked={updateSchedule.salesTax}
-            name="salesTax"
-          >
+          <Checkbox onChange={toggleAllow} checked={updateSchedule.salesTax} name="salesTax">
             Sales Tax
           </Checkbox>
         </div>

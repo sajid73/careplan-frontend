@@ -9,15 +9,12 @@ import {
   Skeleton,
 } from "antd";
 import React, { useEffect, useState } from "react";
+import { CompanyCost } from "../../../types";
 
 interface IOptions {
   name: string;
   code: number | string;
   cost: number;
-}
-
-interface CompanyCost {
-  [key: string]: number;
 }
 
 const OptionsTemplate = ({ data, type, addData }: any) => {
@@ -138,7 +135,6 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
               onChange={handleCompanyName}
               placeholder="Enter company name"
             />
-            {/* <Form.Item label="Company Name" rules={[{ required: true, message: "Please input cost" }]}> */}
             <InputNumber
               min={0}
               value={companyCost[Object.keys(companyCost)?.[0]] || 0}
@@ -148,7 +144,6 @@ const OptionsTemplate = ({ data, type, addData }: any) => {
             <button type="button" onClick={addCompanyCost}>
               Add Company Cost
             </button>
-            {/* </Form.Item> */}
           </div>
           <div>
             {Object.keys(allCompanyCost)?.map((cost) => (
