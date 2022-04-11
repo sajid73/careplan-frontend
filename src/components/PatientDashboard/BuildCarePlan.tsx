@@ -37,7 +37,7 @@ export const demoPlan: ICareplan = {
 };
 
 const BuildCarePlan = () => {
-  const { getTotalCost } = useContext(AppContext);
+  const { getTotalCost, getCarePlan } = useContext(AppContext);
 
   // useEffect(() => {
   //   const newCost = calculatePayment(demoPlan, user?.primary);
@@ -45,30 +45,28 @@ const BuildCarePlan = () => {
   //   setCost(newCost);
   // }, [user]);
 
+  const saveCarePlan = () => {
+    const plan = getCarePlan();
+    // calculate payment
+    // make a careplan object
+    // save careplan to database
+    console.log(plan);
+  };
+
   return (
     <>
       <div className="builder_header">
         <span>
           <p>Stage of Care</p>
-          <SelectInput
-            options={[...stageOfCare]}
-            placeholder={stageOfCare[0]}
-          />
+          <SelectInput options={[...stageOfCare]} placeholder={stageOfCare[0]} />
         </span>
         <span>
           <p>Care Plan</p>
-          <SelectInput
-            options={["Care Plan Name"]}
-            placeholder="Care Plan Name"
-          />
+          <SelectInput options={["Care Plan Name"]} placeholder="Care Plan Name" />
         </span>
         <span>
           <p>Phase of Degeneration</p>
-          <SelectInput
-            size="small"
-            options={stageOfDegenration}
-            placeholder="phase of degen..."
-          />
+          <SelectInput size="small" options={stageOfDegenration} placeholder="phase of degen..." />
         </span>
         <span>
           <p>Credit:</p>
@@ -93,6 +91,9 @@ const BuildCarePlan = () => {
         <p>
           <strong>Monthly:</strong>
           <p>{getTotalCost() / 4}</p>
+        </p>
+        <p>
+          <button onClick={saveCarePlan}>Save Plan</button>
         </p>
       </div>
       <div className="care_plan_container">
