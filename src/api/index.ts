@@ -73,7 +73,7 @@ export const getAllSchedule = async () => {
       },
     };
     const res = await axios.get(`${base}/fee-schedule`, config);
-    return res.data;
+    return res.data.schedules;
   } catch (error) {
     console.log(error);
   }
@@ -502,7 +502,7 @@ export const getCarePlanTypeList = async () => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.get(`${base}/careplan/type`, { headers });
-    return res.data.data;
+    return res.data.plansType;
   } catch (error) {
     console.log(error);
   }

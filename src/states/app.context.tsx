@@ -55,7 +55,15 @@ export const AppContextProvider = ({ children }: any) => {
       .reduce((s, n) => s + n, 0);
     return feeCost + addonCost + examCost + xrayCost + therapyCost;
   };
-
+  const getCarePlan = () => {
+    return {
+      adjustment: selectedData,
+      exams: selectedExam,
+      xray: selectedXray,
+      addons: selectedAddons,
+      therapy: selectedTherapy,
+    };
+  };
   const context = {
     user,
     setUser,
@@ -71,6 +79,7 @@ export const AppContextProvider = ({ children }: any) => {
     selectedAddons,
     setSelectedAddons,
     getTotalCost,
+    getCarePlan,
   };
 
   const getUser = async (refresh: string) => {

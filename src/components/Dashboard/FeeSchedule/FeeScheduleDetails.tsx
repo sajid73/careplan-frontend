@@ -26,9 +26,8 @@ const FeeScheduleDetails = ({ item }: Props) => {
     }
   };
   const validateForm = () => {
-    const { scheduleName, code, description, category, amount } =
-      updateSchedule;
-    if (scheduleName && code && description && category && amount) {
+    const { scheduleName, code, description, category, cost } = updateSchedule;
+    if (scheduleName && code && description && category && cost) {
       console.log("valid first name");
     }
     return true;
@@ -45,7 +44,7 @@ const FeeScheduleDetails = ({ item }: Props) => {
     console.log(addResponse);
     if (addResponse) {
       setLoading(false);
-      setUpdateSchedule({});
+      setUpdateSchedule({} as ISchedule);
       setScheduleModal(false);
       message.success("Fee schedule updated");
       return;
@@ -64,7 +63,7 @@ const FeeScheduleDetails = ({ item }: Props) => {
           {item.scheduleName}
         </td>
         <td>{item.description} </td>
-        <td>$ {item.amount} </td>
+        <td>$ {item.cost} </td>
         <td>{item.caseType} </td>
       </tr>
       <Modal
@@ -72,6 +71,7 @@ const FeeScheduleDetails = ({ item }: Props) => {
         visible={scheduleModal}
         onOk={handleAddSchedule}
         confirmLoading={loading}
+        onCancel={() => setScheduleModal(false)}
         footer={[
           <Button key="back" onClick={() => setScheduleModal(false)}>
             Cancel
@@ -108,11 +108,11 @@ const FeeScheduleDetails = ({ item }: Props) => {
           />
           <Input
             onChange={handleChange}
-            value={updateSchedule.amount}
-            name="amount"
+            value={updateSchedule.cost}
+            name="cost"
             min={0}
             type="number"
-            placeholder="amount"
+            placeholder="cost"
           />
           <Input
             onChange={handleChange}

@@ -12,29 +12,38 @@ export interface ICareplan {
     everyperweek: number;
   };
   adjustments: {
-    code: number;
+    caseType: string;
+    feeSchedule: ISchedule;
     qty: number;
   };
   exams: {
-    code: number;
-    qty: number;
+    [key: string]: {
+      exam: IExams;
+      qty: number;
+    };
   };
   xrays: {
-    code: number;
-    qty: number;
+    [key: string]: {
+      xray: IXrays;
+      qty: number;
+    };
   };
   therapies: {
-    code: number;
-    qty: number;
+    [key: string]: {
+      therapy: ITherapy;
+      qty: number;
+    };
   };
-  addon: {
-    name: string;
-    qty: number;
-  }[];
+  addons: {
+    [key: string]: {
+      addons: IAddons;
+      qty: number;
+    };
+  };
 }
 
 export interface IInsurance {
-  company?: string;
+  company: string;
   effective_date?: Date;
   expiration_date?: Date;
   individual_deductable: number;
@@ -54,7 +63,7 @@ export interface IInsurance {
   exam_co_pay: number;
   co_insurance: number | string;
   x_ray_coverage: "yes" | "no" | "n/a";
-  x_ray_percent_coverage: number | undefined;
+  x_ray_percent_coverage: number;
   x_rays_subject_to_deductable: "yes" | "no";
 }
 
@@ -81,10 +90,13 @@ export interface ISchedule {
   scheduleName?: string;
   code?: number | string;
   description?: string;
-  category?: string;
+  category: string;
   discount?: number;
-  caseType?: "Medicare" | "Cash" | "Personal Injury" | "Insurance";
-  amount?: number;
+  caseType: "Medicare" | "Cash" | "Personal Injury" | "Insurance";
+  cost: number;
+  companyCost: {
+    [key: string]: number;
+  };
   salesTax?: boolean;
   disallow?: boolean;
 }
@@ -163,3 +175,6 @@ export interface IFullCarePlan {
   patientID: string;
 }
 
+export interface CompanyCost {
+  [key: string]: number;
+}

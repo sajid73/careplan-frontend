@@ -1,13 +1,23 @@
+import { useEffect, useState } from "react";
+import { getCarePlanTypeList } from "../../../api";
+import { demoPlan } from "../../../states/demoDb";
+import { ICareplan } from "../../../types";
 import { CareItem } from "./CareItem";
 import { NewCarePlanTemplate } from "./CarePlanBuilder";
 
-const demoPlan = [
-  { name: "11.54.23", stage: "Initial Intensive" },
-  { name: "CC.68", stage: "Corrective" },
-  { name: "11.52.22", stage: "Initial Intensive" },
-];
-
 export const CarePlan = () => {
+  const [carePlanTypeList, setCarePlanTypeList] = useState<ICareplan[]>();
+  const getCarePlans = async () => {
+    const res = await getCarePlanTypeList();
+    if (res) {
+      setCarePlanTypeList(res);
+    }
+  };
+
+  useEffect(() => {
+    getCarePlans();
+  }, []);
+
   return (
     <main>
       <h2>Care Plan builder</h2>
@@ -19,7 +29,10 @@ export const CarePlan = () => {
           <span>Stage of care</span>
         </div>
         {demoPlan.map((plan) => (
-          <CareItem onOpen={null} item={plan} key={plan.name} />
+          <CareItem item={plan} key={plan.planName} />
+        ))}
+        {carePlanTypeList?.map((plan) => (
+          <CareItem item={plan} key={plan.planName} />
         ))}
       </div>
     </main>

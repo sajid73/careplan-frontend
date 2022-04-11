@@ -1,4 +1,4 @@
-import { Button, Col, Input, Modal, Row } from "antd";
+import { Button, Col, Input, Modal, notification, Row } from "antd";
 import { useContext, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import {
@@ -6,6 +6,7 @@ import {
   getAddonList,
   getExamList,
   getTherapyList,
+  getXrayList,
 } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import CareOptionsTemplate from "./CareOptionsTemplate";
@@ -18,6 +19,8 @@ export const NewCarePlanTemplate = () => {
     setSelectedAddons,
     selectedTherapy,
     setSelectedTherapy,
+    selectedXray,
+    setSelectedXray,
   } = useContext(AppContext);
   const [builderInfo, setBuilderInfo] = useState({
     visits: 0,
@@ -36,6 +39,7 @@ export const NewCarePlanTemplate = () => {
   const [loading, setLoading] = useState(false);
   const [exams, setExams] = useState([]);
   const [therapies, setTherapies] = useState([]);
+  const [xrays, setXrays] = useState([]);
   const [addons, setAddons] = useState([]);
   const openBuilder = () => {
     setOpenModal(true);
@@ -44,7 +48,6 @@ export const NewCarePlanTemplate = () => {
   const handleChange = async (e: any) => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
     setBuilderInfo(updatedInfo);
-    console.log(updatedInfo);
   };
   const handleBuildSubmit = async () => {
     setLoading(true);
@@ -57,10 +60,22 @@ export const NewCarePlanTemplate = () => {
       exams: exams,
       addon: addons,
       therapies: therapies,
+      xrays: xrays,
     };
     console.log(careBuilder);
     const res = await createCarePlanType(careBuilder);
-    console.log(res);
+    if (res?.status === 201) {
+      setOpenModal(false);
+      notification["success"]({
+        message: "Care plan type added",
+        description: "This care plan added successfully!",
+      });
+    } else {
+      notification["warning"]({
+        message: "Failed!",
+        description: "Something went wrong!",
+      });
+    }
   };
 
   const handleFrequency = (e: any) => {
@@ -263,7 +278,7 @@ export const NewCarePlanTemplate = () => {
                 </p>
               </Col>
             </Row>
-            <Row gutter={16}>
+            <Row gutter={4}>
               <CareOptionsTemplate
                 type="Add ons"
                 options={selectedAddons}
@@ -287,6 +302,14 @@ export const NewCarePlanTemplate = () => {
                 gettingData={getTherapyList}
                 setData={setTherapies}
                 data={therapies}
+              />
+              <CareOptionsTemplate
+                type="Xrays"
+                options={selectedXray}
+                setoptions={setSelectedXray}
+                gettingData={getXrayList}
+                setData={setXrays}
+                data={xrays}
               />
             </Row>
           </div>

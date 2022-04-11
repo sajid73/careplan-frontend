@@ -1,9 +1,8 @@
 import { Button, Col, Input, notification, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
-import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
+import { getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { ICareplan } from "../../types";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
 import ScheduleCard from "../Common/ScheduleCard";
@@ -18,28 +17,9 @@ const stageOfCare = [
   "Maintenance Care",
 ];
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
-export const demoPlan: ICareplan = {
-  planName: "Care Plan 1",
-  frequency: {
-    fiveperweek: 0,
-    fourperweek: 4,
-    threeperweek: 4,
-    twoperweek: 4,
-    oneperweek: 8,
-    everyperweek: 0,
-  },
-  months: 4,
-  visits: 40,
-  adjustments: { code: 98302, qty: 12 },
-  exams: { code: 5454, qty: 1 },
-  xrays: { code: 34353, qty: 2 },
-  addon: [{ name: "denneroll", qty: 1 }],
-  therapies: { code: 34534, qty: 0 },
-};
 
 const BuildCarePlan = () => {
-  const { getTotalCost, selectedExam, selectedAddons, selectedTherapy, user } =
-    useContext(AppContext);
+  const { getTotalCost, getCarePlan, user } = useContext(AppContext);
   const [carePlan, setCarePlan] = useState({
     balance: 0,
     credit: 0,
@@ -68,6 +48,8 @@ const BuildCarePlan = () => {
   };
 
   const submitCarePlan = async () => {
+    const plan = getCarePlan();
+    console.log(plan);
     if (!soc || !cp || !pod) {
       notification["warn"]({
         message: "Select an option!",
@@ -80,9 +62,7 @@ const BuildCarePlan = () => {
       stageOfCare: soc,
       carePlan: cp,
       phaseOfDegeneration: pod,
-      selectedAddons,
-      selectedExam,
-      selectedTherapy,
+      plan,
       schedules,
       totalCost: getTotalCost(),
       totalPay: getTotalCost(),
@@ -100,18 +80,18 @@ const BuildCarePlan = () => {
 
     console.log(newCarePlan);
 
-    const res = await createCarePlan(newCarePlan);
-    if (res?.status === 404) {
-      notification["error"]({
-        message: "Can not submit",
-        description: "Try again",
-      });
-    } else {
-      notification["success"]({
-        message: "Submitting",
-        description: "Please wait...",
-      });
-    }
+    // const res = await createCarePlan(newCarePlan);
+    // if (res?.status === 404) {
+    //   notification["error"]({
+    //     message: "Can not submit",
+    //     description: "Try again",
+    //   });
+    // } else {
+    //   notification["success"]({
+    //     message: "Submitting",
+    //     description: "Please wait...",
+    //   });
+    // }
   };
 
   const gettingFeeSchedules = async () => {

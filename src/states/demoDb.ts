@@ -1,11 +1,24 @@
-import { IAddons, IExams, IInsurance, ISchedule, ITherapy, IXrays } from "../types";
+import {
+  IAddons,
+  IExams,
+  IInsurance,
+  ISchedule,
+  ITherapy,
+  IXrays,
+} from "../types";
 
 export const users = [
   {
     email: "admin@email.com",
     name: "Dr. Shane Davidson",
     role: "administrator",
-    permissions: ["insurance-tab", "fee-schedules", "build-care-plan", "patient", "team-member"],
+    permissions: [
+      "insurance-tab",
+      "fee-schedules",
+      "build-care-plan",
+      "patient",
+      "team-member",
+    ],
   },
   {
     email: "test@ishtiak.com",
@@ -23,12 +36,19 @@ export const users = [
   { email: "jane@doe.com", name: "Jane Doe", role: "patient", permissions: [] },
 ];
 
+export const demoPlan = [
+  { planName: "11.54.23", stage: "Initial Intensive Care" },
+  { planName: "CC.68", stage: "Corrective Care" },
+  { planName: "11.52.22", stage: "Initial Intensive Care" },
+];
+
 export const feeSchedulesData: ISchedule[] = [
   {
     _id: 1,
     scheduleName: "Personal Injury 1",
     caseType: "Cash",
-    amount: 45,
+    cost: 45,
+    companyCost: {},
     category: "Adjustment",
     code: 99021,
     description: "Demo Schedule Description",
@@ -40,54 +60,63 @@ export const feeSchedulesData: ISchedule[] = [
     _id: 2,
     scheduleName: "Personal Injury 2",
     caseType: "Insurance",
-    amount: 48,
+    cost: 48,
     category: "New Patient",
     code: 99023,
     description: "Demo Schedule Description",
     disallow: false,
     discount: 0,
     salesTax: false,
+    companyCost: {},
   },
   {
     _id: 3,
     scheduleName: "Personal Injury 3",
     caseType: "Insurance",
-    amount: 43,
+    cost: 43,
     category: "Adjustment",
     code: 99024,
     description: "Demo Schedule Description",
     disallow: false,
     discount: 0,
     salesTax: false,
+    companyCost: {},
   },
   {
     _id: 4,
     scheduleName: "Medicare schedule 1",
     caseType: "Medicare",
-    amount: 50,
+    cost: 50,
     category: "New Patient",
     code: 99041,
     description: "Demo Schedule Description",
     disallow: false,
     discount: 0,
     salesTax: false,
+    companyCost: {},
   },
   {
     _id: 5,
     scheduleName: "Medicare schedule 1",
     caseType: "Personal Injury",
-    amount: 45.5,
+    cost: 45.5,
     category: "New Patient",
     code: 99061,
     description: "Demo Schedule Description",
     disallow: false,
     discount: 0,
     salesTax: false,
+    companyCost: {},
   },
 ];
 
 export const examsDemoData: IExams[] = [
-  { name: "Demo Exams 1", code: 55011, cost: 35, companyCost: { red: 30, blue: 32 } },
+  {
+    name: "Demo Exams 1",
+    code: 55011,
+    cost: 35,
+    companyCost: { red: 30, blue: 32 },
+  },
   { name: "Demo Exams 2", code: 55021, cost: 44, companyCost: { red: 30 } },
   { name: "Demo Exams 3", code: 55012, cost: 45, companyCost: { red: 30 } },
 ];

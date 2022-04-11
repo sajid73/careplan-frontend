@@ -94,30 +94,7 @@ const UpdateModal = ({ item, updateData, loadData, deleteData }: any) => {
             />
           </Form.Item>
           {/* Company cost section */}
-          {/* <Form.Item label="Company Cost">
-            <Input.Group compact>
-              <Form.Item
-                name={["companyCost", "name"]}
-                noStyle
-                rules={[{ required: false, message: "Name is required" }]}
-              >
-                <Select placeholder="Select name">
-                  <Option value="red">Red</Option>
-                  <Option value="yellow">Yellow</Option>
-                </Select>
-              </Form.Item>
-              <Form.Item
-                name={["companyCost", "cost"]}
-                noStyle
-                rules={[{ required: false, message: "Cost is required" }]}
-              >
-                <Input
-                  style={{ width: "50%" }}
-                  placeholder="Input company cost"
-                />
-              </Form.Item>
-            </Input.Group>
-          </Form.Item> */}
+          {}
           {/* Company cost section */}
           <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
             <Button type="primary" htmlType="submit">

@@ -3,17 +3,18 @@ import { FaWrench } from "react-icons/fa";
 import { VscCopy } from "react-icons/vsc";
 type Props = {
   item: any;
-  onOpen: any;
 };
-export const CareItem = ({ item, onOpen }: Props) => {
+export const CareItem = ({ item }: Props) => {
   return (
-    <div className="care_item">
-      <div>
-        <FaWrench onClick={onOpen} />
-        <VscCopy />
+    <>
+      <div className="care_item">
+        <div>
+          <FaWrench />
+          <VscCopy />
+        </div>
+        <div>{item.planName}</div>
+        <div>{item.stage}</div>
       </div>
-      <div>{item.name}</div>
-      <div>{item.stage}</div>
-    </div>
+    </>
   );
 };

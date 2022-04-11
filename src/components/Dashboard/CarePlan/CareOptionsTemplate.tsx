@@ -65,7 +65,7 @@ const CareOptionsTemplate = ({
 
   return (
     <Spin tip="Loading..." spinning={values.length === 0 ? true : false}>
-      <Col span={2} style={{ minWidth: "200px", margin: "5px 20px" }}>
+      <Col style={{ minWidth: "200px", margin: "5px 20px" }}>
         <b>{type}</b>
         {values.map((item: any) => (
           <div key={item.code} className="flex" style={{ margin: "10px 0" }}>

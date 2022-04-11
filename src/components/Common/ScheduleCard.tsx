@@ -13,7 +13,8 @@ const ScheduleCard = () => {
   };
 
   const updateTotal = () => {
-    const total = (selectedData.feeSchedule?.amount || 0) * selectedData.quantity;
+    const total =
+      (selectedData.feeSchedule?.amount || 0) * selectedData.quantity;
     updateData({ total });
   };
 
@@ -22,13 +23,17 @@ const ScheduleCard = () => {
   };
 
   const handleSchedule = (e: any) => {
-    const feeSchedule = feeSchedulesData.find((item) => item.code === e.target.value);
+    const feeSchedule = feeSchedulesData.find(
+      (item) => item.code === e.target.value
+    );
     console.log(feeSchedule);
     updateData({ feeSchedule });
   };
 
   const handleCase = (caseType: string) => {
-    const filtered = feeSchedulesData.filter((item) => item.caseType === caseType);
+    const filtered = feeSchedulesData.filter(
+      (item) => item.caseType === caseType
+    );
     setAvailableSchedule(filtered);
     updateData({ caseType, feeSchedule: filtered[0] });
   };
@@ -46,18 +51,33 @@ const ScheduleCard = () => {
         <p>Cost</p>
       </div>
       <div className="builder_card">
-        <Select size="small" defaultValue={selectedData.caseType} onChange={(item) => handleCase(item)}>
+        <Select
+          size="small"
+          defaultValue={selectedData.caseType}
+          onChange={(item) => handleCase(item)}
+        >
           {caseType.map((item, idx) => (
             <Select.Option key={idx} value={item}>
               {item}
             </Select.Option>
           ))}
         </Select>
-        <Input type="number" size="small" min={1} defaultValue={0} onChange={handleQty} name="numberOfVisits" />
-        <p>${selectedData.feeSchedule?.amount}</p>
+        <Input
+          type="number"
+          size="small"
+          min={1}
+          defaultValue={0}
+          onChange={handleQty}
+          name="numberOfVisits"
+        />
+        <p>${selectedData.feeSchedule?.cost}</p>
       </div>
       <div>
-        <Radio.Group value={selectedData?.feeSchedule?.code || availableSchedule?.[0]?.code}>
+        <Radio.Group
+          value={
+            selectedData?.feeSchedule?.code || availableSchedule?.[0]?.code
+          }
+        >
           <Space direction="vertical">
             {availableSchedule.map((item, idx) => (
               <Radio key={idx} onChange={handleSchedule} value={item.code}>
