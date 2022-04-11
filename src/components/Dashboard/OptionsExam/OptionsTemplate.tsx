@@ -6,7 +6,7 @@ import {
   InputNumber,
   Modal,
   notification,
-  Skeleton,
+  Skeleton
 } from "antd";
 import React, { useEffect, useState } from "react";
 import { CompanyCost } from "../../../types";
@@ -40,7 +40,6 @@ const OptionsTemplate = ({
   const handleSubmit = async (values: any) => {
     setLoading(true);
     const res = await addData({ ...values, companyCost: allCompanyCost });
-    console.log({ ...values, companyCost: allCompanyCost });
     if (!res || res.status !== 201) {
       setLoading(false);
       setModal(false);
@@ -165,6 +164,7 @@ const OptionsTemplate = ({
             <InputNumber min={0} style={{ width: "100%" }} />
           </Form.Item>
           <Form.Item label="Company Cost">
+          <div>
             <Input
               type="text"
               value={Object.keys(companyCost)?.[0] || ""}

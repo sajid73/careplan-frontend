@@ -28,9 +28,9 @@ const FeeScheduleDetails = ({ item }: Props) => {
   const validateForm = () => {
     const { scheduleName, code, description, category, cost } = updateSchedule;
     if (scheduleName && code && description && category && cost) {
-      console.log("valid first name");
+      return true;
     }
-    return true;
+    return false;
   };
   const handleAddSchedule = async () => {
     const isValid = validateForm();

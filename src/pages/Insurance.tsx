@@ -8,7 +8,6 @@ import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
   const { user } = useContext(AppContext);
-  console.log(user);
   const navigate = useNavigate();
 
   useEffect(() => {

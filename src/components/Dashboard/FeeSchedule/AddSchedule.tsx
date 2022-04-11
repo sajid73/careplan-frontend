@@ -3,6 +3,10 @@ import React, { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { addFeeSchedule } from "../../../api";
 import { CompanyCost, ISchedule } from "../../../types";
+<<<<<<< HEAD
+=======
+import { CompanyCost, ISchedule, IUser } from "../../../types";
+>>>>>>> 2455ef8bc79d98c531a647d831e761d7b6f22613
 
 type IProps = {
   setSchedules: any;
@@ -17,6 +21,10 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
 
   const [allCompanyCost, setAllCompanyCost] = useState<CompanyCost>({});
   const [companyCost, setCompanyCost] = useState<CompanyCost>({});
+<<<<<<< HEAD
+=======
+
+>>>>>>> 2455ef8bc79d98c531a647d831e761d7b6f22613
   const showModal = () => {
     setVisible(true);
   };
@@ -41,9 +49,13 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
     return true;
   };
   const handleCompanyName = (e: any) => {
+<<<<<<< HEAD
     setCompanyCost({
       [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0,
     });
+=======
+    setCompanyCost({ [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0 });
+>>>>>>> 2455ef8bc79d98c531a647d831e761d7b6f22613
   };
   const handleCompanyCost = (cost: number) => {
     setCompanyCost({ [Object.keys(companyCost)?.[0]]: cost });
@@ -60,10 +72,7 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
       alert("company name already exists");
       return;
     }
-    setAllCompanyCost({
-      ...allCompanyCost,
-      [Object.keys(companyCost)[0]]: Object.values(companyCost)[0],
-    });
+    setAllCompanyCost({ ...allCompanyCost, [Object.keys(companyCost)[0]]: Object.values(companyCost)[0] });
     setCompanyCost({});
   };
 
@@ -75,10 +84,7 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
     }
     setLoading(true);
 
-    const addResponse = await addFeeSchedule({
-      ...newSchedule,
-      companyCost: allCompanyCost,
-    });
+    const addResponse = await addFeeSchedule({ ...newSchedule, companyCost: allCompanyCost });
     console.log(addResponse);
     if (addResponse) {
       setVisible(false);
@@ -150,7 +156,7 @@ export const AddSchedule = ({ setSchedules }: IProps) => {
             name="code"
             min={0}
             type="number"
-            placeholder="code"
+            placeholder="Code"
           />
           <Input
             onChange={handleChange}
