@@ -9,9 +9,9 @@ import {
 } from "../types";
 import { IAddons } from "./../types.d";
 
-const base = "http://localhost:3305";
+// const base = "http://localhost:3305";
 // const base = "https://secret-mesa-25481.herokuapp.com";
-// const base = "https://dry-wave-62399.herokuapp.com";
+const base = "https://dry-wave-62399.herokuapp.com";
 
 export const registerUser = async (user: IUser) => {
   try {

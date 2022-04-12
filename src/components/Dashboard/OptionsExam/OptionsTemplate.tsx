@@ -40,6 +40,7 @@ const OptionsTemplate = ({
   const handleSubmit = async (values: any) => {
     setLoading(true);
     const res = await addData({ ...values, companyCost: allCompanyCost });
+    console.log({ ...values, companyCost: allCompanyCost });
     if (!res || res.status !== 201) {
       setLoading(false);
       setModal(false);

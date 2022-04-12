@@ -3,6 +3,8 @@ import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
 import { getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
+import { demoInsurance } from "../../states/demoDb";
+import { calculateCost } from "../../utils/calculatePay";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
 import ScheduleCard from "../Common/ScheduleCard";
@@ -19,7 +21,7 @@ const stageOfCare = [
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
-  const { getTotalCost, getCarePlan, user } = useContext(AppContext);
+  const { getTotalCost, getCarePlan, user, cost } = useContext(AppContext);
   const [carePlan, setCarePlan] = useState({
     balance: 0,
     credit: 0,
@@ -85,22 +87,30 @@ const BuildCarePlan = () => {
     }
 
     console.log(newCarePlan);
-
-    // const res = await createCarePlan(newCarePlan);
-    // if (res?.status === 404) {
-    //   notification["error"]({
-    //     message: "Can not submit",
-    //     description: "Try again",
-    //   });
-    //   console.log(res.data);
-    //   console.log(res.data._id);
-    // } else {
-    //   notification["success"]({
-    //     message: "Submitting",
-    //     description: "Please wait...",
-    //   });
-    // }
+    const payment = calculateCost(plan, demoInsurance);
+    console.log(payment);
+    // get insurance info
+    // calculate payment
+    // make a careplan object
+    // save careplan to database
+    console.log(plan);
   };
+
+  // const res = await createCarePlan(newCarePlan);
+  // if (res?.status === 404) {
+  //   notification["error"]({
+  //     message: "Can not submit",
+  //     description: "Try again",
+  //   });
+  //   console.log(res.data);
+  //   console.log(res.data._id);
+  // } else {
+  //   notification["success"]({
+  //     message: "Submitting",
+  //     description: "Please wait...",
+  //   });
+  // }
+  // };
 
   const gettingFeeSchedules = async () => {
     const fsList = await getAllSchedule();
@@ -112,6 +122,7 @@ const BuildCarePlan = () => {
 
   const gettingCarePlanTypes = async () => {
     const CPList = await getCarePlanTypeList();
+    console.log(CPList);
     if (CPList) {
       const result = CPList.map((cp: any) => cp.planName);
       setCarePlanType(result);
@@ -119,10 +130,10 @@ const BuildCarePlan = () => {
   };
 
   useEffect(() => {
+    console.log(cost, "cost");
     gettingFeeSchedules();
     gettingCarePlanTypes();
-  }, [soc]);
-
+  }, [cost]);
   return (
     <>
       <div className="builder_header">
@@ -184,15 +195,15 @@ const BuildCarePlan = () => {
         </p>
         <p>
           <strong>Patient Cost:</strong>
-          <p>{0}</p>
+          <p>{cost.userCost}</p>
         </p>
         <p>
           <strong>1x Payment:</strong>
-          <p>{getTotalCost()}</p>
+          <p>{cost.userCost}</p>
         </p>
         <p>
           <strong>Monthly:</strong>
-          <p>{getTotalCost() / 4}</p>
+          <p>{cost.userCost / 4}</p>
         </p>
         <br />
         <p>
@@ -236,3 +247,10 @@ const BuildCarePlan = () => {
 };
 
 export default BuildCarePlan;
+// function gettingFeeSchedules() {
+//   throw new Error("Function not implemented.");
+// }
+
+// function cost(cost: any, arg1: string) {
+//   throw new Error("Function not implemented.");
+// }

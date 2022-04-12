@@ -3,20 +3,24 @@ import { refreshUser } from "../api";
 import {
   AddonsData,
   ExamData,
+  ISchedule,
   ScheduleData,
   TherapyData,
   XrayData,
 } from "../types";
+import { calculateCost } from "../utils/calculatePay";
 import { caseType } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
   const [user, setUser] = useState<any>({});
   const [loading, setLoading] = useState(true);
+  const [cost, setCost] = useState({ insuranceCost: 0, userCost: 0 });
   const [selectedData, setSelectedData] = useState<ScheduleData>({
     caseType: caseType[0],
-    quantity: 0,
+    qty: 0,
     total: 0,
+    feeSchedule: {} as ISchedule,
   });
   const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>(
     {}
@@ -80,6 +84,7 @@ export const AppContextProvider = ({ children }: any) => {
     setSelectedAddons,
     getTotalCost,
     getCarePlan,
+    cost,
   };
 
   const getUser = async (refresh: string) => {
@@ -89,8 +94,27 @@ export const AppContextProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
-    console.log(context);
-  }, []);
+    const plan = getCarePlan();
+    if (!plan) return;
+    updateCost(plan);
+  }, [
+    selectedAddons,
+    selectedData,
+    selectedExam,
+    selectedTherapy,
+    selectedXray,
+  ]);
+
+  const updateCost = async (plan: any) => {
+    const userInsurance = await user.primaryInsurance;
+    let { userCost, insuranceCost } = calculateCost(plan, userInsurance);
+    if (userCost < 0) {
+      userCost = 0;
+    } else if (insuranceCost < 0) {
+      insuranceCost = 0;
+    }
+    setCost({ insuranceCost, userCost });
+  };
 
   useEffect(() => {
     const refresh = localStorage.getItem("refresh");

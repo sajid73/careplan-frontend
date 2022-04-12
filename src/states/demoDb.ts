@@ -139,7 +139,7 @@ export const addonsDemoData: IAddons[] = [
 export const caseType = ["Personal Injury", "Insurance", "Medicare", "Cash"];
 
 export const demoInsurance: IInsurance = {
-  company: "Blue Dragon",
+  company: "red",
   effective_date: new Date("1 Jan, 2022"),
   expiration_date: new Date("31 Dec, 2022"),
   exam_co_pay: 80,
