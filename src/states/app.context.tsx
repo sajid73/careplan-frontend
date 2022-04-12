@@ -1,8 +1,15 @@
 import { createContext, useEffect, useState } from "react";
 import { refreshUser } from "../api";
-import { AddonsData, ExamData, ISchedule, ScheduleData, TherapyData, XrayData } from "../types";
+import {
+  AddonsData,
+  ExamData,
+  ISchedule,
+  ScheduleData,
+  TherapyData,
+  XrayData,
+} from "../types";
 import { calculateCost } from "../utils/calculatePay";
-import { caseType, demoInsurance } from "./demoDb";
+import { caseType } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
@@ -15,8 +22,12 @@ export const AppContextProvider = ({ children }: any) => {
     total: 0,
     feeSchedule: {} as ISchedule,
   });
-  const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>({});
-  const [selectedXray, setSelectedXray] = useState<{ [key: string]: XrayData }>({});
+  const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>(
+    {}
+  );
+  const [selectedXray, setSelectedXray] = useState<{ [key: string]: XrayData }>(
+    {}
+  );
   const [selectedTherapy, setSelectedTherapy] = useState<{
     [key: string]: TherapyData;
   }>({});
@@ -85,9 +96,25 @@ export const AppContextProvider = ({ children }: any) => {
   useEffect(() => {
     const plan = getCarePlan();
     if (!plan) return;
-    const costs = calculateCost(plan, demoInsurance);
-    setCost({ ...costs });
-  }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
+    updateCost(plan);
+  }, [
+    selectedAddons,
+    selectedData,
+    selectedExam,
+    selectedTherapy,
+    selectedXray,
+  ]);
+
+  const updateCost = async (plan: any) => {
+    const userInsurance = await user.primaryInsurance;
+    let { userCost, insuranceCost } = calculateCost(plan, userInsurance);
+    if (userCost < 0) {
+      userCost = 0;
+    } else if (insuranceCost < 0) {
+      insuranceCost = 0;
+    }
+    setCost({ insuranceCost, userCost });
+  };
 
   useEffect(() => {
     const refresh = localStorage.getItem("refresh");
