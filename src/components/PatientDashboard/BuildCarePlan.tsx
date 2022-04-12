@@ -1,8 +1,9 @@
 import { Col, Input, Row } from "antd";
 import TextArea from "antd/lib/input/TextArea";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { AppContext } from "../../states/app.context";
-import { ICareplan } from "../../types";
+import { demoInsurance } from "../../states/demoDb";
+import { calculateCost } from "../../utils/calculatePay";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
 import ScheduleCard from "../Common/ScheduleCard";
@@ -10,12 +11,7 @@ import SelectInput from "../Common/SelectInput";
 import { TherapyCard } from "../Common/TherapyCard";
 import { XrayCard } from "../Common/XrayCard";
 
-const stageOfCare = [
-  "Initial Intensive Care",
-  "Corrective Care",
-  "Wellness Care",
-  "Maintenance Care",
-];
+const stageOfCare = ["Initial Intensive Care", "Corrective Care", "Wellness Care", "Maintenance Care"];
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 // export const demoPlan: ICareplan = {
 //   planName: "Care Plan 1",
@@ -37,7 +33,7 @@ const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 // };
 
 const BuildCarePlan = () => {
-  const { getTotalCost, getCarePlan } = useContext(AppContext);
+  const { getTotalCost, getCarePlan, cost } = useContext(AppContext);
 
   // useEffect(() => {
   //   const newCost = calculatePayment(demoPlan, user?.primary);
@@ -47,6 +43,8 @@ const BuildCarePlan = () => {
 
   const saveCarePlan = () => {
     const plan = getCarePlan();
+    const payment = calculateCost(plan, demoInsurance);
+    console.log(payment);
     // get insurance info
     // calculate payment
     // make a careplan object
@@ -54,6 +52,9 @@ const BuildCarePlan = () => {
     console.log(plan);
   };
 
+  useEffect(() => {
+    console.log(cost, "cost");
+  }, [cost]);
   return (
     <>
       <div className="builder_header">
@@ -83,15 +84,15 @@ const BuildCarePlan = () => {
         </p>
         <p>
           <strong>Patient Cost:</strong>
-          <p>{0}</p>
+          <p>{cost.userCost}</p>
         </p>
         <p>
           <strong>1x Payment:</strong>
-          <p>{getTotalCost()}</p>
+          <p>{cost.userCost}</p>
         </p>
         <p>
           <strong>Monthly:</strong>
-          <p>{getTotalCost() / 4}</p>
+          <p>{cost.userCost / 4}</p>
         </p>
         <p>
           <button onClick={saveCarePlan}>Save Plan</button>

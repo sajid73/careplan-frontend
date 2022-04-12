@@ -1,29 +1,22 @@
 import { createContext, useEffect, useState } from "react";
 import { refreshUser } from "../api";
-import {
-  AddonsData,
-  ExamData,
-  ScheduleData,
-  TherapyData,
-  XrayData,
-} from "../types";
-import { caseType } from "./demoDb";
+import { AddonsData, ExamData, ISchedule, ScheduleData, TherapyData, XrayData } from "../types";
+import { calculateCost } from "../utils/calculatePay";
+import { caseType, demoInsurance } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
   const [user, setUser] = useState<any>({});
   const [loading, setLoading] = useState(true);
+  const [cost, setCost] = useState({ insuranceCost: 0, userCost: 0 });
   const [selectedData, setSelectedData] = useState<ScheduleData>({
     caseType: caseType[0],
-    quantity: 0,
+    qty: 0,
     total: 0,
+    feeSchedule: {} as ISchedule,
   });
-  const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>(
-    {}
-  );
-  const [selectedXray, setSelectedXray] = useState<{ [key: string]: XrayData }>(
-    {}
-  );
+  const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>({});
+  const [selectedXray, setSelectedXray] = useState<{ [key: string]: XrayData }>({});
   const [selectedTherapy, setSelectedTherapy] = useState<{
     [key: string]: TherapyData;
   }>({});
@@ -57,11 +50,11 @@ export const AppContextProvider = ({ children }: any) => {
   };
   const getCarePlan = () => {
     return {
-      adjustment: selectedData,
+      adjustments: selectedData,
       exams: selectedExam,
-      xray: selectedXray,
+      xrays: selectedXray,
       addons: selectedAddons,
-      therapy: selectedTherapy,
+      therapies: selectedTherapy,
     };
   };
   const context = {
@@ -80,6 +73,7 @@ export const AppContextProvider = ({ children }: any) => {
     setSelectedAddons,
     getTotalCost,
     getCarePlan,
+    cost,
   };
 
   const getUser = async (refresh: string) => {
@@ -89,8 +83,11 @@ export const AppContextProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
-    console.log(context);
-  }, []);
+    const plan = getCarePlan();
+    if (!plan) return;
+    const costs = calculateCost(plan, demoInsurance);
+    setCost({ ...costs });
+  }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
 
   useEffect(() => {
     const refresh = localStorage.getItem("refresh");

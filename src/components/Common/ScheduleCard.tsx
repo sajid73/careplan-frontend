@@ -13,12 +13,12 @@ const ScheduleCard = () => {
   };
 
   const updateTotal = () => {
-    const total = (selectedData.feeSchedule?.amount || 0) * selectedData.quantity;
+    const total = (selectedData.feeSchedule?.cost || 0) * selectedData.qty;
     updateData({ total });
   };
 
   const handleQty = (e: any) => {
-    updateData({ quantity: e.target.valueAsNumber });
+    updateData({ qty: e.target.valueAsNumber });
   };
 
   const handleSchedule = (e: any) => {
@@ -35,7 +35,7 @@ const ScheduleCard = () => {
 
   useEffect(() => {
     updateTotal();
-  }, [selectedData.caseType, selectedData.quantity, selectedData.feeSchedule]);
+  }, [selectedData.caseType, selectedData.qty, selectedData.feeSchedule]);
 
   useEffect(() => handleCase(selectedData.caseType), []);
   return (

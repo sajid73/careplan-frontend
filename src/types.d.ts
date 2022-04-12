@@ -1,8 +1,8 @@
 export interface ICareplan {
-  planName: string;
+  planName?: string;
   stage?: string;
-  visits: number;
-  months: number;
+  visits?: number;
+  months?: number;
   frequency?: {
     fiveperweek: number;
     fourperweek: number;
@@ -12,7 +12,7 @@ export interface ICareplan {
     everyperweek: number;
   };
   adjustments: {
-    caseType: string;
+    caseType?: string;
     feeSchedule: ISchedule;
     qty: number;
   };
@@ -36,7 +36,7 @@ export interface ICareplan {
   };
   addons: {
     [key: string]: {
-      addons: IAddons;
+      addon: IAddons;
       qty: number;
     };
   };
@@ -138,8 +138,8 @@ export interface ITherapy {
 
 export type ScheduleData = {
   caseType?: string;
-  feeSchedule?: ISchedule;
-  quantity: number;
+  feeSchedule: ISchedule;
+  qty: number;
   total: number;
 };
 
@@ -157,7 +157,7 @@ export type TherapyData = {
 };
 
 export type AddonsData = {
-  therapy: ITherapy;
+  addon: IAddons;
   qty: number;
 };
 
