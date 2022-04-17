@@ -13,15 +13,15 @@ export const ExamsCard = () => {
   };
   const getTotal = () => {
     const sums = Object.values(selectedExam).map((item: any) => {
-      return item.exam.cost * item.qty;
+      return item.item.cost * item.qty;
     });
     setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
   };
 
-  const handleCheck = (e: any, exam: IExams) => {
+  const handleCheck = (e: any, item: IExams) => {
     const { value, checked } = e.target;
     if (checked) {
-      setSelectedExam({ ...selectedExam, [value]: { exam, qty: 1 } });
+      setSelectedExam({ ...selectedExam, [value]: { item, qty: 1 } });
     } else {
       const newSelection = { ...selectedExam };
       delete newSelection[value];

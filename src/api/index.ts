@@ -33,7 +33,6 @@ export const refreshUser = async (refresh: string) => {
   try {
     const res = await axios.get(`${base}/users/refresh`, config);
     if (res.data) localStorage.setItem("token", res.data.token);
-    console.log(res.data);
     return res.data;
   } catch (error) {
     console.log(error);
@@ -514,6 +513,20 @@ export const getCarePlanTypeBySOC = async (stageOfCare: string) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.post(`${base}/careplan/type`, stageOfCare, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const updateCarePlanType = async (info: any, id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/careplan/type/${id}`, info, {
       headers,
     });
     return res;

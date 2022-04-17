@@ -13,7 +13,7 @@ export const TherapyCard = () => {
   };
   const getTotal = () => {
     const sums = Object.values(selectedTherapy).map((item: any) => {
-      return item.therapy.cost * item.qty;
+      return item.item.cost * item.qty;
     });
     setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
   };
@@ -21,7 +21,7 @@ export const TherapyCard = () => {
   const handleCheck = (e: any, therapy: ITherapy) => {
     const { value, checked } = e.target;
     if (checked) {
-      setSelectedTherapy({ ...selectedTherapy, [value]: { therapy, qty: 1 } });
+      setSelectedTherapy({ ...selectedTherapy, [value]: { item: therapy, qty: 1 } });
     } else {
       const newSelection = { ...selectedTherapy };
       delete newSelection[value];

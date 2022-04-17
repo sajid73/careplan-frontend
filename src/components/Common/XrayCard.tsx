@@ -1,26 +1,28 @@
 import { Col, Input, Row } from "antd";
 import { useContext, useEffect, useState } from "react";
+import { getXrayList } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { xraysDemoData } from "../../states/demoDb";
 import { IXrays } from "../../types";
 
 export const XrayCard = () => {
   const { selectedXray, setSelectedXray } = useContext(AppContext);
+  const [allXray, setAllXray] = useState<any[]>([]);
   const [total, setTotal] = useState(0);
   const isChecked = (code: number | string): boolean => {
     return !!selectedXray[code];
   };
+
   const getTotal = () => {
     const sums = Object.values(selectedXray).map((item: any) => {
-      return item.xray.cost * item.qty;
+      return item.item.cost * item.qty;
     });
     setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
   };
 
-  const handleCheck = (e: any, xray: IXrays) => {
+  const handleCheck = (e: any, item: IXrays) => {
     const { value, checked } = e.target;
     if (checked) {
-      setSelectedXray({ ...selectedXray, [value]: { xray, qty: 1 } });
+      setSelectedXray({ ...selectedXray, [value]: { item, qty: 1 } });
     } else {
       const newSelection = { ...selectedXray };
       delete newSelection[value];
@@ -35,6 +37,15 @@ export const XrayCard = () => {
     }
   };
 
+  const loadXray = async () => {
+    const res = await getXrayList();
+    setAllXray(res);
+  };
+
+  useEffect(() => {
+    loadXray();
+  }, []);
+
   useEffect(() => {
     getTotal();
   }, [selectedXray]);
@@ -45,7 +56,7 @@ export const XrayCard = () => {
         <p>Qty</p>
         <p>Cost</p>
       </div>
-      {xraysDemoData.map((xray) => (
+      {allXray.map((xray) => (
         <div className="builder_card" key={xray.code}>
           <span className="flex">
             <input

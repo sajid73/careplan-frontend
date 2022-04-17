@@ -1,7 +1,7 @@
-import { Button, Col, Input, notification, Row } from "antd";
+import { Button, Col, Input, notification, Row, Select } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
-import { getAllSchedule, getCarePlanTypeList } from "../../api";
+import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { demoInsurance } from "../../states/demoDb";
 import { calculateCost } from "../../utils/calculatePay";
@@ -12,16 +12,21 @@ import SelectInput from "../Common/SelectInput";
 import { TherapyCard } from "../Common/TherapyCard";
 import { XrayCard } from "../Common/XrayCard";
 
-const stageOfCare = [
-  "Initial Intensive Care",
-  "Corrective Care",
-  "Wellness Care",
-  "Maintenance Care",
-];
+const stageOfCare = ["Initial Intensive Care", "Corrective Care", "Wellness Care", "Maintenance Care"];
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
-  const { getTotalCost, getCarePlan, user, cost } = useContext(AppContext);
+  const {
+    getTotalCost,
+    getCarePlan,
+    user,
+    cost,
+    setSelectedExam,
+    setSelectedTherapy,
+    setSelectedXray,
+    setSelectedAddons,
+  } = useContext(AppContext);
+
   const [carePlan, setCarePlan] = useState({
     balance: 0,
     credit: 0,
@@ -33,14 +38,9 @@ const BuildCarePlan = () => {
   const [cp, setCp] = useState();
   const [pod, setPod] = useState();
   const [fs, setFs] = useState([]);
-  const [carePlanType, setCarePlanType] = useState([]);
+  const [carePlanType, setCarePlanType] = useState<any>([]);
   const [schedules, setSchedules] = useState();
 
-  // useEffect(() => {
-  //   const newCost = calculatePayment(demoPlan, user?.primary);
-  //   console.log(newCost);
-  //   setCost(newCost);
-  // }, [user]);
   const handleChange = (e: any) => {
     const updatedInfo = {
       ...carePlan,
@@ -51,7 +51,6 @@ const BuildCarePlan = () => {
 
   const submitCarePlan = async () => {
     const plan = getCarePlan();
-    // console.log(plan);
     // const { insuranceCost, userCost } = calculateCost(
     //   plan,
     //   user.primaryInsurance
@@ -86,14 +85,14 @@ const BuildCarePlan = () => {
       }
     }
 
-    console.log(newCarePlan);
     const payment = calculateCost(plan, demoInsurance);
-    console.log(payment);
     // get insurance info
     // calculate payment
     // make a careplan object
     // save careplan to database
-    console.log(plan);
+    console.log(plan, payment, "save care plan");
+    const res = await createCarePlan({ ...plan, ...payment });
+    console.log(res);
   };
 
   // const res = await createCarePlan(newCarePlan);
@@ -122,72 +121,58 @@ const BuildCarePlan = () => {
 
   const gettingCarePlanTypes = async () => {
     const CPList = await getCarePlanTypeList();
-    console.log(CPList);
     if (CPList) {
-      const result = CPList.map((cp: any) => cp.planName);
-      setCarePlanType(result);
+      setCarePlanType(CPList);
     }
   };
 
+  const handleCarePlanType = (e) => {
+    const plan = carePlanType.find((item) => item.id === e);
+    setCp(plan.planName);
+    setSelectedExam(plan.exams);
+    setSelectedXray(plan.xrays);
+    setSelectedTherapy(plan.therapies);
+    setSelectedAddons(plan.addons);
+  };
+
   useEffect(() => {
-    console.log(cost, "cost");
     gettingFeeSchedules();
     gettingCarePlanTypes();
   }, [cost]);
+
   return (
     <>
       <div className="builder_header">
         <span>
           <p>Stage of Care</p>
-          <SelectInput
-            setOption={setSoc}
-            options={[...stageOfCare]}
-            placeholder={stageOfCare[0]}
-          />
+          <SelectInput setOption={setSoc} options={[...stageOfCare]} placeholder={stageOfCare[0]} />
         </span>
         <span>
           <p>Fee Schedule</p>
-          <SelectInput
-            setOption={setSchedules}
-            options={[...fs]}
-            placeholder={"Selecte Fee Schedule"}
-          />
+          <SelectInput setOption={setSchedules} options={[...fs]} placeholder={"Selecte Fee Schedule"} />
         </span>
         <span>
           <p>Care Plan</p>
-          <SelectInput
-            setOption={setCp}
-            options={carePlanType}
-            placeholder="Care Plan Name"
-          />
+          {/* <SelectInput setOption={setCp} options={carePlanType} placeholder="Care Plan Name" /> */}
+          <Select defaultValue={carePlanType[0]} onChange={handleCarePlanType}>
+            {carePlanType.map((item) => (
+              <Select.Option key={item.id} value={item.id}>
+                {item.planName}
+              </Select.Option>
+            ))}
+          </Select>
         </span>
         <span>
           <p>Phase of Degeneration</p>
-          <SelectInput
-            setOption={setPod}
-            size="small"
-            options={stageOfDegenration}
-            placeholder="phase of degen..."
-          />
+          <SelectInput setOption={setPod} size="small" options={stageOfDegenration} placeholder="phase of degen..." />
         </span>
         <span>
           <p>Credit:</p>
-          <Input
-            type="number"
-            name="credit"
-            placeholder="credit"
-            onChange={handleChange}
-            required
-          />
+          <Input type="number" name="credit" placeholder="credit" onChange={handleChange} required />
         </span>
         <span>
           <p>Balance:</p>
-          <Input
-            type="number"
-            name="balance"
-            placeholder="balance"
-            onChange={handleChange}
-          />
+          <Input type="number" name="balance" placeholder="balance" onChange={handleChange} />
         </span>
         <p>
           <strong>Total Cost:</strong>
@@ -208,30 +193,29 @@ const BuildCarePlan = () => {
         <br />
         <p>
           <strong>Insurance Coverage: </strong>
-          <p>$ {user.primaryInsurance.individual_deductable}</p>
+          <p>$ {user.primaryInsurance?.individual_deductable}</p>
         </p>
         <p>
           <strong>Insurance Out of Pocket: </strong>
           <p>
             ${" "}
-            {getTotalCost() - user.primaryInsurance.individual_deductable <= 0
+            {getTotalCost() - user.primaryInsurance?.individual_deductable <= 0
               ? 0
-              : getTotalCost() - user.primaryInsurance.individual_deductable}
+              : getTotalCost() - user.primaryInsurance?.individual_deductable}
           </p>
         </p>
       </div>
       <div className="care_plan_container">
+        <div>
+          <h2>Frequency</h2>
+        </div>
         <ScheduleCard />
         <ExamsCard />
         <XrayCard />
         <TherapyCard />
         <AddOnsCard />{" "}
       </div>
-      <Button
-        type="primary"
-        style={{ marginBottom: "1rem" }}
-        onClick={submitCarePlan}
-      >
+      <Button type="primary" style={{ marginBottom: "1rem" }} onClick={submitCarePlan}>
         Add Care Plan
       </Button>
       <Row gutter={10}>
@@ -247,10 +231,3 @@ const BuildCarePlan = () => {
 };
 
 export default BuildCarePlan;
-// function gettingFeeSchedules() {
-//   throw new Error("Function not implemented.");
-// }
-
-// function cost(cost: any, arg1: string) {
-//   throw new Error("Function not implemented.");
-// }

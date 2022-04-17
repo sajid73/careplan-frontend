@@ -13,15 +13,15 @@ export const AddOnsCard = () => {
   };
   const getTotal = () => {
     const sums = Object.values(selectedAddons).map((item: any) => {
-      return item.addon.cost * item.qty;
+      return item.item.cost * item.qty;
     });
     setTotal(sums.reduce((sum: number, cost: number) => sum + cost, 0));
   };
 
-  const handleCheck = (e: any, addon: IAddons) => {
+  const handleCheck = (e: any, item: IAddons) => {
     const { value, checked } = e.target;
     if (checked) {
-      setSelectedAddons({ ...selectedAddons, [value]: { addon, qty: 1 } });
+      setSelectedAddons({ ...selectedAddons, [value]: { item, qty: 1 } });
     } else {
       const newSelection = { ...selectedAddons };
       delete newSelection[value];

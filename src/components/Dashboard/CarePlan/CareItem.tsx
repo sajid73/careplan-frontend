@@ -1,6 +1,5 @@
-import React from "react";
-import { FaWrench } from "react-icons/fa";
-import { VscCopy } from "react-icons/vsc";
+import { CloneCarePlan } from "./CloneCarePlan";
+import { EditCarePlan } from "./EditCarePlan";
 type Props = {
   item: any;
 };
@@ -9,8 +8,8 @@ export const CareItem = ({ item }: Props) => {
     <>
       <div className="care_item">
         <div>
-          <FaWrench />
-          <VscCopy />
+          <EditCarePlan item={item} />
+          <CloneCarePlan item={item} />
         </div>
         <div>{item.planName}</div>
         <div>{item.stage}</div>

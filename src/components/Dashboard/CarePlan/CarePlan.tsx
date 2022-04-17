@@ -28,9 +28,9 @@ export const CarePlan = () => {
           <span>Care Plane Name</span>
           <span>Stage of care</span>
         </div>
-        {demoPlan.map((plan) => (
+        {/* {demoPlan.map((plan) => (
           <CareItem item={plan} key={plan.planName} />
-        ))}
+        ))} */}
         {carePlanTypeList?.map((plan) => (
           <CareItem item={plan} key={plan.planName} />
         ))}
