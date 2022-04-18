@@ -18,25 +18,25 @@ export interface ICareplan {
   };
   exams: {
     [key: string]: {
-      exam: IExams;
+      item: IExams;
       qty: number;
     };
   };
   xrays: {
     [key: string]: {
-      xray: IXrays;
+      item: IXrays;
       qty: number;
     };
   };
   therapies: {
     [key: string]: {
-      therapy: ITherapy;
+      item: ITherapy;
       qty: number;
     };
   };
   addons: {
     [key: string]: {
-      addon: IAddons;
+      item: IAddons;
       qty: number;
     };
   };

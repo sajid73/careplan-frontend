@@ -12,7 +12,12 @@ import SelectInput from "../Common/SelectInput";
 import { TherapyCard } from "../Common/TherapyCard";
 import { XrayCard } from "../Common/XrayCard";
 
-const stageOfCare = ["Initial Intensive Care", "Corrective Care", "Wellness Care", "Maintenance Care"];
+const stageOfCare = [
+  "Initial Intensive Care",
+  "Corrective Care",
+  "Wellness Care",
+  "Maintenance Care",
+];
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
@@ -51,12 +56,6 @@ const BuildCarePlan = () => {
 
   const submitCarePlan = async () => {
     const plan = getCarePlan();
-    // const { insuranceCost, userCost } = calculateCost(
-    //   plan,
-    //   user.primaryInsurance
-    // );
-    // console.log(insuranceCost);
-    // console.log("user cost : ", userCost);
     if (!soc || !cp || !pod) {
       notification["warn"]({
         message: "Select an option!",
@@ -64,19 +63,22 @@ const BuildCarePlan = () => {
       });
       return;
     }
+    // const scheduleId = await getFeeScheduleByName(schedules);
+    const payment = calculateCost(plan, demoInsurance);
     const newCarePlan = {
       ...carePlan,
       stageOfCare: soc,
       carePlan: cp,
       phaseOfDegeneration: pod,
       ...plan,
-      schedules,
+      // feeSchedule: scheduleId,
+      ...payment,
       totalCost: getTotalCost(),
       totalPay: getTotalCost(),
       monthlyPay: getTotalCost() / 4,
     };
     for (const [key, value] of Object.entries(newCarePlan)) {
-      if (value === 0) {
+      if (!value) {
         notification["warn"]({
           message: "Validation error!",
           description: `Please check ${key} input field. It cann't be zero or empty`,
@@ -84,32 +86,25 @@ const BuildCarePlan = () => {
         return;
       }
     }
-
-    const payment = calculateCost(plan, demoInsurance);
     // get insurance info
     // calculate payment
     // make a careplan object
     // save careplan to database
-    console.log(plan, payment, "save care plan");
-    const res = await createCarePlan({ ...plan, ...payment });
-    console.log(res);
-  };
+    console.log("Saving new care plane", newCarePlan);
 
-  // const res = await createCarePlan(newCarePlan);
-  // if (res?.status === 404) {
-  //   notification["error"]({
-  //     message: "Can not submit",
-  //     description: "Try again",
-  //   });
-  //   console.log(res.data);
-  //   console.log(res.data._id);
-  // } else {
-  //   notification["success"]({
-  //     message: "Submitting",
-  //     description: "Please wait...",
-  //   });
-  // }
-  // };
+    const res = await createCarePlan(newCarePlan);
+    if (res?.status === 404) {
+      notification["error"]({
+        message: "Can not submit",
+        description: "Try again",
+      });
+    } else {
+      notification["success"]({
+        message: "Submitting",
+        description: "Please wait...",
+      });
+    }
+  };
 
   const gettingFeeSchedules = async () => {
     const fsList = await getAllSchedule();
@@ -126,8 +121,8 @@ const BuildCarePlan = () => {
     }
   };
 
-  const handleCarePlanType = (e) => {
-    const plan = carePlanType.find((item) => item.id === e);
+  const handleCarePlanType = (e: any) => {
+    const plan = carePlanType.find((item: any) => item.id === e);
     setCp(plan.planName);
     setSelectedExam(plan.exams);
     setSelectedXray(plan.xrays);
@@ -145,17 +140,29 @@ const BuildCarePlan = () => {
       <div className="builder_header">
         <span>
           <p>Stage of Care</p>
-          <SelectInput setOption={setSoc} options={[...stageOfCare]} placeholder={stageOfCare[0]} />
+          <SelectInput
+            setOption={setSoc}
+            options={[...stageOfCare]}
+            placeholder={stageOfCare[0]}
+          />
         </span>
         <span>
           <p>Fee Schedule</p>
-          <SelectInput setOption={setSchedules} options={[...fs]} placeholder={"Selecte Fee Schedule"} />
+          <SelectInput
+            setOption={setSchedules}
+            options={[...fs]}
+            placeholder={"Selecte Fee Schedule"}
+          />
         </span>
         <span>
           <p>Care Plan</p>
           {/* <SelectInput setOption={setCp} options={carePlanType} placeholder="Care Plan Name" /> */}
-          <Select defaultValue={carePlanType[0]} onChange={handleCarePlanType}>
-            {carePlanType.map((item) => (
+          <Select
+            defaultValue={carePlanType[0]}
+            onChange={handleCarePlanType}
+            placeholder="Select care plan"
+          >
+            {carePlanType.map((item: any) => (
               <Select.Option key={item.id} value={item.id}>
                 {item.planName}
               </Select.Option>
@@ -164,15 +171,31 @@ const BuildCarePlan = () => {
         </span>
         <span>
           <p>Phase of Degeneration</p>
-          <SelectInput setOption={setPod} size="small" options={stageOfDegenration} placeholder="phase of degen..." />
+          <SelectInput
+            setOption={setPod}
+            size="small"
+            options={stageOfDegenration}
+            placeholder="phase of degen..."
+          />
         </span>
         <span>
           <p>Credit:</p>
-          <Input type="number" name="credit" placeholder="credit" onChange={handleChange} required />
+          <Input
+            type="number"
+            name="credit"
+            placeholder="credit"
+            onChange={handleChange}
+            required
+          />
         </span>
         <span>
           <p>Balance:</p>
-          <Input type="number" name="balance" placeholder="balance" onChange={handleChange} />
+          <Input
+            type="number"
+            name="balance"
+            placeholder="balance"
+            onChange={handleChange}
+          />
         </span>
         <p>
           <strong>Total Cost:</strong>
@@ -215,7 +238,11 @@ const BuildCarePlan = () => {
         <TherapyCard />
         <AddOnsCard />{" "}
       </div>
-      <Button type="primary" style={{ marginBottom: "1rem" }} onClick={submitCarePlan}>
+      <Button
+        type="primary"
+        style={{ marginBottom: "1rem" }}
+        onClick={submitCarePlan}
+      >
         Add Care Plan
       </Button>
       <Row gutter={10}>

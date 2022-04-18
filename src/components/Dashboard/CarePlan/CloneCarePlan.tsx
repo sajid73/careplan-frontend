@@ -2,7 +2,13 @@ import { Button, Col, Input, Modal, notification, Row } from "antd";
 import { useContext, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import { VscCopy } from "react-icons/vsc";
-import { createCarePlanType, getAddonList, getExamList, getTherapyList, getXrayList } from "../../../api";
+import {
+  createCarePlanType,
+  getAddonList,
+  getExamList,
+  getTherapyList,
+  getXrayList,
+} from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import CareOptionsTemplate from "./CareOptionsTemplate";
 
@@ -45,7 +51,7 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
     const careBuilder = {
       ...builderInfo,
       exams: exams,
-      addon: addons,
+      addons: addons,
       therapies: therapies,
       xrays: xrays,
     };
@@ -55,7 +61,7 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
       setOpenModal(false);
       notification["success"]({
         message: "Care plan type added",
-        description: "This care plan added successfully!",
+        description: "This care plan Cloned successfully!",
       });
     } else {
       notification["warning"]({
@@ -103,7 +109,11 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
   };
   return (
     <>
-      <Button type="primary" style={{ display: "flex", alignItems: "center", gap: "10px" }} onClick={openBuilder}>
+      <Button
+        type="primary"
+        style={{ display: "flex", alignItems: "center", gap: "10px" }}
+        onClick={openBuilder}
+      >
         <VscCopy onClick={cloneCarePlanType} />
       </Button>
       <Modal
@@ -117,7 +127,12 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
           <Button key="back" onClick={handleCancel}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" loading={loading} onClick={handleBuildSubmit}>
+          <Button
+            key="submit"
+            type="primary"
+            loading={loading}
+            onClick={handleBuildSubmit}
+          >
             Save Care Plan
           </Button>,
         ]}
@@ -142,7 +157,9 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
                 name="stageOfCare"
                 style={{ marginLeft: "1.5rem" }}
               >
-                <option value="Initial Intensive Care">Initial Intensive Care</option>
+                <option value="Initial Intensive Care">
+                  Initial Intensive Care
+                </option>
                 <option value="Corrective Care">Corrective Care</option>
                 <option value="Wellness Care">Wellness Care</option>
                 <option value="Maintenance Care">Maintenance Care</option>
@@ -256,15 +273,30 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
               </Col>
             </Row>
             <Row gutter={4}>
-              <CareOptionsTemplate type="Add ons" gettingData={getAddonList} setData={setAddons} data={addons} />
-              <CareOptionsTemplate type="Exams" gettingData={getExamList} setData={setExams} data={exams} />
+              <CareOptionsTemplate
+                type="Add ons"
+                gettingData={getAddonList}
+                setData={setAddons}
+                data={addons}
+              />
+              <CareOptionsTemplate
+                type="Exams"
+                gettingData={getExamList}
+                setData={setExams}
+                data={exams}
+              />
               <CareOptionsTemplate
                 type="Therapies"
                 gettingData={getTherapyList}
                 setData={setTherapies}
                 data={therapies}
               />
-              <CareOptionsTemplate type="Xrays" gettingData={getXrayList} setData={setXrays} data={xrays} />
+              <CareOptionsTemplate
+                type="Xrays"
+                gettingData={getXrayList}
+                setData={setXrays}
+                data={xrays}
+              />
             </Row>
           </div>
         </div>

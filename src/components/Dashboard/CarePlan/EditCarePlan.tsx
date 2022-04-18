@@ -1,7 +1,13 @@
 import { Button, Col, Input, Modal, notification, Row } from "antd";
 import { useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
-import { getAddonList, getExamList, getTherapyList, getXrayList, updateCarePlanType } from "../../../api";
+import {
+  getAddonList,
+  getExamList,
+  getTherapyList,
+  getXrayList,
+  updateCarePlanType,
+} from "../../../api";
 import CareOptionsTemplate from "./CareOptionsTemplate";
 
 export const EditCarePlan = ({ item }: { item: any }) => {
@@ -15,7 +21,7 @@ export const EditCarePlan = ({ item }: { item: any }) => {
   const [loading, setLoading] = useState(false);
   const [exams, setExams] = useState(item.exams);
   const [therapies, setTherapies] = useState(item.therapies);
-  const [xrays, setXrays] = useState([]);
+  const [xrays, setXrays] = useState(item.xrays);
   const [addons, setAddons] = useState(item.addons);
 
   const handleChange = async (e: any) => {
@@ -31,7 +37,7 @@ export const EditCarePlan = ({ item }: { item: any }) => {
     const careBuilder = {
       ...builderInfo,
       exams: exams,
-      addon: addons,
+      addons: addons,
       therapies: therapies,
       xrays: xrays,
     };
@@ -41,7 +47,7 @@ export const EditCarePlan = ({ item }: { item: any }) => {
       setOpenModal(false);
       notification["success"]({
         message: "Care plan type updated",
-        description: "This care plan added successfully!",
+        description: "This care plan updated successfully!",
       });
     } else {
       notification["warning"]({
@@ -105,7 +111,12 @@ export const EditCarePlan = ({ item }: { item: any }) => {
           <Button key="back" onClick={handleCancel}>
             Cancel
           </Button>,
-          <Button key="submit" type="primary" loading={loading} onClick={handleUpdatePlan}>
+          <Button
+            key="submit"
+            type="primary"
+            loading={loading}
+            onClick={handleUpdatePlan}
+          >
             Update Care Plan
           </Button>,
         ]}
@@ -130,7 +141,9 @@ export const EditCarePlan = ({ item }: { item: any }) => {
                 name="stageOfCare"
                 style={{ marginLeft: "1.5rem" }}
               >
-                <option value="Initial Intensive Care">Initial Intensive Care</option>
+                <option value="Initial Intensive Care">
+                  Initial Intensive Care
+                </option>
                 <option value="Corrective Care">Corrective Care</option>
                 <option value="Wellness Care">Wellness Care</option>
                 <option value="Maintenance Care">Maintenance Care</option>
@@ -252,15 +265,30 @@ export const EditCarePlan = ({ item }: { item: any }) => {
               </Col>
             </Row>
             <Row gutter={4}>
-              <CareOptionsTemplate type="Add ons" gettingData={getAddonList} setData={setAddons} data={addons} />
-              <CareOptionsTemplate type="Exams" gettingData={getExamList} setData={setExams} data={exams} />
+              <CareOptionsTemplate
+                type="Add ons"
+                gettingData={getAddonList}
+                setData={setAddons}
+                data={addons}
+              />
+              <CareOptionsTemplate
+                type="Exams"
+                gettingData={getExamList}
+                setData={setExams}
+                data={exams}
+              />
               <CareOptionsTemplate
                 type="Therapies"
                 gettingData={getTherapyList}
                 setData={setTherapies}
                 data={therapies}
               />
-              <CareOptionsTemplate type="Xrays" gettingData={getXrayList} setData={setXrays} data={xrays} />
+              <CareOptionsTemplate
+                type="Xrays"
+                gettingData={getXrayList}
+                setData={setXrays}
+                data={xrays}
+              />
             </Row>
           </div>
         </div>

@@ -9,9 +9,9 @@ import {
 } from "../types";
 import { IAddons } from "./../types.d";
 
-// const base = "http://localhost:3305";
+const base = "http://localhost:3305";
 // const base = "https://secret-mesa-25481.herokuapp.com";
-const base = "https://dry-wave-62399.herokuapp.com";
+// const base = "https://dry-wave-62399.herokuapp.com";
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -59,20 +59,6 @@ export const getAllPatient = async () => {
     };
     const res = await axios.get(`${base}/patients`, config);
     return res.data.patients;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const getAllSchedule = async () => {
-  try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.get(`${base}/fee-schedule`, config);
-    return res.data.schedules;
   } catch (error) {
     console.log(error);
   }
@@ -216,6 +202,21 @@ export const updateUser = async (user: IUser) => {
   }
 };
 
+// fee schedule
+export const getAllSchedule = async () => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/fee-schedule`, config);
+    return res.data.schedules;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 export const addFeeSchedule = async (schedule: ISchedule) => {
   console.log("adding schedule..");
   try {
@@ -247,6 +248,21 @@ export const updateFeeSchedule = async (schedule: ISchedule) => {
     return res.data.schedule;
   } catch ({ message }) {
     console.log(message);
+  }
+};
+
+export const getFeeScheduleByName = async (name: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/fee-schedule/byschedulename`, {
+      headers,
+      params: { scheduleName: name },
+    });
+    return res.data;
+  } catch (error) {
+    console.log(error);
   }
 };
 
@@ -478,6 +494,7 @@ export const createCarePlan = async (info: any) => {
     return res;
   } catch (error) {
     console.log(error);
+    return error;
   }
 };
 

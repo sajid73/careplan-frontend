@@ -58,7 +58,7 @@ export const NewCarePlanTemplate = () => {
     const careBuilder = {
       ...builderInfo,
       exams: exams,
-      addon: addons,
+      addons: addons,
       therapies: therapies,
       xrays: xrays,
     };
