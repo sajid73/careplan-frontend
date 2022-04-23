@@ -9,9 +9,9 @@ import {
 } from "../types";
 import { IAddons } from "./../types.d";
 
-const base = "http://localhost:3305";
+// const base = "http://localhost:3305";
 // const base = "https://secret-mesa-25481.herokuapp.com";
-// const base = "https://dry-wave-62399.herokuapp.com";
+const base = "https://dry-wave-62399.herokuapp.com";
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -190,12 +190,9 @@ export const changePassword = async (value: any) => {
 // reset password
 export const sendResetPassEmail = async (email: any) => {
   try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.post(`${base}/users/reset-password`, email, {
-      headers,
-    });
+    console.log(email);
+    const res = await axios.post(`${base}/users/reset-password`, email);
+    console.log(res);
     return res;
   } catch (error) {
     console.log(error);
@@ -204,14 +201,11 @@ export const sendResetPassEmail = async (email: any) => {
 };
 
 // update reset password
-export const resetPassword = async (token: string) => {
+export const resetPassword = async (token: any, pass: string) => {
   try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.get(`${base}/users/reset-pass/${token}`, config);
+    const res = await axios.post(`${base}/users/reset-pass/${token}`, {
+      password: pass,
+    });
     return res;
   } catch (error) {
     console.log(error);

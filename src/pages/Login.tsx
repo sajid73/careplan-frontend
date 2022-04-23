@@ -1,7 +1,7 @@
 import { Button, Form, Input, Modal, notification, Spin } from "antd";
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginUser } from "../api";
+import { loginUser, sendResetPassEmail } from "../api";
 import { LoadingScreen } from "../components/LoadingScreen";
 import { AppContext } from "../states/app.context";
 import styles from "./Login.module.scss";
@@ -29,15 +29,24 @@ export const Login = () => {
   };
 
   // reset password
-  const onFinish = (values: any) => {
-    notification["success"]({
-      message: "Email sent",
-      description: "An email sent to your inbox to reset password",
-    });
-    navigate("/");
+  const onFinish = async (values: any) => {
+    console.log(values);
+    const res = await sendResetPassEmail(values);
+    if (res.status === 200) {
+      notification["success"]({
+        message: "Email sent",
+        description: "An email sent to your inbox to reset password",
+      });
+      navigate("/");
+    } else {
+      notification["error"]({
+        message: "Email doesn't exist",
+        description: "Please register first",
+      });
+    }
   };
 
-  const onFinishFailed = (errorInfo: any) => {
+  const onFinishFailed = () => {
     notification["error"]({
       message: "Something went wrong!",
       description: "Please try again.",

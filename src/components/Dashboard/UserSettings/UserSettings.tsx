@@ -1,7 +1,7 @@
-import { Alert, Button, Form, Input, message, Modal } from "antd";
+import { Alert, Button, Form, Input, message, Modal, notification } from "antd";
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { changePassword, updateUser } from "../../../api";
+import { changePassword, sendResetPassEmail, updateUser } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import "./UserSettings.scss";
 
@@ -62,6 +62,23 @@ const UserSettings = () => {
     }
   };
 
+  const sendResetPassword = async () => {
+    console.log(user.email);
+    const res = await sendResetPassEmail({ email: user.email });
+    if (res.status === 200) {
+      notification["success"]({
+        message: "Email sent",
+        description: "An email sent to your inbox to reset password",
+      });
+      // navigate("/");
+    } else {
+      notification["error"]({
+        message: "Email doesn't exist",
+        description: "Please register first",
+      });
+    }
+  };
+
   return (
     <div className="usersettings">
       <Form
@@ -74,11 +91,17 @@ const UserSettings = () => {
         autoComplete="off"
       >
         <Form.Item label="First Name" name="firstName">
-          <Input placeholder="Update your first name" defaultValue={user.firstName} />
+          <Input
+            placeholder="Update your first name"
+            defaultValue={user.firstName}
+          />
         </Form.Item>
 
         <Form.Item label="Last Name" name="lastName">
-          <Input placeholder="Update your last name" defaultValue={user.lastName} />
+          <Input
+            placeholder="Update your last name"
+            defaultValue={user.lastName}
+          />
         </Form.Item>
 
         <Form.Item label="Email" name="email">
@@ -116,7 +139,9 @@ const UserSettings = () => {
           <Form.Item
             label="New Password"
             name="newPassword"
-            rules={[{ required: true, message: "Please input your new password!" }]}
+            rules={[
+              { required: true, message: "Please input your new password!" },
+            ]}
           >
             <Input.Password />
           </Form.Item>
@@ -151,7 +176,9 @@ const UserSettings = () => {
             </Button>
           </Form.Item>
           <p className="muted">Can&apos;t remember your current password?</p>
-          <p id="link">Reset Password By Email</p>
+          <p id="link" onClick={sendResetPassword}>
+            Reset Password By Email
+          </p>
         </Form>
       </div>
     </div>

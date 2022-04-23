@@ -1,18 +1,33 @@
 import { Button, Form, Input, notification } from "antd";
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { resetPassword } from "../api";
 
 const ResetPassword = () => {
   const { token } = useParams();
   const navigate = useNavigate();
-  console.log(token);
 
-  const onFinish = (values: any) => {
-    notification["success"]({
-      message: "Password reset successful!",
-      description: "Your password updated!",
-    });
-    navigate("/");
+  const onFinish = async (values: any) => {
+    if (values.password === values.confirm_password) {
+      const response = await resetPassword(token, values.password);
+      if (response.status === 404) {
+        notification["error"]({
+          message: "Invalid token!",
+          description: "Please try again or try forgot password",
+        });
+        return;
+      }
+      notification["success"]({
+        message: "Password reset successful!",
+        description: "Your password updated!",
+      });
+      navigate("/");
+    } else {
+      notification["warn"]({
+        message: "Not Matched!",
+        description: "Please check again to confirm new password.",
+      });
+    }
   };
 
   const onFinishFailed = (errorInfo: any) => {
