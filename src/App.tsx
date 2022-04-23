@@ -14,6 +14,7 @@ import { Login } from "./pages/Login";
 import NotFound from "./pages/NotFound/NotFound";
 import { PatientListPage } from "./pages/PatientListPage";
 import { Register } from "./pages/Register";
+import ResetPassword from "./pages/ResetPassword";
 import { TeamMembersPage } from "./pages/TeamMembersPage";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
       {/* <Route path="/" element={<Home />} /> */}
       <Route path="/login" element={<Login />} />
       <Route path="/test" element={<BuildCarePlan />} />
+      <Route path="/resetpassword/:token" element={<ResetPassword />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="team-members" element={<TeamMembersPage />} />

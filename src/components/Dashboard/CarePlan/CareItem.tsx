@@ -12,7 +12,7 @@ export const CareItem = ({ item }: Props) => {
           <CloneCarePlan item={item} />
         </div>
         <div>{item.planName}</div>
-        <div>{item.stage}</div>
+        <div>{item.stageOfCare}</div>
       </div>
     </>
   );

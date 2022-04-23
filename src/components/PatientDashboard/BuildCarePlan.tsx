@@ -1,9 +1,11 @@
 import { Button, Col, Input, notification, Row, Select } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { demoInsurance } from "../../states/demoDb";
+import { ISchedule } from "../../types";
 import { calculateCost } from "../../utils/calculatePay";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
@@ -30,6 +32,8 @@ const BuildCarePlan = () => {
     setSelectedTherapy,
     setSelectedXray,
     setSelectedAddons,
+    selectedData,
+    setSelectedData,
   } = useContext(AppContext);
 
   const [carePlan, setCarePlan] = useState({
@@ -39,10 +43,12 @@ const BuildCarePlan = () => {
     totalPay: getTotalCost(),
     monthlyPay: getTotalCost() / 4,
   });
+  const navigate = useNavigate();
   const [soc, setSoc] = useState();
   const [cp, setCp] = useState();
   const [pod, setPod] = useState();
   const [fs, setFs] = useState([]);
+  const [allFeeSchedules, setAllFeeSchedules] = useState([]);
   const [carePlanType, setCarePlanType] = useState<any>([]);
   const [schedules, setSchedules] = useState();
 
@@ -63,16 +69,26 @@ const BuildCarePlan = () => {
       });
       return;
     }
-    // const scheduleId = await getFeeScheduleByName(schedules);
-    const payment = calculateCost(plan, demoInsurance);
+    const feeS: any = handleFeeScheduleSet();
+    let { userCost } = calculateCost(plan, demoInsurance);
+    if (userCost < 0) userCost = 0;
+    const { insuranceCost } = calculateCost(plan, demoInsurance);
+    const { addons, adjustments, exams, therapies, xrays } = plan;
+    adjustments.feeSchedule = feeS._id;
+    const updateCareP = { ...carePlan };
+    updateCareP.balance *= 1;
+    updateCareP.credit *= 1;
     const newCarePlan = {
-      ...carePlan,
+      ...updateCareP,
       stageOfCare: soc,
       carePlan: cp,
       phaseOfDegeneration: pod,
-      ...plan,
-      // feeSchedule: scheduleId,
-      ...payment,
+      addons,
+      exams,
+      therapies,
+      xrays,
+      userCost,
+      insuranceCost,
       totalCost: getTotalCost(),
       totalPay: getTotalCost(),
       monthlyPay: getTotalCost() / 4,
@@ -93,17 +109,20 @@ const BuildCarePlan = () => {
     console.log("Saving new care plane", newCarePlan);
 
     const res = await createCarePlan(newCarePlan);
-    if (res?.status === 404) {
-      notification["error"]({
-        message: "Can not submit",
-        description: "Try again",
-      });
-    } else {
+    if (res?.status === 201) {
       notification["success"]({
         message: "Submitting",
         description: "Please wait...",
       });
+    } else {
+      notification["error"]({
+        message: "Database Error!",
+        description:
+          "Care Plan is saved in local state. (Need to fix to save in database)",
+      });
     }
+    // console.log(res.data.newPlan._id);
+    console.log(res);
   };
 
   const gettingFeeSchedules = async () => {
@@ -111,6 +130,7 @@ const BuildCarePlan = () => {
     if (fsList) {
       const result = fsList.map((s: any) => s.scheduleName);
       setFs(result);
+      setAllFeeSchedules(fsList);
     }
   };
 
@@ -122,7 +142,8 @@ const BuildCarePlan = () => {
   };
 
   const handleCarePlanType = (e: any) => {
-    const plan = carePlanType.find((item: any) => item.id === e);
+    console.log(carePlanType);
+    const plan = carePlanType.find((item: any) => item._id === e);
     setCp(plan.planName);
     setSelectedExam(plan.exams);
     setSelectedXray(plan.xrays);
@@ -130,7 +151,21 @@ const BuildCarePlan = () => {
     setSelectedAddons(plan.addons);
   };
 
+  const handleFeeScheduleSet = () => {
+    const feeSchedule = allFeeSchedules.find(
+      (element: ISchedule) => element.scheduleName == schedules
+    );
+    return feeSchedule;
+  };
+
   useEffect(() => {
+    if (!user.primaryInsurance) {
+      navigate("/insurance");
+      notification["warn"]({
+        message: "Enter insurance first",
+        description: "Please add an insurance to generate care plan",
+      });
+    }
     gettingFeeSchedules();
     gettingCarePlanTypes();
   }, [cost]);

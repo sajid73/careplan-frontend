@@ -187,6 +187,38 @@ export const changePassword = async (value: any) => {
   }
 };
 
+// reset password
+export const sendResetPassEmail = async (email: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/users/reset-password`, email, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
+// update reset password
+export const resetPassword = async (token: string) => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/users/reset-pass/${token}`, config);
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
 export const updateUser = async (user: IUser) => {
   try {
     const headers = {
@@ -519,20 +551,6 @@ export const getCarePlanTypeList = async () => {
     };
     const res = await axios.get(`${base}/careplan/type`, { headers });
     return res.data.plansType;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const getCarePlanTypeBySOC = async (stageOfCare: string) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.post(`${base}/careplan/type`, stageOfCare, {
-      headers,
-    });
-    return res;
   } catch (error) {
     console.log(error);
   }

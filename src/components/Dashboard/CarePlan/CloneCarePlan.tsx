@@ -79,16 +79,16 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
       ...builderInfo.frequency,
       [e.target.name]: values,
     };
-    for (const [key, value] of Object.entries(updateFrequency)) {
+    for (const property in updateFrequency) {
       let times = 1;
-      if (key === "fiveperweek") times = 5;
-      if (key === "fourperweek") times = 4;
-      if (key === "threeperweek") times = 3;
-      if (key === "twoperweek") times = 2;
-      if (key === "oneperweek") times = 1;
-      if (key === "everyperweek") times = 7;
-      totalVisits = totalVisits + value * times;
-      totalWeeks = totalWeeks + value;
+      if (property === "fiveperweek") times = 5;
+      if (property === "fourperweek") times = 4;
+      if (property === "threeperweek") times = 3;
+      if (property === "twoperweek") times = 2;
+      if (property === "oneperweek") times = 1;
+      if (property === "everyperweek") times = 7;
+      totalVisits = totalVisits + updateFrequency[property] * times;
+      totalWeeks = totalWeeks + updateFrequency[property];
     }
     const updatedInfo = { ...builderInfo, frequency: updateFrequency };
     updatedInfo.visits = totalVisits;
@@ -155,6 +155,7 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
                 placeholder="Stage of Care"
                 onChange={handleChange}
                 name="stageOfCare"
+                defaultValue={item.stageOfCare}
                 style={{ marginLeft: "1.5rem" }}
               >
                 <option value="Initial Intensive Care">
