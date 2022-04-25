@@ -524,6 +524,19 @@ export const createCarePlan = async (info: any) => {
   }
 };
 
+export const getPreviousCarePlan = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/careplan/${id}`, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// care plan type api
 export const createCarePlanType = async (info: any) => {
   try {
     const headers = {

@@ -2,7 +2,12 @@ import { Button, Col, Input, notification, Row, Select } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
+import {
+  createCarePlan,
+  getAllSchedule,
+  getCarePlanTypeList,
+  updateUser,
+} from "../../api";
 import { AppContext } from "../../states/app.context";
 import { demoInsurance } from "../../states/demoDb";
 import { ISchedule } from "../../types";
@@ -79,6 +84,7 @@ const BuildCarePlan = () => {
     updateCareP.balance *= 1;
     updateCareP.credit *= 1;
     const newCarePlan = {
+      adjustments,
       ...updateCareP,
       stageOfCare: soc,
       carePlan: cp,
@@ -113,6 +119,16 @@ const BuildCarePlan = () => {
       notification["success"]({
         message: "Submitting",
         description: "Please wait...",
+      });
+      if (user.currentCarePlan) {
+        const currentCare = user.currentCarePlan;
+        user.previousCarePlans.push(currentCare);
+        const prevCare = await updateUser({
+          previousCarePlans: user.previousCarePlans,
+        });
+      }
+      const response = await updateUser({
+        currentCarePlan: res.data.newPlan._id,
       });
     } else {
       notification["error"]({

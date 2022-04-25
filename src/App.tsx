@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.scss";
+import TextEditor from "./components/Common/TextEditor";
 import OptionsExam from "./components/Dashboard/OptionsExam";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
@@ -24,6 +25,7 @@ function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/test" element={<BuildCarePlan />} />
       <Route path="/resetpassword/:token" element={<ResetPassword />} />
+      <Route path="texteditor" element={<TextEditor />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="team-members" element={<TeamMembersPage />} />
