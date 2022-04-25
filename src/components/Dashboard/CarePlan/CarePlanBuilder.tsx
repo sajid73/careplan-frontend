@@ -37,6 +37,10 @@ export const NewCarePlanTemplate = () => {
   const [visits, setVisits] = useState(0);
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [exams, setExams] = useState([]);
+  const [therapies, setTherapies] = useState([]);
+  const [xrays, setXrays] = useState([]);
+  const [addons, setAddons] = useState([]);
   const openBuilder = () => {
     setOpenModal(true);
   };
@@ -53,10 +57,10 @@ export const NewCarePlanTemplate = () => {
     }, 2000);
     const careBuilder = {
       ...builderInfo,
-      addons: selectedAddons,
-      exams: selectedExam,
-      therapies: selectedTherapy,
-      xrays: selectedXray,
+      exams: exams,
+      addons: addons,
+      therapies: therapies,
+      xrays: xrays,
     };
     console.log(careBuilder);
     const res = await createCarePlanType(careBuilder);
@@ -280,24 +284,32 @@ export const NewCarePlanTemplate = () => {
                 options={selectedAddons}
                 setoptions={setSelectedAddons}
                 gettingData={getAddonList}
+                setData={setAddons}
+                data={addons}
               />
               <CareOptionsTemplate
                 type="Exams"
                 options={selectedExam}
                 setoptions={setSelectedExam}
                 gettingData={getExamList}
+                setData={setExams}
+                data={exams}
               />
               <CareOptionsTemplate
                 type="Therapies"
                 options={selectedTherapy}
                 setoptions={setSelectedTherapy}
                 gettingData={getTherapyList}
+                setData={setTherapies}
+                data={therapies}
               />
               <CareOptionsTemplate
                 type="Xrays"
                 options={selectedXray}
                 setoptions={setSelectedXray}
                 gettingData={getXrayList}
+                setData={setXrays}
+                data={xrays}
               />
             </Row>
           </div>

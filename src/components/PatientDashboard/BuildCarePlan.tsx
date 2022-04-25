@@ -1,9 +1,11 @@
-import { Button, Col, Input, notification, Row } from "antd";
+import { Button, Col, Input, notification, Row, Select } from "antd";
 import TextArea from "antd/lib/input/TextArea";
 import { useContext, useEffect, useState } from "react";
-import { getAllSchedule, getCarePlanTypeList } from "../../api";
+import { useNavigate } from "react-router-dom";
+import { createCarePlan, getAllSchedule, getCarePlanTypeList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { demoInsurance } from "../../states/demoDb";
+import { ISchedule } from "../../types";
 import { calculateCost } from "../../utils/calculatePay";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
@@ -21,7 +23,19 @@ const stageOfCare = [
 const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
-  const { getTotalCost, getCarePlan, user, cost } = useContext(AppContext);
+  const {
+    getTotalCost,
+    getCarePlan,
+    user,
+    cost,
+    setSelectedExam,
+    setSelectedTherapy,
+    setSelectedXray,
+    setSelectedAddons,
+    selectedData,
+    setSelectedData,
+  } = useContext(AppContext);
+
   const [carePlan, setCarePlan] = useState({
     balance: 0,
     credit: 0,
@@ -29,18 +43,15 @@ const BuildCarePlan = () => {
     totalPay: getTotalCost(),
     monthlyPay: getTotalCost() / 4,
   });
+  const navigate = useNavigate();
   const [soc, setSoc] = useState();
   const [cp, setCp] = useState();
   const [pod, setPod] = useState();
   const [fs, setFs] = useState([]);
-  const [carePlanType, setCarePlanType] = useState([]);
+  const [allFeeSchedules, setAllFeeSchedules] = useState([]);
+  const [carePlanType, setCarePlanType] = useState<any>([]);
   const [schedules, setSchedules] = useState();
 
-  // useEffect(() => {
-  //   const newCost = calculatePayment(demoPlan, user?.primary);
-  //   console.log(newCost);
-  //   setCost(newCost);
-  // }, [user]);
   const handleChange = (e: any) => {
     const updatedInfo = {
       ...carePlan,
@@ -51,13 +62,6 @@ const BuildCarePlan = () => {
 
   const submitCarePlan = async () => {
     const plan = getCarePlan();
-    // console.log(plan);
-    // const { insuranceCost, userCost } = calculateCost(
-    //   plan,
-    //   user.primaryInsurance
-    // );
-    // console.log(insuranceCost);
-    // console.log("user cost : ", userCost);
     if (!soc || !cp || !pod) {
       notification["warn"]({
         message: "Select an option!",
@@ -65,19 +69,32 @@ const BuildCarePlan = () => {
       });
       return;
     }
+    const feeS: any = handleFeeScheduleSet();
+    let { userCost } = calculateCost(plan, demoInsurance);
+    if (userCost < 0) userCost = 0;
+    const { insuranceCost } = calculateCost(plan, demoInsurance);
+    const { addons, adjustments, exams, therapies, xrays } = plan;
+    adjustments.feeSchedule = feeS._id;
+    const updateCareP = { ...carePlan };
+    updateCareP.balance *= 1;
+    updateCareP.credit *= 1;
     const newCarePlan = {
-      ...carePlan,
+      ...updateCareP,
       stageOfCare: soc,
       carePlan: cp,
       phaseOfDegeneration: pod,
-      ...plan,
-      schedules,
+      addons,
+      exams,
+      therapies,
+      xrays,
+      userCost,
+      insuranceCost,
       totalCost: getTotalCost(),
       totalPay: getTotalCost(),
       monthlyPay: getTotalCost() / 4,
     };
     for (const [key, value] of Object.entries(newCarePlan)) {
-      if (value === 0) {
+      if (!value) {
         notification["warn"]({
           message: "Validation error!",
           description: `Please check ${key} input field. It cann't be zero or empty`,
@@ -85,55 +102,74 @@ const BuildCarePlan = () => {
         return;
       }
     }
-
-    console.log(newCarePlan);
-    const payment = calculateCost(plan, demoInsurance);
-    console.log(payment);
     // get insurance info
     // calculate payment
     // make a careplan object
     // save careplan to database
-    console.log(plan);
-  };
+    console.log("Saving new care plane", newCarePlan);
 
-  // const res = await createCarePlan(newCarePlan);
-  // if (res?.status === 404) {
-  //   notification["error"]({
-  //     message: "Can not submit",
-  //     description: "Try again",
-  //   });
-  //   console.log(res.data);
-  //   console.log(res.data._id);
-  // } else {
-  //   notification["success"]({
-  //     message: "Submitting",
-  //     description: "Please wait...",
-  //   });
-  // }
-  // };
+    const res = await createCarePlan(newCarePlan);
+    if (res?.status === 201) {
+      notification["success"]({
+        message: "Submitting",
+        description: "Please wait...",
+      });
+    } else {
+      notification["error"]({
+        message: "Database Error!",
+        description:
+          "Care Plan is saved in local state. (Need to fix to save in database)",
+      });
+    }
+    // console.log(res.data.newPlan._id);
+    console.log(res);
+  };
 
   const gettingFeeSchedules = async () => {
     const fsList = await getAllSchedule();
     if (fsList) {
       const result = fsList.map((s: any) => s.scheduleName);
       setFs(result);
+      setAllFeeSchedules(fsList);
     }
   };
 
   const gettingCarePlanTypes = async () => {
     const CPList = await getCarePlanTypeList();
-    console.log(CPList);
     if (CPList) {
-      const result = CPList.map((cp: any) => cp.planName);
-      setCarePlanType(result);
+      setCarePlanType(CPList);
     }
   };
 
+  const handleCarePlanType = (e: any) => {
+    console.log(carePlanType);
+    const plan = carePlanType.find((item: any) => item._id === e);
+    setCp(plan.planName);
+    setSelectedExam(plan.exams);
+    setSelectedXray(plan.xrays);
+    setSelectedTherapy(plan.therapies);
+    setSelectedAddons(plan.addons);
+  };
+
+  const handleFeeScheduleSet = () => {
+    const feeSchedule = allFeeSchedules.find(
+      (element: ISchedule) => element.scheduleName == schedules
+    );
+    return feeSchedule;
+  };
+
   useEffect(() => {
-    console.log(cost, "cost");
+    if (!user.primaryInsurance) {
+      navigate("/insurance");
+      notification["warn"]({
+        message: "Enter insurance first",
+        description: "Please add an insurance to generate care plan",
+      });
+    }
     gettingFeeSchedules();
     gettingCarePlanTypes();
   }, [cost]);
+
   return (
     <>
       <div className="builder_header">
@@ -155,11 +191,18 @@ const BuildCarePlan = () => {
         </span>
         <span>
           <p>Care Plan</p>
-          <SelectInput
-            setOption={setCp}
-            options={carePlanType}
-            placeholder="Care Plan Name"
-          />
+          {/* <SelectInput setOption={setCp} options={carePlanType} placeholder="Care Plan Name" /> */}
+          <Select
+            defaultValue={carePlanType[0]}
+            onChange={handleCarePlanType}
+            placeholder="Select care plan"
+          >
+            {carePlanType.map((item: any) => (
+              <Select.Option key={item.id} value={item.id}>
+                {item.planName}
+              </Select.Option>
+            ))}
+          </Select>
         </span>
         <span>
           <p>Phase of Degeneration</p>
@@ -208,19 +251,22 @@ const BuildCarePlan = () => {
         <br />
         <p>
           <strong>Insurance Coverage: </strong>
-          <p>$ {user.primaryInsurance.individual_deductable}</p>
+          <p>$ {user.primaryInsurance?.individual_deductable}</p>
         </p>
         <p>
           <strong>Insurance Out of Pocket: </strong>
           <p>
             ${" "}
-            {getTotalCost() - user.primaryInsurance.individual_deductable <= 0
+            {getTotalCost() - user.primaryInsurance?.individual_deductable <= 0
               ? 0
-              : getTotalCost() - user.primaryInsurance.individual_deductable}
+              : getTotalCost() - user.primaryInsurance?.individual_deductable}
           </p>
         </p>
       </div>
       <div className="care_plan_container">
+        <div>
+          <h2>Frequency</h2>
+        </div>
         <ScheduleCard />
         <ExamsCard />
         <XrayCard />
@@ -247,10 +293,3 @@ const BuildCarePlan = () => {
 };
 
 export default BuildCarePlan;
-// function gettingFeeSchedules() {
-//   throw new Error("Function not implemented.");
-// }
-
-// function cost(cost: any, arg1: string) {
-//   throw new Error("Function not implemented.");
-// }

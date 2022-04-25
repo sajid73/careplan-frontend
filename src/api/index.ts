@@ -33,7 +33,6 @@ export const refreshUser = async (refresh: string) => {
   try {
     const res = await axios.get(`${base}/users/refresh`, config);
     if (res.data) localStorage.setItem("token", res.data.token);
-    console.log(res.data);
     return res.data;
   } catch (error) {
     console.log(error);
@@ -60,20 +59,6 @@ export const getAllPatient = async () => {
     };
     const res = await axios.get(`${base}/patients`, config);
     return res.data.patients;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const getAllSchedule = async () => {
-  try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.get(`${base}/fee-schedule`, config);
-    return res.data.schedules;
   } catch (error) {
     console.log(error);
   }
@@ -202,6 +187,32 @@ export const changePassword = async (value: any) => {
   }
 };
 
+// reset password
+export const sendResetPassEmail = async (email: any) => {
+  try {
+    console.log(email);
+    const res = await axios.post(`${base}/users/reset-password`, email);
+    console.log(res);
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
+// update reset password
+export const resetPassword = async (token: any, pass: string) => {
+  try {
+    const res = await axios.post(`${base}/users/reset-pass/${token}`, {
+      password: pass,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
 export const updateUser = async (user: IUser) => {
   try {
     const headers = {
@@ -214,6 +225,21 @@ export const updateUser = async (user: IUser) => {
   } catch (error) {
     console.log(error);
     return error;
+  }
+};
+
+// fee schedule
+export const getAllSchedule = async () => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/fee-schedule`, config);
+    return res.data.schedules;
+  } catch (error) {
+    console.log(error);
   }
 };
 
@@ -248,6 +274,21 @@ export const updateFeeSchedule = async (schedule: ISchedule) => {
     return res.data.schedule;
   } catch ({ message }) {
     console.log(message);
+  }
+};
+
+export const getFeeScheduleByName = async (name: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/fee-schedule/byschedulename`, {
+      headers,
+      params: { scheduleName: name },
+    });
+    return res.data;
+  } catch (error) {
+    console.log(error);
   }
 };
 
@@ -479,6 +520,7 @@ export const createCarePlan = async (info: any) => {
     return res;
   } catch (error) {
     console.log(error);
+    return error;
   }
 };
 
@@ -508,12 +550,12 @@ export const getCarePlanTypeList = async () => {
   }
 };
 
-export const getCarePlanTypeBySOC = async (stageOfCare: string) => {
+export const updateCarePlanType = async (info: any, id: string) => {
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.post(`${base}/careplan/type`, stageOfCare, {
+    const res = await axios.patch(`${base}/careplan/type/${id}`, info, {
       headers,
     });
     return res;

@@ -18,25 +18,25 @@ export interface ICareplan {
   };
   exams: {
     [key: string]: {
-      exam: IExams;
+      item: IExams;
       qty: number;
     };
   };
   xrays: {
     [key: string]: {
-      xray: IXrays;
+      item: IXrays;
       qty: number;
     };
   };
   therapies: {
     [key: string]: {
-      therapy: ITherapy;
+      item: ITherapy;
       qty: number;
     };
   };
   addons: {
     [key: string]: {
-      addon: IAddons;
+      item: IAddons;
       qty: number;
     };
   };
@@ -144,20 +144,20 @@ export type ScheduleData = {
 };
 
 export type ExamData = {
-  exam: IExams;
+  item: IExams;
   qty: number;
 };
 export type XrayData = {
-  xray: IXrays;
+  item: IXrays;
   qty: number;
 };
 export type TherapyData = {
-  therapy: ITherapy;
+  item: ITherapy;
   qty: number;
 };
 
 export type AddonsData = {
-  addon: IAddons;
+  item: IAddons;
   qty: number;
 };
 

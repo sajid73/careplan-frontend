@@ -1,16 +1,17 @@
-import { Spin } from "antd";
+import { Button, Form, Input, Modal, notification, Spin } from "antd";
 import React, { useContext, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginUser } from "../api";
+import { loginUser, sendResetPassEmail } from "../api";
 import { LoadingScreen } from "../components/LoadingScreen";
 import { AppContext } from "../states/app.context";
 import styles from "./Login.module.scss";
 
 export const Login = () => {
   const { user, setUser, loading } = useContext(AppContext);
-  const [process, setProcess] = useState(false);
   const navigate = useNavigate();
+  const [process, setProcess] = useState(false);
   const [data, setData] = useState({ email: "", password: "" });
+  const [visible, setVisible] = useState(false);
   const handleChange = (e: any) => {
     const update = { ...data, [e.target.name]: e.target.value };
     setData(update);
@@ -25,6 +26,31 @@ export const Login = () => {
       setProcess(false);
       alert("User not found, please register first.");
     }
+  };
+
+  // reset password
+  const onFinish = async (values: any) => {
+    console.log(values);
+    const res = await sendResetPassEmail(values);
+    if (res.status === 200) {
+      notification["success"]({
+        message: "Email sent",
+        description: "An email sent to your inbox to reset password",
+      });
+      navigate("/");
+    } else {
+      notification["error"]({
+        message: "Email doesn't exist",
+        description: "Please register first",
+      });
+    }
+  };
+
+  const onFinishFailed = () => {
+    notification["error"]({
+      message: "Something went wrong!",
+      description: "Please try again.",
+    });
   };
 
   useEffect(() => {
@@ -59,7 +85,12 @@ export const Login = () => {
             <button type="submit" disabled={!data.password}>
               Login
             </button>
-            <p>Forgot username or password?</p>
+            <span
+              style={{ textDecoration: "underline", color: "blue" }}
+              onClick={() => setVisible(true)}
+            >
+              Forgot password?
+            </span>
           </form>
         </div>
         <p>
@@ -67,6 +98,36 @@ export const Login = () => {
           <Link to={"/register"}> Register now</Link>
         </p>
       </Spin>
+      <Modal
+        title="Reset password"
+        visible={visible}
+        onCancel={() => setVisible(false)}
+        footer={null}
+      >
+        <Form
+          name="basic"
+          labelCol={{ span: 8 }}
+          wrapperCol={{ span: 16 }}
+          initialValues={{ remember: true }}
+          onFinish={onFinish}
+          onFinishFailed={onFinishFailed}
+          autoComplete="off"
+        >
+          <Form.Item
+            label="Enter your email"
+            name="email"
+            rules={[{ required: true, message: "Please input your email!" }]}
+          >
+            <Input />
+          </Form.Item>
+
+          <Form.Item wrapperCol={{ offset: 8, span: 16 }}>
+            <Button type="primary" htmlType="submit">
+              Submit
+            </Button>
+          </Form.Item>
+        </Form>
+      </Modal>
     </div>
   );
 };
