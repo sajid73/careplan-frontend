@@ -37,8 +37,6 @@ const BuildCarePlan = () => {
     setSelectedTherapy,
     setSelectedXray,
     setSelectedAddons,
-    selectedData,
-    setSelectedData,
   } = useContext(AppContext);
 
   const [carePlan, setCarePlan] = useState({
@@ -112,13 +110,13 @@ const BuildCarePlan = () => {
     // calculate payment
     // make a careplan object
     // save careplan to database
-    console.log("Saving new care plane", newCarePlan);
+    // console.log("Saving new care plane", newCarePlan);
 
     const res = await createCarePlan(newCarePlan);
     if (res?.status === 201) {
       notification["success"]({
-        message: "Submitting",
-        description: "Please wait...",
+        message: "Successful!",
+        description: "Care plan added.",
       });
       if (user.currentCarePlan) {
         const currentCare = user.currentCarePlan;
@@ -137,8 +135,6 @@ const BuildCarePlan = () => {
           "Care Plan is saved in local state. (Need to fix to save in database)",
       });
     }
-    // console.log(res.data.newPlan._id);
-    console.log(res);
   };
 
   const gettingFeeSchedules = async () => {
@@ -158,7 +154,6 @@ const BuildCarePlan = () => {
   };
 
   const handleCarePlanType = (e: any) => {
-    console.log(carePlanType);
     const plan = carePlanType.find((item: any) => item._id === e);
     setCp(plan.planName);
     setSelectedExam(plan.exams);

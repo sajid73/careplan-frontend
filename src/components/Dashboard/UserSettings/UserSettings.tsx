@@ -1,12 +1,17 @@
 import { Alert, Button, Form, Input, message, Modal, notification } from "antd";
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { changePassword, sendResetPassEmail, updateUser } from "../../../api";
+import {
+  changePassword,
+  getUserData,
+  sendResetPassEmail,
+  updateUser,
+} from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import "./UserSettings.scss";
 
 const UserSettings = () => {
-  const { user } = useContext(AppContext);
+  const { user, setUser } = useContext(AppContext);
   const [isError, setIsError] = useState(false);
   const navigate = useNavigate();
 
@@ -54,6 +59,8 @@ const UserSettings = () => {
         title: "Settings updated",
         content: "Your user data updated successfully",
       });
+      const userData = await getUserData();
+      setUser(userData.data.user);
     } else {
       Modal.error({
         title: "This is an error message",

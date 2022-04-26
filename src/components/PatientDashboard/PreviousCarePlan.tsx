@@ -5,16 +5,15 @@ import PreviousCareItem from "./PreviousCareItem";
 
 const PreviousCarePlan = () => {
   const { user } = useContext(AppContext);
-  const carePlanList = user.previousCarePlans;
   const navigate = useNavigate();
 
   useEffect(() => {
     if (!user.email) navigate("/login");
     if (user?.role !== "patient") navigate("/");
-  }, []);
+  }, [user]);
   return (
     <div>
-      <p>Previous Care Plans</p>
+      <h1 style={{ textAlign: "center" }}>Previous Care Plans</h1>
       <table className="commonTable">
         <thead>
           <tr>
@@ -27,9 +26,13 @@ const PreviousCarePlan = () => {
           </tr>
         </thead>
         <tbody>
-          {carePlanList?.map((it: any) => {
-            <PreviousCareItem it={it} />;
-          })}
+          {user.previousCarePlans.length === 0 ? (
+            <p>No data found</p>
+          ) : (
+            user.previousCarePlans.map((item: any) => (
+              <PreviousCareItem key={item._id} item={item} />
+            ))
+          )}
         </tbody>
       </table>
     </div>

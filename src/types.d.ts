@@ -178,3 +178,29 @@ export interface IFullCarePlan {
 export interface CompanyCost {
   [key: string]: number;
 }
+
+export interface IcarePlans {
+  addons: AddonsData;
+  adjustments: {
+    caseType: string;
+    feeSchedule: ISchedule;
+    qty: number;
+    total: number;
+  };
+  balance: number;
+  carePlan: string;
+  createdAt: string;
+  credit: number;
+  exams: ExamData;
+  insuranceCost: number;
+  monthlyPay: number;
+  phaseOfDegeneration: string;
+  stageOfCare: string;
+  therapies: TherapyData;
+  totalCost: number;
+  totalPay: number;
+  updatedAt: string;
+  userCost: number;
+  xrays: XrayData;
+  _id?: string;
+}

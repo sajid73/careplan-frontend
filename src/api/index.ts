@@ -228,6 +228,21 @@ export const updateUser = async (user: IUser) => {
   }
 };
 
+export const getUserData = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/users/me`, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+};
+
 // fee schedule
 export const getAllSchedule = async () => {
   try {
