@@ -1,10 +1,8 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.scss";
-import TextEditor from "./components/Common/TextEditor";
 import OptionsExam from "./components/Dashboard/OptionsExam";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
-import BuildCarePlan from "./components/PatientDashboard/BuildCarePlan";
 import { CurrentCarePlan } from "./components/PatientDashboard/CurrentCarePlan";
 import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
 import { CarePlanTemplate } from "./pages/CarePlanTemplate";
@@ -17,15 +15,14 @@ import { PatientListPage } from "./pages/PatientListPage";
 import { Register } from "./pages/Register";
 import ResetPassword from "./pages/ResetPassword";
 import { TeamMembersPage } from "./pages/TeamMembersPage";
+import TemplateBuilder from "./pages/TemplateBuilder";
 
 function App() {
   return (
     <Routes>
       {/* <Route path="/" element={<Home />} /> */}
       <Route path="/login" element={<Login />} />
-      <Route path="/test" element={<BuildCarePlan />} />
-      <Route path="/resetpassword/:token" element={<ResetPassword />} />
-      <Route path="texteditor" element={<TextEditor />} />
+      <Route path="resetpassword/:token" element={<ResetPassword />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<Dashboard />} />
         <Route path="team-members" element={<TeamMembersPage />} />
@@ -37,6 +34,7 @@ function App() {
         <Route path="care-plan" element={<CurrentCarePlan />} />
         <Route path="update-options" element={<OptionsExam />} />
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
+        <Route path="template-builder" element={<TemplateBuilder />} />
       </Route>
       <Route path="/register" element={<Register />} />
       <Route path="*" element={<NotFound />} />

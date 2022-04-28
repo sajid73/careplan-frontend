@@ -1,5 +1,4 @@
-import { Button, Col, Input, notification, Row, Select } from "antd";
-import TextArea from "antd/lib/input/TextArea";
+import { Button, Input, notification, Select } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
@@ -16,6 +15,7 @@ import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
 import ScheduleCard from "../Common/ScheduleCard";
 import SelectInput from "../Common/SelectInput";
+import TextEditor from "../Common/TextEditor";
 import { TherapyCard } from "../Common/TherapyCard";
 import { XrayCard } from "../Common/XrayCard";
 
@@ -291,14 +291,15 @@ const BuildCarePlan = () => {
       >
         Add Care Plan
       </Button>
-      <Row gutter={10}>
+      {/* <Row gutter={10}>
         <Col span={12}>
           <TextArea rows={24} placeholder="PDF area" />
         </Col>
         <Col span={12}>
           <TextArea rows={24} placeholder="PDF area" />
         </Col>
-      </Row>
+      </Row> */}
+      <TextEditor />
     </>
   );
 };

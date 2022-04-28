@@ -9,9 +9,9 @@ import {
 } from "../types";
 import { IAddons } from "./../types.d";
 
-// const base = "http://localhost:3305";
+const base = "http://localhost:3305";
 // const base = "https://secret-mesa-25481.herokuapp.com";
-const base = "https://dry-wave-62399.herokuapp.com";
+// const base = "https://dry-wave-62399.herokuapp.com";
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -584,6 +584,59 @@ export const updateCarePlanType = async (info: any, id: string) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.patch(`${base}/careplan/type/${id}`, info, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+// template builder section
+export const createNewTemplate = async (data: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/template`, data, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getTemplateByType = async (type: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/template/type/${type}`, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getTemplateList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/template`, { headers });
+    return res?.data.templates;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const updateTemplate = async (data: any, id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/template/${id}`, data, {
       headers,
     });
     return res;

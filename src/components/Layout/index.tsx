@@ -11,6 +11,7 @@ const adminMenus = [
   "fee-schedule",
   "care-plans-builder",
   "team-members",
+  "template-builder",
   "update-options",
 ];
 const patientMenus = [
@@ -36,7 +37,7 @@ const Index = () => {
   const isManagement = ["administrator", "management"].includes(user.role);
 
   useEffect(() => {
-    if (routeLocation === "user-settings") setCurrentMenu("6");
+    if (routeLocation === "user-settings") setCurrentMenu("7");
     else {
       const menu = isManagement
         ? adminMenus.indexOf(routeLocation) + 1
@@ -90,6 +91,9 @@ const Index = () => {
                 <Link to="/team-members">Team Members</Link>
               </Menu.Item>
               <Menu.Item key="5">
+                <Link to="/template-builder">Template Builder</Link>
+              </Menu.Item>
+              <Menu.Item key="6">
                 <Link to="/update-options">Update Options</Link>
               </Menu.Item>
             </>
@@ -106,10 +110,10 @@ const Index = () => {
               </Menu.Item>
             </>
           )}
-          <Menu.Item key="6">
+          <Menu.Item key="7">
             <Link to="/user-settings">User Settings</Link>
           </Menu.Item>
-          <Menu.Item key={"7"}>
+          <Menu.Item key={"8"}>
             <button className="logout" onClick={logoutUser}>
               Logout
             </button>

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { getCarePlanTypeList } from "../../../api";
-import { demoPlan } from "../../../states/demoDb";
 import { ICareplan } from "../../../types";
 import { CareItem } from "./CareItem";
 import { NewCarePlanTemplate } from "./CarePlanBuilder";
@@ -28,9 +27,6 @@ export const CarePlan = () => {
           <span>Care Plane Name</span>
           <span>Stage of care</span>
         </div>
-        {/* {demoPlan.map((plan) => (
-          <CareItem item={plan} key={plan.planName} />
-        ))} */}
         {carePlanTypeList?.map((plan) => (
           <CareItem item={plan} key={plan.planName} />
         ))}

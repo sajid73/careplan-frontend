@@ -204,3 +204,10 @@ export interface IcarePlans {
   xrays: XrayData;
   _id?: string;
 }
+
+export interface Itemplate {
+  data: object;
+  name: string;
+  type: string;
+  _id?: string;
+}
