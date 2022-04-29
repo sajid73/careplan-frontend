@@ -8,6 +8,7 @@ import { Itemplate } from "../types";
 const TemplateBuilder = () => {
   const [templateList, setTemplateList] = useState<Itemplate[]>([]);
   const [edit, setEdit] = useState();
+  const [mode, setMode] = useState();
   const gettingList = async () => {
     const res = await getTemplateList();
     if (res) setTemplateList(res);
@@ -31,14 +32,19 @@ const TemplateBuilder = () => {
         <tbody>
           {templateList.length !== 0 ? (
             templateList?.map((item) => (
-              <TemplateDetails data={item} key={item._id} edit={setEdit} />
+              <TemplateDetails
+                data={item}
+                key={item._id}
+                edit={setEdit}
+                setMode={setMode}
+              />
             ))
           ) : (
             <Skeleton active />
           )}
         </tbody>
       </table>
-      <TextEditor data={edit} />
+      <TextEditor data={edit} mode={mode} />
     </div>
   );
 };

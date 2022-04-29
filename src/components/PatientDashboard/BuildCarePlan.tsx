@@ -5,11 +5,13 @@ import {
   createCarePlan,
   getAllSchedule,
   getCarePlanTypeList,
+  getTemplateById,
+  getTemplateList,
   updateUser,
 } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { demoInsurance } from "../../states/demoDb";
-import { ISchedule } from "../../types";
+import { ISchedule, Itemplate } from "../../types";
 import { calculateCost } from "../../utils/calculatePay";
 import { AddOnsCard } from "../Common/AddonsCard";
 import { ExamsCard } from "../Common/ExamsCard";
@@ -54,6 +56,8 @@ const BuildCarePlan = () => {
   const [allFeeSchedules, setAllFeeSchedules] = useState([]);
   const [carePlanType, setCarePlanType] = useState<any>([]);
   const [schedules, setSchedules] = useState();
+  const [template, setTemplate] = useState<Itemplate[]>([]);
+  const [selectedTemp, setSelectedTemp] = useState();
 
   const handleChange = (e: any) => {
     const updatedInfo = {
@@ -146,6 +150,13 @@ const BuildCarePlan = () => {
     }
   };
 
+  const gettingTemplateList = async () => {
+    const temp = await getTemplateList();
+    if (temp) {
+      setTemplate(temp);
+    }
+  };
+
   const gettingCarePlanTypes = async () => {
     const CPList = await getCarePlanTypeList();
     if (CPList) {
@@ -169,6 +180,11 @@ const BuildCarePlan = () => {
     return feeSchedule;
   };
 
+  const handleTempChange = async (value: any) => {
+    const response = await getTemplateById(value);
+    setSelectedTemp(response);
+  };
+
   useEffect(() => {
     if (!user.primaryInsurance) {
       navigate("/insurance");
@@ -179,6 +195,7 @@ const BuildCarePlan = () => {
     }
     gettingFeeSchedules();
     gettingCarePlanTypes();
+    gettingTemplateList();
   }, [cost]);
 
   return (
@@ -291,15 +308,20 @@ const BuildCarePlan = () => {
       >
         Add Care Plan
       </Button>
-      {/* <Row gutter={10}>
-        <Col span={12}>
-          <TextArea rows={24} placeholder="PDF area" />
-        </Col>
-        <Col span={12}>
-          <TextArea rows={24} placeholder="PDF area" />
-        </Col>
-      </Row> */}
-      <TextEditor />
+      <br />
+      Select template:{" "}
+      <Select
+        placeholder="Select template"
+        style={{ width: 120, margin: "3rem" }}
+        onChange={handleTempChange}
+      >
+        {template?.map((item) => (
+          <Select.Option key={item._id} value={item._id}>
+            {item.name}
+          </Select.Option>
+        ))}
+      </Select>
+      <TextEditor data={selectedTemp} mode="pdf" />
     </>
   );
 };

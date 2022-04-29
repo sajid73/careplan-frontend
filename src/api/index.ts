@@ -9,9 +9,9 @@ import {
 } from "../types";
 import { IAddons } from "./../types.d";
 
-const base = "http://localhost:3305";
+// const base = "http://localhost:3305";
 // const base = "https://secret-mesa-25481.herokuapp.com";
-// const base = "https://dry-wave-62399.herokuapp.com";
+const base = "https://dry-wave-62399.herokuapp.com";
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -626,6 +626,18 @@ export const getTemplateList = async () => {
     };
     const res = await axios.get(`${base}/template`, { headers });
     return res?.data.templates;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getTemplateById = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/template/${id}`, { headers });
+    return res?.data.template;
   } catch (error) {
     console.log(error);
   }

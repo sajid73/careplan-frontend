@@ -2,10 +2,14 @@ import React from "react";
 import { FaWrench } from "react-icons/fa";
 import { FiCopy } from "react-icons/fi";
 
-const TemplateDetails = ({ data, edit }: any) => {
+const TemplateDetails = ({ data, edit, setMode }: any) => {
   const editTemplate = () => {
     edit(data);
-    console.log(data);
+    setMode("edit");
+  };
+  const cloneTemplate = () => {
+    edit(data);
+    setMode("clone");
   };
   return (
     <tr>
@@ -13,7 +17,7 @@ const TemplateDetails = ({ data, edit }: any) => {
         <FaWrench onClick={() => editTemplate()} />
       </td>
       <td>
-        <FiCopy />
+        <FiCopy onClick={() => cloneTemplate()} />
       </td>
       <td>{data.name}</td>
     </tr>
