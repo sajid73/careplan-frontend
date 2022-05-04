@@ -14,11 +14,12 @@ const TOOLBAR_OPTIONS = [
   [{ header: [1, 2, 3, 4, 5, 6, false] }],
   [{ font: [] }],
   [{ list: "ordered" }, { list: "bullet" }],
-  ["bold", "italic", "underline"],
+  ["bold", "italic", "underline", "strike", "blockquote"],
   [{ color: [] }, { background: [] }],
   [{ script: "sub" }, { script: "super" }],
   [{ align: [] }],
-  ["image", "blockquote", "code-block"],
+  ["image", "blockquote", "code-block", "link"],
+  [{ indent: "-1" }, { indent: "+1" }],
   ["clean"],
 ];
 
@@ -99,7 +100,7 @@ export default function TextEditor({ data, mode }: any) {
     <div>
       <div style={{ margin: "0rem 1.5rem", textAlign: "center" }}>
         {mode === "edit" || mode === "clone" || mode === "pdf" ? (
-          <h1>{data.name}</h1>
+          <h1>{data?.name}</h1>
         ) : (
           <p>
             Template Name{" "}
