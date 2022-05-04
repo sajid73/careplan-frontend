@@ -9,14 +9,8 @@ import {
   Skeleton,
 } from "antd";
 import React, { useEffect, useState } from "react";
-import { CompanyCost } from "../../../types";
+import { CompanyCost, IOptions } from "../../../types";
 import UpdateModal from "./UpdateModal";
-
-interface IOptions {
-  name: string;
-  code: number | string;
-  cost: number;
-}
 
 const OptionsTemplate = ({
   data,
@@ -105,7 +99,7 @@ const OptionsTemplate = ({
               Add
             </Button>
           }
-          style={{ width: 300, margin: "15px" }}
+          style={{ minWidth: 300, margin: "15px" }}
         >
           <table style={{ textAlign: "center", width: "100%" }}>
             <tr>
@@ -113,6 +107,7 @@ const OptionsTemplate = ({
               <th>Code</th>
               <th>Name</th>
               <th>Cost</th>
+              <th>Company Cost</th>
             </tr>
             {list.map((item: IOptions) => (
               <UpdateModal

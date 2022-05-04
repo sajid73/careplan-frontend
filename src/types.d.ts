@@ -211,3 +211,9 @@ export interface Itemplate {
   type: string;
   _id?: string;
 }
+
+export interface IOptions {
+  name: string;
+  code: number | string;
+  cost: number;
+}
