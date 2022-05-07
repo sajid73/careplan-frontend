@@ -33,7 +33,7 @@ const index = () => {
   return (
     <>
       <Row gutter={16}>
-        <Col span={8}>
+        <Col flex={2}>
           <OptionsTemplate
             type="Add Ons"
             data={getAddonList}
@@ -42,7 +42,7 @@ const index = () => {
             deleteData={deleteAddon}
           />
         </Col>
-        <Col span={8}>
+        <Col flex={2}>
           <OptionsTemplate
             type="Exams"
             data={getExamList}
@@ -51,7 +51,7 @@ const index = () => {
             deleteData={deleteExam}
           />
         </Col>
-        <Col span={8}>
+        <Col flex={2}>
           <OptionsTemplate
             type="Therapies"
             data={getTherapyList}
@@ -60,7 +60,7 @@ const index = () => {
             deleteData={deleteTherapy}
           />
         </Col>
-        <Col span={8}>
+        <Col flex={2}>
           <OptionsTemplate
             type="X-rays"
             data={getXrayList}

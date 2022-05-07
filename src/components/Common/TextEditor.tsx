@@ -3,12 +3,9 @@ import { saveAs } from "file-saver";
 import Quill from "quill";
 import { pdfExporter } from "quill-to-pdf";
 import "quill/dist/quill.snow.css";
-import React, { useCallback, useEffect, useState } from "react";
-import {
-  createNewTemplate,
-  getTemplateByType,
-  updateTemplate,
-} from "../../api";
+import React, { useCallback, useContext, useEffect, useState } from "react";
+import { createNewTemplate, updateTemplate } from "../../api";
+import { AppContext } from "../../states/app.context";
 
 const TOOLBAR_OPTIONS = [
   [{ header: [1, 2, 3, 4, 5, 6, false] }],
@@ -24,6 +21,7 @@ const TOOLBAR_OPTIONS = [
 ];
 
 export default function TextEditor({ data, mode }: any) {
+  const { gettingTemplateBuilderList } = useContext(AppContext);
   const [quill, setQuill] = useState<Quill>();
   const [name, setName] = useState();
   const wrapperRef = useCallback((wrapper) => {
@@ -50,7 +48,7 @@ export default function TextEditor({ data, mode }: any) {
       const pdfBlob = await pdfExporter.generatePdf(quillDelta);
       saveAs(pdfBlob, `${data.name}.pdf`);
     }
-    if (!name) {
+    if (!name && mode !== "edit") {
       notification["error"]({
         message: "Invalid name!",
         description: "A template should have a name.",
@@ -79,14 +77,14 @@ export default function TextEditor({ data, mode }: any) {
         type: "Correctness-Care",
       });
     }
-    console.log(response);
-  };
-
-  const gettingData = async () => {
-    const res = await getTemplateByType("Correctness-Care");
-    if (res?.data.template.data) {
-      quill?.setContents(res?.data.template.data);
-      console.log(res?.data?.template.data);
+    if (response?.status === (200 || 201)) {
+      notification["success"]({
+        message: `${mode} done`,
+        description: `Template ${mode} completed`,
+      });
+      if (mode !== "pdf") {
+        gettingTemplateBuilderList();
+      }
     }
   };
 
@@ -99,12 +97,18 @@ export default function TextEditor({ data, mode }: any) {
   return (
     <div>
       <div style={{ margin: "0rem 1.5rem", textAlign: "center" }}>
-        {mode === "edit" || mode === "clone" || mode === "pdf" ? (
+        {mode === "pdf" ? (
           <h1>{data?.name}</h1>
         ) : (
           <p>
             Template Name{" "}
-            <input name="name" onChange={handleChange} type="text" />
+            <input
+              name="name"
+              placeholder={data ? data.name : "Enter name"}
+              defaultValue={data ? data.name : ""}
+              onChange={handleChange}
+              type="text"
+            />
           </p>
         )}
       </div>

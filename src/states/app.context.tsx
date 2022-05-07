@@ -1,9 +1,10 @@
 import { createContext, useEffect, useState } from "react";
-import { refreshUser } from "../api";
+import { getTemplateList, refreshUser } from "../api";
 import {
   AddonsData,
   ExamData,
   ISchedule,
+  Itemplate,
   ScheduleData,
   TherapyData,
   XrayData,
@@ -22,14 +23,19 @@ export const AppContextProvider = ({ children }: any) => {
     total: 0,
     feeSchedule: {} as ISchedule,
   });
-  const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>({});
-  const [selectedXray, setSelectedXray] = useState<{ [key: string]: XrayData }>({});
+  const [selectedExam, setSelectedExam] = useState<{ [key: string]: ExamData }>(
+    {}
+  );
+  const [selectedXray, setSelectedXray] = useState<{ [key: string]: XrayData }>(
+    {}
+  );
   const [selectedTherapy, setSelectedTherapy] = useState<{
     [key: string]: TherapyData;
   }>({});
   const [selectedAddons, setSelectedAddons] = useState<{
     [key: string]: AddonsData;
   }>({});
+  const [templateList, setTemplateList] = useState<Itemplate[]>([]);
 
   const getTotalCost = () => {
     const feeCost = selectedData.total;
@@ -54,6 +60,10 @@ export const AppContextProvider = ({ children }: any) => {
       })
       .reduce((s, n) => s + n, 0);
     return feeCost + addonCost + examCost + xrayCost + therapyCost;
+  };
+  const gettingTemplateBuilderList = async () => {
+    const res = await getTemplateList();
+    if (res) setTemplateList(res);
   };
   const getCarePlan = () => {
     return {
@@ -81,6 +91,8 @@ export const AppContextProvider = ({ children }: any) => {
     getTotalCost,
     getCarePlan,
     cost,
+    templateList,
+    gettingTemplateBuilderList,
   };
 
   const getUser = async (refresh: string) => {
@@ -91,7 +103,10 @@ export const AppContextProvider = ({ children }: any) => {
 
   const updateCost = async (plan: any) => {
     const userInsurance = await user.primaryInsurance;
-    let { userCost, insuranceCost } = calculateCost(plan, userInsurance || demoInsurance);
+    let { userCost, insuranceCost } = calculateCost(
+      plan,
+      userInsurance || demoInsurance
+    );
     if (userCost < 0) {
       userCost = 0;
     } else if (insuranceCost < 0) {
@@ -104,7 +119,13 @@ export const AppContextProvider = ({ children }: any) => {
     const plan = getCarePlan();
     if (!plan) return;
     updateCost(plan);
-  }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
+  }, [
+    selectedAddons,
+    selectedData,
+    selectedExam,
+    selectedTherapy,
+    selectedXray,
+  ]);
 
   useEffect(() => {
     const refresh = localStorage.getItem("refresh");

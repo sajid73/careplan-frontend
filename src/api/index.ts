@@ -13,6 +13,9 @@ import { IAddons } from "./../types.d";
 // const base = "https://secret-mesa-25481.herokuapp.com";
 const base = "https://dry-wave-62399.herokuapp.com";
 
+// cpanel hosted server
+// const base = "http://makenebraskagreatagain.info/api";
+
 export const registerUser = async (user: IUser) => {
   try {
     const res = await axios.post(`${base}/users/register`, user);

@@ -1,21 +1,16 @@
 import { Skeleton } from "antd";
-import React, { useEffect, useState } from "react";
-import { getTemplateList } from "../api";
+import React, { useContext, useEffect, useState } from "react";
 import TextEditor from "../components/Common/TextEditor";
 import TemplateDetails from "../components/Dashboard/TemplateBuilder/TemplateDetails";
-import { Itemplate } from "../types";
+import { AppContext } from "../states/app.context";
 
 const TemplateBuilder = () => {
-  const [templateList, setTemplateList] = useState<Itemplate[]>([]);
+  const { templateList, gettingTemplateBuilderList } = useContext(AppContext);
   const [edit, setEdit] = useState();
   const [mode, setMode] = useState();
-  const gettingList = async () => {
-    const res = await getTemplateList();
-    if (res) setTemplateList(res);
-  };
 
   useEffect(() => {
-    gettingList();
+    gettingTemplateBuilderList();
   }, []);
 
   return (
@@ -31,7 +26,7 @@ const TemplateBuilder = () => {
         </thead>
         <tbody>
           {templateList.length !== 0 ? (
-            templateList?.map((item) => (
+            templateList?.map((item: any) => (
               <TemplateDetails
                 data={item}
                 key={item._id}
