@@ -55,15 +55,12 @@ const FeeScheduleDetails = ({ item }: Props) => {
   return (
     <>
       <tr>
-        <td>
-          <FaWrench
-            style={{ cursor: "pointer" }}
-            onClick={() => setScheduleModal(true)}
-          />{" "}
-          {item.scheduleName}
-        </td>
-        <td>{item.description} </td>
-        <td>$ {item.cost} </td>
+        <td></td>
+        <td><FaWrench
+          style={{ cursor: "pointer" }}
+          onClick={() => setScheduleModal(true)}
+        /></td>
+        <td>{item.scheduleName}</td>
         <td>{item.caseType} </td>
       </tr>
       <Modal

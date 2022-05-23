@@ -1,7 +1,7 @@
 import React, { useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import FeeSchedule from "../components/Dashboard/FeeSchedule/FeeSchedule";
 import { NoPermission } from "../components/Dashboard/NoPermission/NoPermission";
-import FeeSchedule from "../components/Dashboard/TestFeeSchedule/FeeSchedule";
 import { checkIsManagement, checkPermission } from "../hooks/appsHooks";
 import { AppContext } from "../states/app.context";
 

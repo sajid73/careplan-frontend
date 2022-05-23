@@ -1,221 +1,122 @@
 import { Button, Checkbox, Input, InputNumber, Modal, Select } from "antd";
-import React, { useState } from "react";
-import { FaPlusCircle } from "react-icons/fa";
-import { addFeeSchedule } from "../../../api";
-import { CompanyCost, ISchedule } from "../../../types";
+import React, { useState } from 'react';
+import { FaPlusCircle, FaWrench } from 'react-icons/fa';
+import styles from "./FeeSchedule.module.scss";
 
-type IProps = {
-  setSchedules: any;
-};
+const { Option } = Select;
 
-const caseType = ["Personal Injury", "Insurance", "Cash", "Medicare"];
+interface codeStruct {
+  id: number,
+  code?: number,
+  description?: string,
+  category?: string,
+  amount?: number,
+  salesTax?: boolean,
+  disallow?: boolean,
+}
 
-export const AddSchedule = ({ setSchedules }: IProps) => {
+const AddSchedule = () => {
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [newSchedule, setNewSchedule] = useState<ISchedule>({} as ISchedule);
-  const [allCompanyCost, setAllCompanyCost] = useState<CompanyCost>({});
-  const [companyCost, setCompanyCost] = useState<CompanyCost>({});
-  const showModal = () => {
-    setVisible(true);
-  };
+  const [totalCode, setTotalCode] = useState(1);
+  const [codeList, setCodeList] = useState<codeStruct[]>([{ id: 1 }]);
+  const [feeScheduleMain, setfeeScheduleMain] = useState({});
+
   const handleChange = (e: any) => {
-    const updates = { ...newSchedule, [e.target.name]: e.target.value };
-    setNewSchedule(updates);
-  };
-  const toggleAllow = (e: any) => {
-    const { name, checked } = e.target;
-    if (checked) {
-      setNewSchedule({ ...newSchedule, [name]: true });
-    }
-    if (!checked) {
-      setNewSchedule({ ...newSchedule, [name]: false });
-    }
-  };
-  const validateForm = () => {
-    const { scheduleName, code, description, category, cost } = newSchedule;
-    if (scheduleName && code && description && category && cost) {
-      console.log("valid first name");
-    }
-    return true;
-  };
-  const handleCompanyName = (e: any) => {
-    setCompanyCost({
-      [e.target.value]: companyCost[Object.keys(companyCost)?.[0]] || 0,
-    });
-  };
-  const handleCompanyCost = (cost: number) => {
-    setCompanyCost({ [Object.keys(companyCost)?.[0]]: cost });
+    // setfeeScheduleMain({ ...feeScheduleMain, [e.target.name]: e.target.value })
+    // console.log(e.target.name);
+    // console.log(e.target.value);
+    console.log(e);
+  }
+
+  const handleAddSchedule = async (e: any) => {
+    console.log(feeScheduleMain);
   };
 
-  const isCompanyExists = () => {
-    if (Object.keys(companyCost)[0] in allCompanyCost) return true;
-    return false;
-  };
-
-  const addCompanyCost = () => {
-    const isExisting = isCompanyExists();
-    if (isExisting) {
-      alert("company name already exists");
-      return;
-    }
-    setAllCompanyCost({
-      ...allCompanyCost,
-      [Object.keys(companyCost)[0]]: Object.values(companyCost)[0],
-    });
-    setCompanyCost({});
-  };
-
-  const handleAddSchedule = async () => {
-    const isValid = validateForm();
-    if (!isValid) {
-      alert("Please fill all the information");
-      return;
-    }
-    setLoading(true);
-
-    const addResponse = await addFeeSchedule({
-      ...newSchedule,
-      companyCost: allCompanyCost,
-    });
-    console.log(addResponse);
-    if (addResponse) {
-      setVisible(false);
-      setLoading(false);
-      setNewSchedule({} as ISchedule);
-      setSchedules((schedules: ISchedule[]) => [...schedules, addResponse]);
-      return;
-    }
-    setLoading(false);
-    alert("Failed to add patient. Please try again.");
-  };
-
-  const handleCancel = () => {
-    console.log("Clicked cancel button");
-    setVisible(false);
-  };
-  const handleCaseType = (e: any) => {
-    const updates = { ...newSchedule, caseType: e };
-    setNewSchedule(updates);
-  };
+  const handleCodeListChange = async (id: any, e: any) => {
+    // need to convert this to if else condition for different input
+    console.log("ID: ", id);
+    console.log("e: ", e);
+  }
   return (
     <div>
-      <Button type="primary" className="addmember" onClick={showModal}>
-        <FaPlusCircle /> Add Schedule
-      </Button>
+      <div style={{ display: 'flex', justifyContent: "space-between" }}>
+        <Button type="primary" className="addmember" onClick={() => setVisible(true)}>
+          <FaPlusCircle /> Add Schedule
+        </Button>
+        <InputNumber onChange={handleChange} name="salesTax" addonBefore="Sales Tax" />
+      </div>
+      {/* modal section start */}
       <Modal
-        title="Add New Schedule"
+        title="Add Fee Schedule"
         visible={visible}
         onOk={handleAddSchedule}
         confirmLoading={loading}
-        onCancel={handleCancel}
+        onCancel={() => setVisible(false)}
+        width={700}
         footer={[
-          <Button key="back" onClick={handleCancel}>
-            Cancel
-          </Button>,
           <Button
             key="submit"
             type="primary"
             loading={loading}
             onClick={handleAddSchedule}
           >
-            Add Schedule
+            Save
           </Button>,
         ]}
       >
-        <div className="form">
+        <div className={styles.feeScheduleTopbar}>
           <Input
             onChange={handleChange}
-            value={newSchedule.scheduleName}
+            style={{ width: '200px' }}
+            suffix={<FaWrench />}
             name="scheduleName"
             placeholder="Schedule name"
           />
-          <Input
-            onChange={handleChange}
-            value={newSchedule.description}
-            name="description"
-            placeholder="Description"
-          />
-          <Input
-            onChange={handleChange}
-            value={newSchedule.category}
-            name="category"
-            placeholder="Category"
-            type="text"
-          />
-          <Input
-            onChange={handleChange}
-            value={newSchedule.code}
-            name="code"
-            min={0}
-            type="number"
-            placeholder="Code"
-          />
-          <Input
-            onChange={handleChange}
-            value={newSchedule.cost}
-            name="cost"
-            min={0}
-            type="number"
-            placeholder="cost"
-          />
-          <div>
-            <Input
-              type="text"
-              value={Object.keys(companyCost)?.[0] || ""}
-              onChange={handleCompanyName}
-              placeholder="Enter company name"
-            />
-            <InputNumber
-              min={0}
-              value={companyCost[Object.keys(companyCost)?.[0]] || 0}
-              placeholder="Company cost"
-              onChange={handleCompanyCost}
-            />
-            <button type="button" onClick={addCompanyCost}>
-              Add Company Cost
-            </button>
-          </div>
-          <div>
-            {Object.keys(allCompanyCost)?.map((cost) => (
-              <p key={cost}>
-                <strong>{cost}</strong>: {allCompanyCost[cost]}{" "}
-              </p>
-            ))}
-          </div>
-          <Select defaultValue={newSchedule.caseType} onChange={handleCaseType}>
-            {caseType.map((type) => (
-              <Select.Option value={type} key={type}>
-                {type}{" "}
-              </Select.Option>
-            ))}
+          <Select size="middle" placeholder="Case Type" onChange={handleChange} style={{ width: 200 }}>
+            <Option value={"cash"}>Cash</Option>
+            <Option value={"insurance"}>Insurance</Option>
+            <Option value={"medicare"}>Medicare</Option>
+            <Option value={"personalInjury"}>Personal Injury</Option>
+            <Option value={"workersComp"}>Workers Comp</Option>
           </Select>
-          <Input
-            onChange={handleChange}
-            value={newSchedule.discount}
-            name="discount"
-            type="number"
-            min={0}
-            aria-label="Discount"
-            placeholder="Discount"
-          />
-          <Checkbox
-            onChange={toggleAllow}
-            name="disallow"
-            checked={newSchedule.disallow}
-          >
-            Disallow
-          </Checkbox>
-          <br />
-          <Checkbox
-            onChange={toggleAllow}
-            checked={newSchedule.salesTax}
-            name="salesTax"
-          >
-            Sales Tax
-          </Checkbox>
+          <Checkbox onChange={handleChange} name="discount" className={styles.feeScheduleCheckbox}>Discounts</Checkbox>
+          <Button onClick={() => {
+            setTotalCode(totalCode + 1);
+            setCodeList([...codeList, { id: totalCode }]);
+          }}><FaPlusCircle style={{ margin: '0 5px' }} /> Add Code</Button>
         </div>
+        <table style={{ width: '100%', marginTop: '1rem', borderTop: '2px solid black' }}>
+          <tr>
+            <th>Code</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Sales Tax</th>
+            <th>Disallow</th>
+          </tr>
+          {
+            codeList.map(code => (<tr key={code.id}>
+              <td><InputNumber name="code" placeholder="Code" onChange={(e) => handleCodeListChange(code.id, e)} /></td>
+              <td><Input name="description" placeholder="Description" onChange={(e) => handleCodeListChange(code.id, e)} /></td>
+              <td>
+                <Select size="middle" placeholder="Category" onChange={(e) => handleCodeListChange(code.id, e)}>
+                  <Option value={"adjustments"}>Adjustments</Option>
+                  <Option value={"exams"}>Exams</Option>
+                  <Option value={"xRays"}>X-rays</Option>
+                  <Option value={"therapies"}>Therapies</Option>
+                  <Option value={"addOns"}>Add Ons</Option>
+                </Select>
+              </td>
+              <td><InputNumber name="amount" onChange={(e) => handleCodeListChange(code.id, e)} /></td>
+              <td><Checkbox onChange={(e) => handleCodeListChange(code.id, e)} name="salesTax" style={{ display: 'flex', justifyContent: 'center' }}></Checkbox></td>
+              <td><Checkbox onChange={(e) => handleCodeListChange(code.id, e)} name="disallow" style={{ display: 'flex', justifyContent: 'center' }}></Checkbox></td>
+            </tr>))
+          }
+        </table>
       </Modal>
     </div>
   );
 };
+
+export default AddSchedule;

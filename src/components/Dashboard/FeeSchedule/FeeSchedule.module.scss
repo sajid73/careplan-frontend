@@ -1,38 +1,12 @@
-.feeScheduleTable {
-  min-width: 40%;
-  padding-left: 2rem;
-  th, td {
-    padding: 0.5rem;
-  }
-}
-.add {
-  margin-left: 10%;
-  cursor: pointer;
-}
-.newschedule {
-  position: relative;
-  background-color: white;
-  height: 50vh;
-  width: 50vw;
-  .bar {
+.feeScheduleTopbar {
+    // background-color: yellow;
     display: flex;
-    justify-content: space-around;
-    border: 2px solid black;
-    span {
-      border-left: 2px solid black;
-      border-right: 2px solid black;
-      padding: 3px 10px;
+    gap: 20px;
+    .feeScheduleCheckbox{
+        margin: 5px 0;
     }
-  }
-  .newFeeTable {
-    width: 100%;
-    text-align: center;
-  }
-  .submitNewFee {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    margin: 1rem;
-    padding: 3px 15px;
-  }
+}
+
+.feeScheduleTable{
+    min-width: 35%;
 }
