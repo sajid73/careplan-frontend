@@ -77,14 +77,23 @@ export default function TextEditor({ data, mode }: any) {
         type: "Correctness-Care",
       });
     }
-    if (response?.status === (200 || 201)) {
+    gettingTemplateBuilderList();
+    console.log(response);
+    if (response?.status === 200 || response?.status === 201) {
       notification["success"]({
-        message: `${mode} done`,
+        message: `${mode === undefined ? "Creation" : mode} done`,
         description: `Template ${mode} completed`,
       });
-      if (mode !== "pdf") {
-        gettingTemplateBuilderList();
-      }
+    } else if (response.response.status === 413) {
+      notification["warn"]({
+        message: "File size too large",
+        description: "Please try to keep your uploaded file size below 1MB",
+      });
+    } else {
+      notification["error"]({
+        message: "Error",
+        description: "Something went wrong!",
+      });
     }
   };
 

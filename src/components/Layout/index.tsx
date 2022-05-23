@@ -85,7 +85,7 @@ const Index = () => {
                 <Link to="/fee-schedule">Fee Schedule</Link>
               </Menu.Item>
               <Menu.Item key="3">
-                <Link to="/care-plans-builder">Care Plans Builder</Link>
+                <Link to="/care-plans-builder">Care Plan Builder</Link>
               </Menu.Item>
               <Menu.Item key="4">
                 <Link to="/team-members">Team Members</Link>

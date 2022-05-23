@@ -1,4 +1,4 @@
-import { Button, Col, Input, Modal, notification, Row } from "antd";
+import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
 import { useContext, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import {
@@ -6,10 +6,12 @@ import {
   getAddonList,
   getExamList,
   getTherapyList,
-  getXrayList,
+  getXrayList
 } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import CareOptionsTemplate from "./CareOptionsTemplate";
+
+const { Option } = Select;
 
 export const NewCarePlanTemplate = () => {
   const {
@@ -41,6 +43,7 @@ export const NewCarePlanTemplate = () => {
   const [therapies, setTherapies] = useState([]);
   const [xrays, setXrays] = useState([]);
   const [addons, setAddons] = useState([]);
+  const [soc, setSoc] = useState("Initial Intensive Care");
   const openBuilder = () => {
     setOpenModal(true);
   };
@@ -49,6 +52,9 @@ export const NewCarePlanTemplate = () => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
     setBuilderInfo(updatedInfo);
   };
+  const handleSOC = async (e: any) => {
+    setSoc(e);
+  }
   const handleBuildSubmit = async () => {
     setLoading(true);
     setTimeout(() => {
@@ -61,6 +67,7 @@ export const NewCarePlanTemplate = () => {
       addons: addons,
       therapies: therapies,
       xrays: xrays,
+      stageOfCare: soc
     };
     console.log(careBuilder);
     const res = await createCarePlanType(careBuilder);
@@ -138,39 +145,31 @@ export const NewCarePlanTemplate = () => {
       >
         <div className="care_plan_builder">
           <div className="menu">
-            <div>
-              <Input
-                type="text"
-                placeholder="Demo Care Plan"
-                name="planName"
-                onChange={handleChange}
-                prefix={<FaWrench />}
-                required
-              />
-            </div>
-            <div>
-              <select
-                placeholder="Stage of Care"
-                onChange={handleChange}
-                name="stageOfCare"
-                style={{ marginLeft: "1.5rem" }}
-              >
-                <option value="Initial Intensive Care">
-                  Initial Intensive Care
-                </option>
-                <option value="Corrective Care">Corrective Care</option>
-                <option value="Wellness Care">Wellness Care</option>
-                <option value="Maintenance Care">Maintenance Care</option>
-              </select>
-            </div>
-            {/* <div>
-              <select placeholder="Template" defaultValue={"template"}>
-                <option value="template">Template</option>
-                <option value="jack">Jack</option>
-                <option value="lucy">Lucy</option>
-                <option value="Yiminghe">yiminghe</option>
-              </select>
-            </div> */}
+            <Input
+              type="text"
+              placeholder="Demo Care Plan"
+              name="planName"
+              onChange={handleChange}
+              prefix={<FaWrench />}
+              required
+            />
+            <Select
+              placeholder="Stage of Care"
+              onChange={handleSOC}
+              style={{ margin: "0 1.5rem" }}
+            >
+              <Option value="Initial Intensive Care">
+                Initial Intensive Care
+              </Option>
+              <Option value="Corrective Care">Corrective Care</Option>
+              <Option value="Wellness Care">Wellness Care</Option>
+              <Option value="Maintenance Care">Maintenance Care</Option>
+            </Select>
+
+            <Select placeholder="Template">
+              <Option value={"temp1"}>Temp1</Option>
+              <Option value={"temp2"}>Temp2</Option>
+            </Select>
           </div>
           <div>
             <Row justify="start">

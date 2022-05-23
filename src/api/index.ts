@@ -642,7 +642,7 @@ export const getTemplateById = async (id: string) => {
     const res = await axios.get(`${base}/template/${id}`, { headers });
     return res?.data.template;
   } catch (error) {
-    console.log(error);
+    return error;
   }
 };
 
@@ -656,6 +656,6 @@ export const updateTemplate = async (data: any, id: string) => {
     });
     return res;
   } catch (error) {
-    console.log(error);
+    return error;
   }
 };

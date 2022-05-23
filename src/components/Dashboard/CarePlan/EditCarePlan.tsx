@@ -1,4 +1,4 @@
-import { Button, Col, Input, Modal, notification, Row } from "antd";
+import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
 import { useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import {
@@ -6,9 +6,11 @@ import {
   getExamList,
   getTherapyList,
   getXrayList,
-  updateCarePlanType,
+  updateCarePlanType
 } from "../../../api";
 import CareOptionsTemplate from "./CareOptionsTemplate";
+
+const { Option } = Select;
 
 export const EditCarePlan = ({ item }: { item: any }) => {
   const [builderInfo, setBuilderInfo] = useState<any>({
@@ -23,11 +25,15 @@ export const EditCarePlan = ({ item }: { item: any }) => {
   const [therapies, setTherapies] = useState(item.therapies);
   const [xrays, setXrays] = useState(item.xrays);
   const [addons, setAddons] = useState(item.addons);
+  const [soc, setSoc] = useState("Initial Intensive Care");
 
   const handleChange = async (e: any) => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
     setBuilderInfo(updatedInfo);
   };
+  const handleSOC = async (e: any) => {
+    setSoc(e);
+  }
   const handleUpdatePlan = async () => {
     setLoading(true);
     setTimeout(() => {
@@ -135,29 +141,26 @@ export const EditCarePlan = ({ item }: { item: any }) => {
               />
             </div>
             <div>
-              <select
+              <Select
                 placeholder="Stage of Care"
-                onChange={handleChange}
-                name="stageOfCare"
+                onChange={handleSOC}
                 defaultValue={item.stageOfCare}
                 style={{ marginLeft: "1.5rem" }}
               >
-                <option value="Initial Intensive Care">
+                <Option value="Initial Intensive Care">
                   Initial Intensive Care
-                </option>
-                <option value="Corrective Care">Corrective Care</option>
-                <option value="Wellness Care">Wellness Care</option>
-                <option value="Maintenance Care">Maintenance Care</option>
-              </select>
+                </Option>
+                <Option value="Corrective Care">Corrective Care</Option>
+                <Option value="Wellness Care">Wellness Care</Option>
+                <Option value="Maintenance Care">Maintenance Care</Option>
+              </Select>
             </div>
-            {/* <div>
-              <select placeholder="Template" defaultValue={"template"}>
-                <option value="template">Template</option>
-                <option value="jack">Jack</option>
-                <option value="lucy">Lucy</option>
-                <option value="Yiminghe">yiminghe</option>
-              </select>
-            </div> */}
+            <div>
+              <Select placeholder="Template">
+                <Option value={"temp1"}>Temp1</Option>
+                <Option value={"temp2"}>Temp2</Option>
+              </Select>
+            </div>
           </div>
           <div>
             <Row justify="start">
