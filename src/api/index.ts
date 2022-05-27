@@ -1,11 +1,9 @@
 import axios from "axios";
 import {
   IExams,
-  IInsurance,
-  ISchedule,
-  ITherapy,
+  IInsurance, ITherapy,
   IUser,
-  IXrays,
+  IXrays
 } from "../types";
 import { IAddons } from "./../types.d";
 
@@ -13,8 +11,6 @@ import { IAddons } from "./../types.d";
 // const base = "https://secret-mesa-25481.herokuapp.com";
 const base = "https://dry-wave-62399.herokuapp.com";
 
-// cpanel hosted server
-// const base = "http://makenebraskagreatagain.info/api";
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -255,36 +251,61 @@ export const getAllSchedule = async () => {
       },
     };
     const res = await axios.get(`${base}/fee-schedule`, config);
-    return res.data.schedules;
+    return res;
   } catch (error) {
     console.log(error);
+    return error;
   }
 };
 
-export const addFeeSchedule = async (schedule: ISchedule) => {
-  console.log("adding schedule..");
+export const getDefaultFeeSchedule = async () => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/fee-schedule/default`, config);
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+}
+
+export const setDefaultFeeSchedule = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/fee-schedule/default/${id}`, { headers });
+    console.log(res);
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
+export const addFeeSchedule = async (schedule: any) => {
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.post(`${base}/fee-schedule`, schedule, { headers });
     console.log(res);
-    return res.data.schedule;
+    return res;
   } catch ({ message }) {
     console.log(message);
   }
 };
 
-export const updateFeeSchedule = async (schedule: ISchedule) => {
+export const updateFeeSchedule = async (schedule: any) => {
   const sID = schedule._id;
-  console.log("updating schedule..");
-  console.log(schedule);
   delete schedule._id;
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    console.log(sID);
     const res = await axios.patch(`${base}/fee-schedule/${sID}`, schedule, {
       headers,
     });
@@ -295,21 +316,7 @@ export const updateFeeSchedule = async (schedule: ISchedule) => {
   }
 };
 
-export const getFeeScheduleByName = async (name: any) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.get(`${base}/fee-schedule/byschedulename`, {
-      headers,
-      params: { scheduleName: name },
-    });
-    return res.data;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
+// member section
 export const deleteMember = async (tid: any) => {
   try {
     const headers = {
@@ -659,3 +666,45 @@ export const updateTemplate = async (data: any, id: string) => {
     return error;
   }
 };
+
+// code list section
+
+export const getCodeList = async () => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/code`, { headers });
+    return res;
+  } catch (error) {
+    return error;
+  }
+}
+
+export const createNewCode = async (data: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.post(`${base}/code`, data, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    return error;
+  }
+};
+
+export const updateCode = async (data: any, id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/code/${id}`, data, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    return error;
+  }
+}

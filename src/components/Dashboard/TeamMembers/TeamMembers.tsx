@@ -47,7 +47,6 @@ const TeamMembers = () => {
     setLoading(true);
 
     const addResponse = await addTeamMember(newMember);
-    console.log(addResponse);
     if (addResponse) {
       setVisible(false);
       setLoading(false);
@@ -61,7 +60,6 @@ const TeamMembers = () => {
   };
 
   const handleCancel = () => {
-    console.log("Clicked cancel button");
     setVisible(false);
   };
 

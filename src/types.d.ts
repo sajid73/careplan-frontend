@@ -217,3 +217,94 @@ export interface IOptions {
   code: number | string;
   cost: number;
 }
+
+export interface codeStruct {
+  _id?: string,
+  code?: number,
+  description: string,
+  category: string,
+  amount: {
+    [key: string]: number,
+  },
+  salesTax: {
+    [key: string]: boolean,
+  },
+  disallow: {
+    [key: string]: boolean,
+  },
+}
+
+export type Codes = {
+  _id: string,
+  code: number;
+  description: string;
+  category: "adjustment" | "exam" | "addon" | "xray" | "therapy";
+  amount: {
+    // personalInjury: number;
+    [key: string]: number; // fee schedule name or id with cost
+    // feeSchedule1: number
+  };
+  salesTax: boolean;
+  disallow: boolean;
+  // more item ...
+};
+
+const adjustment1 = {
+  code: 99842,
+  description: "3-4 adjustment",
+  category: "adjustment",
+  cost: {
+    personalInjury: 65.23,
+    insuranceBlue: 45.23, // fee schedule name or id with cost
+    // feeSchedule1: number
+  },
+  salesTax: false,
+  disallow: false,
+}
+
+const adjustment2 = {
+  code: 99843,
+  description: "3-4 adjustment",
+  category: "adjustment",
+  cost: {
+    personalInjury: 65.23,
+    feeSchedule1: 23.1,
+  },
+  salesTax: false,
+  disallow: {
+    PersonalInjury: true,
+    blue: false,
+  },
+}
+
+const exam1 = {
+  code: 99843,
+  category: "Exams",
+  description: "3-4 adjustment",
+  cost: {
+    feeSchedule2: 60,
+    PersonalInjury: 60,
+  },
+  salesTax: false,
+  disallow: {
+    PersonalInjury: true,
+    blue: false,
+  },
+}
+
+const PersonalInjury = {
+  scheduleName: "personal injury",
+  scheduleKey: "PersonalInjury",
+  caseType: "Personal Injury",
+  discount: false,
+}
+
+export type FeeSchedule = {
+  name: string;
+  caseType?: string;
+  discount: boolean;
+  default: boolean;
+};
+
+export type CarePlanTemplate = {};
+export type PatientCarePlan = {};

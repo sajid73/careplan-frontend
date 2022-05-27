@@ -93,9 +93,6 @@ const Index = () => {
               <Menu.Item key="5">
                 <Link to="/template-builder">Template Builder</Link>
               </Menu.Item>
-              <Menu.Item key="6">
-                <Link to="/update-options">Update Options</Link>
-              </Menu.Item>
             </>
           ) : (
             <>

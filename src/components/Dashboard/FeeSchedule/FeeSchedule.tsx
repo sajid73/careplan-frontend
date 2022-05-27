@@ -11,7 +11,7 @@ const FeeSchedule = () => {
 
   const getSchedules = async () => {
     const scheduleRes = await getAllSchedule();
-    if (scheduleRes) setSchedules(scheduleRes);
+    if (scheduleRes) setSchedules(scheduleRes?.data?.schedules);
   };
   useEffect(() => {
     getSchedules();
@@ -19,18 +19,17 @@ const FeeSchedule = () => {
   return (
     <div>
       <h2>Total Schedules: {schedules.length}</h2>
-      <AddSchedule />
+      <AddSchedule fslist = {getSchedules} />
       {schedules.length !== 0 ? (
         <table className={styles.feeScheduleTable}>
           <thead>
-            <th></th>
             <th></th>
             <th>Fee Schedule</th>
             <th>Case Type</th>
           </thead>
           <tbody>
             {schedules.map((item) => (
-              <FeeScheduleDetails key={item._id} item={item} />
+              <FeeScheduleDetails key={item._id} item={item} fslist = {getSchedules} />
             ))}
           </tbody>
         </table>

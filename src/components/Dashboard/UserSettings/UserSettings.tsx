@@ -5,7 +5,7 @@ import {
   changePassword,
   getUserData,
   sendResetPassEmail,
-  updateUser,
+  updateUser
 } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import "./UserSettings.scss";
@@ -70,7 +70,6 @@ const UserSettings = () => {
   };
 
   const sendResetPassword = async () => {
-    console.log(user.email);
     const res = await sendResetPassEmail({ email: user.email });
     if (res.status === 200) {
       notification["success"]({

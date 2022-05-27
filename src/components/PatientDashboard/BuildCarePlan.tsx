@@ -7,7 +7,7 @@ import {
   getCarePlanTypeList,
   getTemplateById,
   getTemplateList,
-  updateUser,
+  updateUser
 } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { demoInsurance } from "../../states/demoDb";
@@ -144,9 +144,9 @@ const BuildCarePlan = () => {
   const gettingFeeSchedules = async () => {
     const fsList = await getAllSchedule();
     if (fsList) {
-      const result = fsList.map((s: any) => s.scheduleName);
+      const result = fsList.data.schedules.map((s: any) => s.scheduleName);
       setFs(result);
-      setAllFeeSchedules(fsList);
+      setAllFeeSchedules(fsList.data.schedules);
     }
   };
 
