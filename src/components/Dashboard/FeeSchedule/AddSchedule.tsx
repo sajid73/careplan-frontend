@@ -4,6 +4,7 @@ import { FaPlusCircle, FaWrench } from 'react-icons/fa';
 import { addFeeSchedule, createNewCode, getCodeList, getDefaultFeeSchedule } from "../../../api";
 import { codeStruct, FeeSchedule } from "../../../types";
 import styles from "./FeeSchedule.module.scss";
+import SalesTax from "./SalesTax";
 
 const { Option } = Select;
 
@@ -11,6 +12,8 @@ const { Option } = Select;
 const AddSchedule = ({ fslist }: any) => {
   const [visible, setVisible] = useState(false);
   const [addCode, setAddCode] = useState(false);
+  const [taxId, setTaxId] = useState('');
+  const [salesTax, setSalesTax] = useState(0);
   const [defaultfs, setDefaultfs] = useState({ name: '', _id: '' });
   const [loading, setLoading] = useState(false);
   const [codeList, setCodeList] = useState<codeStruct[]>([]);
@@ -86,7 +89,7 @@ const AddSchedule = ({ fslist }: any) => {
         <Button type="primary" className="addmember" onClick={() => setVisible(true)}>
           <FaPlusCircle /> Add Schedule
         </Button>
-        <InputNumber onChange={handleChange} name="salesTax" addonBefore="Sales Tax" />
+        <SalesTax />
       </div>
       {/* modal section start */}
       <Modal

@@ -1,11 +1,7 @@
 import axios from "axios";
 import {
-  IExams,
-  IInsurance, ITherapy,
-  IUser,
-  IXrays
+  IInsurance, IUser
 } from "../types";
-import { IAddons } from "./../types.d";
 
 // const base = "http://localhost:3305";
 const base = "https://dry-wave-62399.herokuapp.com";
@@ -242,7 +238,7 @@ export const getUserData = async () => {
   }
 };
 
-// fee schedule
+// fee schedule section
 export const getAllSchedule = async () => {
   try {
     const config = {
@@ -316,6 +312,37 @@ export const updateFeeSchedule = async (schedule: any) => {
   }
 };
 
+// sales tax
+
+export const getSalesTax = async () => {
+  try {
+    const config = {
+      headers: {
+        token: localStorage.getItem("token") || "",
+      },
+    };
+    const res = await axios.get(`${base}/fee-schedule/salestax`, config);
+    return res.data.salesTax[0];
+  } catch (error) {
+    return error;
+  }
+}
+
+export const updateSalesTax = async (id: string, tax: number) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/fee-schedule/salestax/${id}`, { salesTax: tax }, {
+      headers,
+    });
+    console.log(res);
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
+
 // member section
 export const deleteMember = async (tid: any) => {
   try {
@@ -342,56 +369,8 @@ export const getAddonList = async () => {
   }
 };
 
-export const createAddOn = async (info: IAddons) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.post(`${base}/addons`, info, { headers });
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const updateAddon = async (id: string, update: any) => {
-  try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.patch(`${base}/addons/${id}`, update, config);
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const deleteAddon = async (id: any) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.delete(`${base}/addons/${id}`, { headers });
-    return res;
-  } catch ({ message }) {
-    console.log(message);
-  }
-};
 
 // xray api
-export const createXray = async (info: IXrays) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.post(`${base}/xrays`, info, { headers });
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
 
 export const getXrayList = async () => {
   try {
@@ -402,32 +381,6 @@ export const getXrayList = async () => {
     return res.data.XrayList;
   } catch (error) {
     console.log(error);
-  }
-};
-
-export const updateXray = async (id: string, update: any) => {
-  try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.patch(`${base}/xrays/${id}`, update, config);
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const deleteXray = async (id: any) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.delete(`${base}/xrays/${id}`, { headers });
-    return res;
-  } catch ({ message }) {
-    console.log(message);
   }
 };
 
@@ -444,43 +397,6 @@ export const getExamList = async () => {
   }
 };
 
-export const createExam = async (info: IExams) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.post(`${base}/exams`, info, { headers });
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const updateExam = async (id: string, update: any) => {
-  try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.patch(`${base}/exams/${id}`, update, config);
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const deleteExam = async (id: any) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.delete(`${base}/exams/${id}`, { headers });
-    return res;
-  } catch ({ message }) {
-    console.log(message);
-  }
-};
 
 // therapies api
 export const getTherapyList = async () => {
@@ -492,44 +408,6 @@ export const getTherapyList = async () => {
     return res.data.therapyList;
   } catch (error) {
     console.log(error);
-  }
-};
-
-export const createTherapy = async (info: ITherapy) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.post(`${base}/therapies`, info, { headers });
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const updateTherapy = async (id: string, update: any) => {
-  try {
-    const config = {
-      headers: {
-        token: localStorage.getItem("token") || "",
-      },
-    };
-    const res = await axios.patch(`${base}/therapies/${id}`, update, config);
-    return res;
-  } catch (error) {
-    console.log(error);
-  }
-};
-
-export const deleteTherapy = async (id: any) => {
-  try {
-    const headers = {
-      token: localStorage.getItem("token") || "",
-    };
-    const res = await axios.delete(`${base}/therapies/${id}`, { headers });
-    return res;
-  } catch ({ message }) {
-    console.log(message);
   }
 };
 
@@ -701,6 +579,20 @@ export const updateCode = async (data: any, id: string) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.patch(`${base}/code/${id}`, data, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    return error;
+  }
+}
+
+export const queryCode = async (query: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/code`, query, {
       headers,
     });
     return res;

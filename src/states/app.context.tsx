@@ -7,7 +7,7 @@ import {
   Itemplate,
   ScheduleData,
   TherapyData,
-  XrayData,
+  XrayData
 } from "../types";
 import { calculateCost } from "../utils/calculatePay";
 import { caseType, demoInsurance } from "./demoDb";
@@ -17,6 +17,13 @@ export const AppContextProvider = ({ children }: any) => {
   const [user, setUser] = useState<any>({});
   const [loading, setLoading] = useState(true);
   const [cost, setCost] = useState({ insuranceCost: 0, userCost: 0 });
+  const [selectedCode, setSelectedCode] = useState({
+    Adjustments: [],
+    Exams: [],
+    XRays: [],
+    Therapies: [],
+    AddOns: []
+  });
   const [selectedData, setSelectedData] = useState<ScheduleData>({
     caseType: caseType[0],
     qty: 0,
@@ -93,6 +100,7 @@ export const AppContextProvider = ({ children }: any) => {
     cost,
     templateList,
     gettingTemplateBuilderList,
+    selectedCode, setSelectedCode
   };
 
   const getUser = async (refresh: string) => {

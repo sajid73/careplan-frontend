@@ -3,14 +3,9 @@ import { useContext, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import { VscCopy } from "react-icons/vsc";
 import {
-  createCarePlanType,
-  getAddonList,
-  getExamList,
-  getTherapyList,
-  getXrayList,
+  createCarePlanType
 } from "../../../api";
 import { AppContext } from "../../../states/app.context";
-import CareOptionsTemplate from "./CareOptionsTemplate";
 
 export const CloneCarePlan = ({ item }: { item: any }) => {
   const {
@@ -272,32 +267,6 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
                   week(s)
                 </p>
               </Col>
-            </Row>
-            <Row gutter={4}>
-              <CareOptionsTemplate
-                type="Add ons"
-                gettingData={getAddonList}
-                setData={setAddons}
-                data={addons}
-              />
-              <CareOptionsTemplate
-                type="Exams"
-                gettingData={getExamList}
-                setData={setExams}
-                data={exams}
-              />
-              <CareOptionsTemplate
-                type="Therapies"
-                gettingData={getTherapyList}
-                setData={setTherapies}
-                data={therapies}
-              />
-              <CareOptionsTemplate
-                type="Xrays"
-                gettingData={getXrayList}
-                setData={setXrays}
-                data={xrays}
-              />
             </Row>
           </div>
         </div>

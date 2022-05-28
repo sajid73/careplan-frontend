@@ -1,29 +1,14 @@
 import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import {
-  createCarePlanType,
-  getAddonList,
-  getExamList,
-  getTherapyList,
-  getXrayList
+  createCarePlanType
 } from "../../../api";
-import { AppContext } from "../../../states/app.context";
-import CareOptionsTemplate from "./CareOptionsTemplate";
+import CodeCategory from "./CodeCategory";
 
 const { Option } = Select;
 
 export const NewCarePlanTemplate = () => {
-  const {
-    selectedExam,
-    setSelectedExam,
-    selectedAddons,
-    setSelectedAddons,
-    selectedTherapy,
-    setSelectedTherapy,
-    selectedXray,
-    setSelectedXray,
-  } = useContext(AppContext);
   const [builderInfo, setBuilderInfo] = useState({
     visits: 0,
     months: 0,
@@ -36,13 +21,10 @@ export const NewCarePlanTemplate = () => {
       everyperweek: 0,
     },
   });
+  const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"]
   const [visits, setVisits] = useState(0);
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [exams, setExams] = useState([]);
-  const [therapies, setTherapies] = useState([]);
-  const [xrays, setXrays] = useState([]);
-  const [addons, setAddons] = useState([]);
   const [soc, setSoc] = useState("Initial Intensive Care");
   const openBuilder = () => {
     setOpenModal(true);
@@ -63,10 +45,6 @@ export const NewCarePlanTemplate = () => {
     }, 2000);
     const careBuilder = {
       ...builderInfo,
-      exams: exams,
-      addons: addons,
-      therapies: therapies,
-      xrays: xrays,
       stageOfCare: soc
     };
     console.log(careBuilder);
@@ -277,40 +255,11 @@ export const NewCarePlanTemplate = () => {
                 </p>
               </Col>
             </Row>
-            <Row gutter={4}>
-              <CareOptionsTemplate
-                type="Add ons"
-                options={selectedAddons}
-                setoptions={setSelectedAddons}
-                gettingData={getAddonList}
-                setData={setAddons}
-                data={addons}
-              />
-              <CareOptionsTemplate
-                type="Exams"
-                options={selectedExam}
-                setoptions={setSelectedExam}
-                gettingData={getExamList}
-                setData={setExams}
-                data={exams}
-              />
-              <CareOptionsTemplate
-                type="Therapies"
-                options={selectedTherapy}
-                setoptions={setSelectedTherapy}
-                gettingData={getTherapyList}
-                setData={setTherapies}
-                data={therapies}
-              />
-              <CareOptionsTemplate
-                type="Xrays"
-                options={selectedXray}
-                setoptions={setSelectedXray}
-                gettingData={getXrayList}
-                setData={setXrays}
-                data={xrays}
-              />
-            </Row>
+            <section style={{ display: 'flex', justifyContent: 'space-between', textAlign: 'center', marginTop: '1rem' }}>
+              {
+                categories.map(cat => <CodeCategory item={cat} key={cat} />)
+              }
+            </section>
           </div>
         </div>
       </Modal>

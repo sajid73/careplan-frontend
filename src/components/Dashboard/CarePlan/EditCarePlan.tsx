@@ -2,13 +2,8 @@ import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
 import { useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import {
-  getAddonList,
-  getExamList,
-  getTherapyList,
-  getXrayList,
   updateCarePlanType
 } from "../../../api";
-import CareOptionsTemplate from "./CareOptionsTemplate";
 
 const { Option } = Select;
 
@@ -267,32 +262,6 @@ export const EditCarePlan = ({ item }: { item: any }) => {
                   week(s)
                 </p>
               </Col>
-            </Row>
-            <Row gutter={4}>
-              <CareOptionsTemplate
-                type="Add ons"
-                gettingData={getAddonList}
-                setData={setAddons}
-                data={addons}
-              />
-              <CareOptionsTemplate
-                type="Exams"
-                gettingData={getExamList}
-                setData={setExams}
-                data={exams}
-              />
-              <CareOptionsTemplate
-                type="Therapies"
-                gettingData={getTherapyList}
-                setData={setTherapies}
-                data={therapies}
-              />
-              <CareOptionsTemplate
-                type="Xrays"
-                gettingData={getXrayList}
-                setData={setXrays}
-                data={xrays}
-              />
             </Row>
           </div>
         </div>
