@@ -11,7 +11,7 @@ const { Option } = Select;
 const AddSchedule = ({ fslist }: any) => {
   const [visible, setVisible] = useState(false);
   const [addCode, setAddCode] = useState(false);
-  const [defaultfs, setDefaultfs] = useState({ name: '' });
+  const [defaultfs, setDefaultfs] = useState({ name: '', _id: '' });
   const [loading, setLoading] = useState(false);
   const [codeList, setCodeList] = useState<codeStruct[]>([]);
   const [feeScheduleMain, setfeeScheduleMain] = useState<FeeSchedule>({
@@ -171,9 +171,9 @@ const AddSchedule = ({ fslist }: any) => {
               <td>{code.code}</td>
               <td>{code.description.slice(0, 15)}...</td>
               <td>{code.category}</td>
-              <td><InputNumber name="amount" onChange={(e) => handleCodeListChange(code._id, e)} defaultValue={code.amount[defaultfs.name] ? code.amount[defaultfs.name] : 0} /></td>
-              <td><Checkbox onChange={(e) => handleCodeListChange(code._id, e)} name="salesTax" style={{ display: 'flex', justifyContent: 'center' }} defaultChecked={false}></Checkbox></td>
-              <td><Checkbox onChange={(e) => handleCodeListChange(code._id, e)} name="disallow" style={{ display: 'flex', justifyContent: 'center' }} defaultChecked={false}></Checkbox></td>
+              <td><InputNumber disabled name="amount" onChange={(e) => handleCodeListChange(code._id, e)} defaultValue={code.amount[defaultfs._id]} /></td>
+              <td><Checkbox disabled onChange={(e) => handleCodeListChange(code._id, e)} name="salesTax" style={{ display: 'flex', justifyContent: 'center' }} defaultChecked={false}></Checkbox></td>
+              <td><Checkbox disabled onChange={(e) => handleCodeListChange(code._id, e)} name="disallow" style={{ display: 'flex', justifyContent: 'center' }} defaultChecked={false}></Checkbox></td>
             </tr>))
           }
         </table>
