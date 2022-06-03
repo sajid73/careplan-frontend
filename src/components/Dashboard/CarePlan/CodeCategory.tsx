@@ -1,4 +1,4 @@
-import { Checkbox, Modal } from 'antd';
+import { Checkbox, InputNumber, Modal } from 'antd';
 import React, { useContext, useEffect, useState } from 'react';
 import { BsPlusCircle } from 'react-icons/bs';
 import { queryCode } from '../../../api';
@@ -15,31 +15,21 @@ const CodeCategory = ({ item }: any) => {
     } else if (item === "X-rays") {
         catName = "XRays";
     }
-    const handleOk = async () => {
-        // console.log("OK clicked!");
-    }
     const handleCheck = (e: any, code: any) => {
-        // console.log(e.target.checked, code.code);
-        // if (code.category === 'X-rays') {
-        //     setSelectedCode({
-        //         ...selectedCode, XRays: [...selectedCode.XRays, { id: code._id, visits: [] }]
-        //     })
-        // } else if (code.category === "Add Ons") {
-        //     setSelectedCode({
-        //         ...selectedCode, AddOns: [...selectedCode.AddOns, { id: code._id, visits: [] }]
-        //     })
-        // } else {
-        //     setSelectedCode({ ...selectedCode, [item]: [...selectedCode[item], { id: code._id, visits: [] }] })
-        // }
         if (e.target.checked === true) {
-            setSelectedCode({ ...selectedCode, [catName]: [...selectedCode[catName], { id: code._id, code: code.code, visits: [] }] });
+            setSelectedCode({
+                ...selectedCode, [catName]: { ...selectedCode[catName], [code.code]: { code: code.code, id: code._id, visits: 0 } }
+            });
         } else {
-            const newArr = selectedCode[catName].filter((el: any) => {
-                el.id === code._id
-            })
-            console.log(newArr);
-            setSelectedCode({ ...selectedCode, newArr });
+            delete selectedCode[catName][code.code]
+            setSelectedCode({ ...selectedCode, [catName]: { ...selectedCode[catName] } });
         }
+    }
+    const handleVisits = (e: any, co: any) => {
+        const code = co.toString();
+        setSelectedCode({
+            ...selectedCode, [catName]: { ...selectedCode[catName], [code]: { ...selectedCode[catName][code], visits: e } }
+        })
     }
     const firstLoad = async () => {
         const response = await queryCode({ category: item });
@@ -51,21 +41,23 @@ const CodeCategory = ({ item }: any) => {
         firstLoad();
     }, [selectedCode]);
     return (
-        <>
+        <div>
             <div style={{ display: 'flex', alignItems: 'baseline' }}><h4 style={{ marginRight: '5px' }}>{item}</h4> <BsPlusCircle style={{ cursor: 'pointer' }} onClick={() => setVisible(true)} /></div>
-            <Modal title={`${item} list`} visible={visible} onOk={handleOk} onCancel={() => setVisible(false)}>
+            <Modal title={`${item} list`} visible={visible} onOk={() => { setVisible(false) }} onCancel={() => setVisible(false)}>
                 {
                     codeList.map((code) => (
-                        <div key={code._id}><Checkbox onChange={(e) => handleCheck(e, code)}>{code.code}</Checkbox></div>
-                    ))
-                }
-                {
-                    selectedCode[catName].map((code: any) => (
-                        <p key={code.id}>{code.code}</p>
+                        <div key={code._id}><Checkbox onChange={(e) => handleCheck(e, code)} defaultChecked={selectedCode[catName][code.code] || false}>{code.code}</Checkbox></div>
                     ))
                 }
             </Modal>
-        </>
+            <div>
+            </div>
+            {
+                Object.values(selectedCode[catName]).map((item: any) => (
+                    <p style={{ margin: '5px 0' }} key={item.id}>{item.code}  <InputNumber min={0} onChange={(e) => { handleVisits(e, item.code) }} defaultValue={item.visits || 0} /></p>
+                ))
+            }
+        </div >
     );
 };
 

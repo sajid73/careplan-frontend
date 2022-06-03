@@ -1,13 +1,19 @@
 import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import {
+  getTemplateList,
   updateCarePlanType
 } from "../../../api";
+import { AppContext } from "../../../states/app.context";
+import { Itemplate } from "../../../types";
+import CodeCategory from "./CodeCategory";
 
 const { Option } = Select;
 
 export const EditCarePlan = ({ item }: { item: any }) => {
+  const { selectedCode, setSelectedCode } = useContext(AppContext);
+  const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"];
   const [builderInfo, setBuilderInfo] = useState<any>({
     visits: item.visits,
     months: item.months,
@@ -16,11 +22,9 @@ export const EditCarePlan = ({ item }: { item: any }) => {
   });
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [exams, setExams] = useState(item.exams);
-  const [therapies, setTherapies] = useState(item.therapies);
-  const [xrays, setXrays] = useState(item.xrays);
-  const [addons, setAddons] = useState(item.addons);
-  const [soc, setSoc] = useState("Initial Intensive Care");
+  const [soc, setSoc] = useState();
+  const [template, setTemplate] = useState<Itemplate[]>([]);
+  const [temp, setTemp] = useState();
 
   const handleChange = async (e: any) => {
     const updatedInfo = { ...builderInfo, [e.target.name]: e.target.value };
@@ -29,20 +33,16 @@ export const EditCarePlan = ({ item }: { item: any }) => {
   const handleSOC = async (e: any) => {
     setSoc(e);
   }
+  const handleTemp = async (e: any) => {
+    setTemp(e);
+  }
   const handleUpdatePlan = async () => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      // setOpenModal(false);
-    }, 2000);
     const careBuilder = {
       ...builderInfo,
-      exams: exams,
-      addons: addons,
-      therapies: therapies,
-      xrays: xrays,
+      stageOfCare: soc,
+      ...selectedCode,
+      template: temp
     };
-    console.log(careBuilder, item);
     const res = await updateCarePlanType(careBuilder, item._id);
     if (res?.status === 201) {
       setOpenModal(false);
@@ -50,6 +50,7 @@ export const EditCarePlan = ({ item }: { item: any }) => {
         message: "Care plan type updated",
         description: "This care plan updated successfully!",
       });
+      setOpenModal(false);
     } else {
       notification["warning"]({
         message: "Failed!",
@@ -86,21 +87,29 @@ export const EditCarePlan = ({ item }: { item: any }) => {
     setOpenModal(false);
   };
   const editCarePlanType = () => {
-    console.log("editing item", item.planName);
-    // update context state of care plan type
-    // selected addons, exams, xrays...
-    // setSelectedAddons(item.addons);
+    setSelectedCode({
+      Adjustments: { ...item.Adjustments },
+      Exams: { ...item.Exams },
+      XRays: { ...item.XRays },
+      Therapies: { ...item.Therapies },
+      AddOns: { ...item.AddOns }
+    })
     setOpenModal(true);
   };
 
+  const loadingFunction = async () => {
+    const temp = await getTemplateList();
+    if (temp) {
+      setTemplate(temp);
+    }
+  }
+
   useEffect(() => {
-    // console.log(therapies, addons, exams);
-  }, [therapies, addons, exams]);
+    loadingFunction();
+  }, []);
   return (
     <>
       <FaWrench onClick={editCarePlanType} />
-      {/* <Button type="primary" style={{ display: "flex", alignItems: "center", gap: "10px" }} onClick={openBuilder}>
-      </Button> */}
       <Modal
         title="Edit Care Plan"
         visible={openModal}
@@ -151,9 +160,12 @@ export const EditCarePlan = ({ item }: { item: any }) => {
               </Select>
             </div>
             <div>
-              <Select placeholder="Template">
-                <Option value={"temp1"}>Temp1</Option>
-                <Option value={"temp2"}>Temp2</Option>
+              <Select placeholder="Template" onChange={handleTemp} defaultValue={item.template}>
+                {
+                  template.map((it: any) => (
+                    <Option key={it._id} value={it._id}>{it.name}</Option>
+                  ))
+                }
               </Select>
             </div>
           </div>
@@ -169,6 +181,7 @@ export const EditCarePlan = ({ item }: { item: any }) => {
                       name="visits"
                       value={builderInfo.visits}
                       min={0}
+                      readOnly
                       onChange={handleChange}
                     />
                   </Col>
@@ -181,7 +194,8 @@ export const EditCarePlan = ({ item }: { item: any }) => {
                       type="number"
                       className="inputNumber"
                       value={builderInfo.months}
-                      min={1}
+                      min={0}
+                      readOnly
                       onChange={handleChange}
                     />
                   </Col>
@@ -263,6 +277,11 @@ export const EditCarePlan = ({ item }: { item: any }) => {
                 </p>
               </Col>
             </Row>
+            <section style={{ display: 'flex', justifyContent: 'space-between', textAlign: 'center', marginTop: '1rem' }}>
+              {
+                categories.map(cat => <CodeCategory item={cat} key={cat} />)
+              }
+            </section>
           </div>
         </div>
       </Modal>

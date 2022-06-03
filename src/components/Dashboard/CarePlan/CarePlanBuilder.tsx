@@ -1,14 +1,15 @@
 import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
-import {
-  createCarePlanType
-} from "../../../api";
+import { createCarePlanType, getTemplateList } from "../../../api";
+import { AppContext } from "../../../states/app.context";
+import { Itemplate } from "../../../types";
 import CodeCategory from "./CodeCategory";
 
 const { Option } = Select;
 
-export const NewCarePlanTemplate = () => {
+export const NewCarePlanTemplate = ({ load }: any) => {
+  const { selectedCode } = useContext(AppContext);
   const [builderInfo, setBuilderInfo] = useState({
     visits: 0,
     months: 0,
@@ -26,6 +27,8 @@ export const NewCarePlanTemplate = () => {
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [soc, setSoc] = useState("Initial Intensive Care");
+  const [template, setTemplate] = useState<Itemplate[]>([]);
+  const [temp, setTemp] = useState();
   const openBuilder = () => {
     setOpenModal(true);
   };
@@ -37,17 +40,17 @@ export const NewCarePlanTemplate = () => {
   const handleSOC = async (e: any) => {
     setSoc(e);
   }
+  const handleTemp = async (e: any) => {
+    setTemp(e);
+  }
   const handleBuildSubmit = async () => {
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      // setOpenModal(false);
-    }, 2000);
     const careBuilder = {
       ...builderInfo,
-      stageOfCare: soc
+      stageOfCare: soc,
+      ...selectedCode,
+      template: temp
     };
-    console.log(careBuilder);
+
     const res = await createCarePlanType(careBuilder);
     if (res?.status === 201) {
       setOpenModal(false);
@@ -55,6 +58,8 @@ export const NewCarePlanTemplate = () => {
         message: "Care plan type added",
         description: "This care plan added successfully!",
       });
+      setOpenModal(false);
+      load();
     } else {
       notification["warning"]({
         message: "Failed!",
@@ -91,6 +96,16 @@ export const NewCarePlanTemplate = () => {
   const handleCancel = () => {
     setOpenModal(false);
   };
+  const loadingFunction = async () => {
+    const temp = await getTemplateList();
+    if (temp) {
+      setTemplate(temp);
+    }
+  }
+  useEffect(() => {
+    loadingFunction();
+  }, [])
+
   return (
     <>
       <Button
@@ -125,7 +140,7 @@ export const NewCarePlanTemplate = () => {
           <div className="menu">
             <Input
               type="text"
-              placeholder="Demo Care Plan"
+              placeholder="Care Plan Name"
               name="planName"
               onChange={handleChange}
               prefix={<FaWrench />}
@@ -144,9 +159,12 @@ export const NewCarePlanTemplate = () => {
               <Option value="Maintenance Care">Maintenance Care</Option>
             </Select>
 
-            <Select placeholder="Template">
-              <Option value={"temp1"}>Temp1</Option>
-              <Option value={"temp2"}>Temp2</Option>
+            <Select placeholder="Template" onChange={handleTemp}>
+              {
+                template.map((item: any) => (
+                  <Option key={item._id} value={item._id}>{item.name}</Option>
+                ))
+              }
             </Select>
           </div>
           <div>
@@ -161,7 +179,8 @@ export const NewCarePlanTemplate = () => {
                       name="visits"
                       value={visits}
                       min={0}
-                      onChange={handleChange}
+                      readOnly
+                    // onChange={handleChange}
                     />
                   </Col>
                 </Row>
@@ -174,7 +193,8 @@ export const NewCarePlanTemplate = () => {
                       className="inputNumber"
                       value={builderInfo.months}
                       min={1}
-                      onChange={handleChange}
+                      readOnly
+                    // onChange={handleChange}
                     />
                   </Col>
                 </Row>

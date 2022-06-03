@@ -1,6 +1,6 @@
 export interface ICareplan {
   planName?: string;
-  stage?: string;
+  stageOfCare?: string;
   visits?: number;
   months?: number;
   frequency?: {

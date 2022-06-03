@@ -20,7 +20,7 @@ export const CarePlan = () => {
   return (
     <main>
       <h2>Care Plan builder</h2>
-      <NewCarePlanTemplate />
+      <NewCarePlanTemplate load={getCarePlans} />
       <div className="care_list">
         <div>
           <span />

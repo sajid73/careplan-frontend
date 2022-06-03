@@ -18,11 +18,11 @@ export const AppContextProvider = ({ children }: any) => {
   const [loading, setLoading] = useState(true);
   const [cost, setCost] = useState({ insuranceCost: 0, userCost: 0 });
   const [selectedCode, setSelectedCode] = useState({
-    Adjustments: [],
-    Exams: [],
-    XRays: [],
-    Therapies: [],
-    AddOns: []
+    Adjustments: {},
+    Exams: {},
+    XRays: {},
+    Therapies: {},
+    AddOns: {}
   });
   const [selectedData, setSelectedData] = useState<ScheduleData>({
     caseType: caseType[0],
