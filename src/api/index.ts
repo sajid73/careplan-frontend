@@ -254,6 +254,18 @@ export const getAllSchedule = async () => {
   }
 };
 
+export const getScheduleByCaseType = async (query: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/fee-schedule`, query, { headers });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 export const getDefaultFeeSchedule = async () => {
   try {
     const config = {
@@ -480,6 +492,20 @@ export const updateCarePlanType = async (info: any, id: string) => {
   }
 };
 
+export const getCarePlanBySOC = async (query: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/careplan/type`, query, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
 // template builder section
 export const createNewTemplate = async (data: any) => {
   try {
@@ -553,6 +579,18 @@ export const getCodeList = async () => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.get(`${base}/code`, { headers });
+    return res;
+  } catch (error) {
+    return error;
+  }
+}
+
+export const getACode = async (id: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/code/${id}`, { headers });
     return res;
   } catch (error) {
     return error;

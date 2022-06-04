@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { getTemplateList, refreshUser } from "../api";
+import { getDefaultFeeSchedule, getTemplateList, refreshUser } from "../api";
 import {
   AddonsData,
   ExamData,
@@ -17,6 +17,9 @@ export const AppContextProvider = ({ children }: any) => {
   const [user, setUser] = useState<any>({});
   const [loading, setLoading] = useState(true);
   const [cost, setCost] = useState({ insuranceCost: 0, userCost: 0 });
+  const [feeSchedule, setFeeSchedule] = useState();
+  const [defaultFS, setDefaultFS] = useState();
+  const [carePlan, setCarePlan] = useState();
   const [selectedCode, setSelectedCode] = useState({
     Adjustments: {},
     Exams: {},
@@ -100,7 +103,10 @@ export const AppContextProvider = ({ children }: any) => {
     cost,
     templateList,
     gettingTemplateBuilderList,
-    selectedCode, setSelectedCode
+    selectedCode, setSelectedCode,
+    feeSchedule, setFeeSchedule,
+    carePlan, setCarePlan,
+    defaultFS
   };
 
   const getUser = async (refresh: string) => {
@@ -123,10 +129,16 @@ export const AppContextProvider = ({ children }: any) => {
     setCost({ insuranceCost, userCost });
   };
 
+  const gettingDefaultFS = async () => {
+    const res = await getDefaultFeeSchedule();
+    setDefaultFS(res.data.schedule)
+  }
+
   useEffect(() => {
     const plan = getCarePlan();
     if (!plan) return;
     updateCost(plan);
+    gettingDefaultFS();
   }, [
     selectedAddons,
     selectedData,
