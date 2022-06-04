@@ -117,11 +117,12 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   return (
     <>
       <tr>
-        <td><FaWrench
-          style={{ cursor: "pointer" }}
-          onClick={() => setScheduleModal(true)}
-        /></td>
-        <td>{item.default ? <AiFillStar /> : ""} {item.name}</td>
+        <td>
+          <FaWrench style={{ cursor: "pointer" }} onClick={() => setScheduleModal(true)} />
+        </td>
+        <td>
+          {item.default ? <AiFillStar /> : ""} {item.name}
+        </td>
         <td>{item.caseType} </td>
       </tr>
       <Modal
@@ -132,58 +133,69 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         onCancel={() => setScheduleModal(false)}
         width={700}
         footer={[
-          <Button
-            key="defaultFS"
-            type="ghost"
-            onClick={handleSetDefault}
-          >
+          <Button key="defaultFS" type="ghost" onClick={handleSetDefault}>
             Set as default
           </Button>,
-          <Button
-            key="submit"
-            type="primary"
-            loading={loading}
-            onClick={handleAddSchedule}
-          >
+          <Button key="submit" type="primary" loading={loading} onClick={handleAddSchedule}>
             Save
-          </Button>
+          </Button>,
         ]}
       >
         <div className={styles.feeScheduleTopbar}>
           <Input
             onChange={handleChange}
-            style={{ width: '200px' }}
+            style={{ width: "200px" }}
             suffix={<FaWrench />}
             name="name"
             placeholder="Fee Schedule name"
             defaultValue={item.name}
           />
-          <Select size="middle" placeholder="Case Type" onChange={handleChange} style={{ width: 200 }} defaultValue={item.caseType}>
+          <Select
+            size="middle"
+            placeholder="Case Type"
+            onChange={handleChange}
+            style={{ width: 200 }}
+            defaultValue={item.caseType}
+          >
             <Option value={"Cash"}>Cash</Option>
             <Option value={"Insurance"}>Insurance</Option>
             <Option value={"Medicare"}>Medicare</Option>
             <Option value={"Personal Injury"}>Personal Injury</Option>
             <Option value={"Worker's Comp"}>Worker&apos;s Comp</Option>
           </Select>
-          <Checkbox onChange={handleChange} name="discount" defaultChecked={item.discount} className={styles.feeScheduleCheckbox}>Discounts</Checkbox>
-          <Button onClick={() => {
-            setAddCode(true);
-          }}><FaPlusCircle style={{ margin: '0 5px' }} /> Add Code</Button>
+          <Checkbox
+            onChange={handleChange}
+            name="discount"
+            defaultChecked={item.discount}
+            className={styles.feeScheduleCheckbox}
+          >
+            Discounts
+          </Checkbox>
+          <Button
+            onClick={() => {
+              setAddCode(true);
+            }}
+          >
+            <FaPlusCircle style={{ margin: "0 5px" }} /> Add Code
+          </Button>
         </div>
-        <Modal title="Add Code"
-          visible={addCode}
-          onCancel={() => setAddCode(false)}
-          width={480}
-          footer={[]}>
-          <Form name="adding code" labelCol={{ span: 8 }}
-            wrapperCol={{ span: 16 }} onFinish={addingCode}>
-            <Form.Item label="Code" name={"code"} rules={[{ required: true, message: 'Please input code!' }]}>
+        <Modal title="Add Code" visible={addCode} onCancel={() => setAddCode(false)} width={480} footer={[]}>
+          <Form name="adding code" labelCol={{ span: 8 }} wrapperCol={{ span: 16 }} onFinish={addingCode}>
+            <Form.Item label="Code" name={"code"} rules={[{ required: true, message: "Please input code!" }]}>
               <Input placeholder="Enter code" />
             </Form.Item>
-            <Form.Item label="Description" name={"description"} rules={[{ required: true, message: 'Please input description!' }]}>
+            <Form.Item
+              label="Description"
+              name={"description"}
+              rules={[{ required: true, message: "Please input description!" }]}
+            >
               <Input.TextArea placeholder="Enter description" />
             </Form.Item>
-            <Form.Item label="Category" name={"category"} rules={[{ required: true, message: 'Please input category!' }]}>
+            <Form.Item
+              label="Category"
+              name={"category"}
+              rules={[{ required: true, message: "Please input category!" }]}
+            >
               <Select size="middle" placeholder="Category">
                 <Option value={"Adjustments"}>Adjustments</Option>
                 <Option value={"Exams"}>Exams</Option>
@@ -192,7 +204,11 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
                 <Option value={"Add Ons"}>Add Ons</Option>
               </Select>
             </Form.Item>
-            <Form.Item name={["amount", item._id]} label="Amount" rules={[{ required: true, message: 'Please input amount!' }]}>
+            <Form.Item
+              name={["amount", item._id]}
+              label="Amount"
+              rules={[{ required: true, message: "Please input amount!" }]}
+            >
               <InputNumber placeholder="Enter amount" />
             </Form.Item>
             <Form.Item name={["salesTax", item._id]} valuePropName="checked" wrapperCol={{ offset: 8, span: 16 }}>
@@ -209,7 +225,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             </Form.Item>
           </Form>
         </Modal>
-        <table style={{ width: '100%', marginTop: '1rem', borderTop: '2px solid black' }}>
+        <table style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black" }}>
           <tr>
             <th>Code</th>
             <th>Description</th>
@@ -218,16 +234,38 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             <th>Sales Tax</th>
             <th>Disallow</th>
           </tr>
-          {
-            codeList.filter(code => (code.amount[item._id] || code.amount[defaultfs._id])).map(code => (<tr key={code._id}>
-              <td>{code.code}</td>
-              <td>{code.description.slice(0, 15)}...</td>
-              <td>{code.category}</td>
-              <td><InputNumber name="amount" onChange={(e) => handleCodeListChange(code._id, e)} defaultValue={code.amount[item._id] || code.amount[defaultfs._id]} /></td>
-              <td><Checkbox onChange={(e) => handleCodeListChange(code._id, e)} name="salesTax" style={{ display: 'flex', justifyContent: 'center' }} defaultChecked={code.salesTax[item._id] || false}></Checkbox></td>
-              <td><Checkbox onChange={(e) => handleCodeListChange(code._id, e)} name="disallow" style={{ display: 'flex', justifyContent: 'center' }} defaultChecked={code.disallow[item._id] || false}></Checkbox></td>
-            </tr>))
-          }
+          {codeList
+            .filter((code) => code.amount?.[item._id] || code.amount?.[defaultfs._id])
+            .map((code) => (
+              <tr key={code._id}>
+                <td>{code.code}</td>
+                <td>{code.description.slice(0, 15)}...</td>
+                <td>{code.category}</td>
+                <td>
+                  <InputNumber
+                    name="amount"
+                    onChange={(e) => handleCodeListChange(code._id, e)}
+                    defaultValue={code.amount[item._id] || code.amount[defaultfs._id]}
+                  />
+                </td>
+                <td>
+                  <Checkbox
+                    onChange={(e) => handleCodeListChange(code._id, e)}
+                    name="salesTax"
+                    style={{ display: "flex", justifyContent: "center" }}
+                    defaultChecked={code.salesTax[item._id] || false}
+                  ></Checkbox>
+                </td>
+                <td>
+                  <Checkbox
+                    onChange={(e) => handleCodeListChange(code._id, e)}
+                    name="disallow"
+                    style={{ display: "flex", justifyContent: "center" }}
+                    defaultChecked={code.disallow[item._id] || false}
+                  ></Checkbox>
+                </td>
+              </tr>
+            ))}
         </table>
       </Modal>
     </>
