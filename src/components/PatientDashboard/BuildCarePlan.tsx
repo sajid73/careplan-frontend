@@ -1,153 +1,72 @@
-import { Button, Input, notification, Select } from "antd";
+import { Button, Form, InputNumber, notification, Select } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  createCarePlan,
-  getAllSchedule,
-  getCarePlanTypeList,
+  getCarePlanBySOC, getScheduleByCaseType,
   getTemplateById,
-  getTemplateList,
-  updateUser
+  getTemplateList
 } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { demoInsurance } from "../../states/demoDb";
-import { ISchedule, Itemplate } from "../../types";
-import { calculateCost } from "../../utils/calculatePay";
-import { AddOnsCard } from "../Common/AddonsCard";
-import { ExamsCard } from "../Common/ExamsCard";
-import ScheduleCard from "../Common/ScheduleCard";
-import SelectInput from "../Common/SelectInput";
+import { Itemplate } from "../../types";
 import TextEditor from "../Common/TextEditor";
-import { TherapyCard } from "../Common/TherapyCard";
-import { XrayCard } from "../Common/XrayCard";
+import BuildCarePlanCard from "./BuildCarePlanCard";
 
-const stageOfCare = [
-  "Initial Intensive Care",
-  "Corrective Care",
-  "Wellness Care",
-  "Maintenance Care",
-];
-const stageOfDegenration = ["normal 1", "normal 2", "normal 3", "normal 4"];
+const { Option } = Select;
+
+const pod = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
   const {
-    getTotalCost,
-    getCarePlan,
     user,
     cost,
-    setSelectedExam,
-    setSelectedTherapy,
-    setSelectedXray,
-    setSelectedAddons,
+    selectedCode,
+    setSelectedCode,
+    feeSchedule, setFeeSchedule,
+    carePlan, setCarePlan
   } = useContext(AppContext);
-
-  const [carePlan, setCarePlan] = useState({
-    balance: 0,
-    credit: 0,
-    totalCost: getTotalCost(),
-    totalPay: getTotalCost(),
-    monthlyPay: getTotalCost() / 4,
-  });
   const navigate = useNavigate();
-  const [soc, setSoc] = useState();
-  const [cp, setCp] = useState();
-  const [pod, setPod] = useState();
-  const [fs, setFs] = useState([]);
-  const [allFeeSchedules, setAllFeeSchedules] = useState([]);
-  const [carePlanType, setCarePlanType] = useState<any>([]);
-  const [schedules, setSchedules] = useState();
+  const [fsList, setFsList] = useState([]);
+  const [insuranceVisit, setInsuranceVisit] = useState(0);
+  const [caseType, setCaseType] = useState();
+  const [stageOfCare, setStageOfCare] = useState();
+  const [carePlanList, setCarePlanList] = useState([]);
+  const [phaseOfDegeneration, setPhaseOfDegeneration] = useState();
   const [template, setTemplate] = useState<Itemplate[]>([]);
   const [selectedTemp, setSelectedTemp] = useState();
 
-  const handleChange = (e: any) => {
-    const updatedInfo = {
-      ...carePlan,
-      [e.target.name]: e.target.value,
-    };
-    setCarePlan(updatedInfo);
-  };
+
+  const handleCPchange = async (e: any) => {
+    setCaseType(e);
+    const res = await getScheduleByCaseType({ caseType: e });
+    setFsList(res?.data.schedule);
+  }
+  const handleSOC = async (e: any) => {
+    setStageOfCare(e);
+    const res = await getCarePlanBySOC({ stageOfCare: e });
+    setCarePlanList(res?.data.plan);
+  }
+  const handleCarePlan = (e: any) => {
+    setCarePlan(e);
+    const { Adjustments, AddOns, Exams, Therapies, XRays }: any = carePlanList.find((el: any) => {
+      if (el._id === e) {
+        return el;
+      }
+    })
+    setSelectedCode({
+      Adjustments, AddOns, Exams, Therapies, XRays
+    });
+  }
 
   const submitCarePlan = async () => {
-    const plan = getCarePlan();
-    if (!soc || !cp || !pod) {
-      notification["warn"]({
-        message: "Select an option!",
-        description: "Please select an option",
-      });
-      return;
-    }
-    const feeS: any = handleFeeScheduleSet();
-    let { userCost } = calculateCost(plan, demoInsurance);
-    if (userCost < 0) userCost = 0;
-    const { insuranceCost } = calculateCost(plan, demoInsurance);
-    const { addons, adjustments, exams, therapies, xrays } = plan;
-    adjustments.feeSchedule = feeS._id;
-    const updateCareP = { ...carePlan };
-    updateCareP.balance *= 1;
-    updateCareP.credit *= 1;
-    const newCarePlan = {
-      adjustments,
-      ...updateCareP,
-      stageOfCare: soc,
-      carePlan: cp,
-      phaseOfDegeneration: pod,
-      addons,
-      exams,
-      therapies,
-      xrays,
-      userCost,
-      insuranceCost,
-      totalCost: getTotalCost(),
-      totalPay: getTotalCost(),
-      monthlyPay: getTotalCost() / 4,
-    };
-    for (const [key, value] of Object.entries(newCarePlan)) {
-      if (!value) {
-        notification["warn"]({
-          message: "Validation error!",
-          description: `Please check ${key} input field. It cann't be zero or empty`,
-        });
-        return;
-      }
-    }
-    // get insurance info
-    // calculate payment
-    // make a careplan object
-    // save careplan to database
-    // console.log("Saving new care plane", newCarePlan);
-
-    const res = await createCarePlan(newCarePlan);
-    if (res?.status === 201) {
-      notification["success"]({
-        message: "Successful!",
-        description: "Care plan added.",
-      });
-      if (user.currentCarePlan) {
-        const currentCare = user.currentCarePlan;
-        user.previousCarePlans.push(currentCare);
-        const prevCare = await updateUser({
-          previousCarePlans: user.previousCarePlans,
-        });
-      }
-      const response = await updateUser({
-        currentCarePlan: res.data.newPlan._id,
-      });
-    } else {
-      notification["error"]({
-        message: "Database Error!",
-        description:
-          "Care Plan is saved in local state. (Need to fix to save in database)",
-      });
-    }
-  };
-
-  const gettingFeeSchedules = async () => {
-    const fsList = await getAllSchedule();
-    if (fsList) {
-      const result = fsList.data.schedules.map((s: any) => s.scheduleName);
-      setFs(result);
-      setAllFeeSchedules(fsList.data.schedules);
-    }
+    console.log({
+      caseType,
+      feeSchedule,
+      insuranceVisit,
+      stageOfCare,
+      carePlan,
+      phaseOfDegeneration
+    });
+    console.log("Submit clicked!")
   };
 
   const gettingTemplateList = async () => {
@@ -155,29 +74,6 @@ const BuildCarePlan = () => {
     if (temp) {
       setTemplate(temp);
     }
-  };
-
-  const gettingCarePlanTypes = async () => {
-    const CPList = await getCarePlanTypeList();
-    if (CPList) {
-      setCarePlanType(CPList);
-    }
-  };
-
-  const handleCarePlanType = (e: any) => {
-    const plan = carePlanType.find((item: any) => item._id === e);
-    setCp(plan.planName);
-    setSelectedExam(plan.exams);
-    setSelectedXray(plan.xrays);
-    setSelectedTherapy(plan.therapies);
-    setSelectedAddons(plan.addons);
-  };
-
-  const handleFeeScheduleSet = () => {
-    const feeSchedule = allFeeSchedules.find(
-      (element: ISchedule) => element.scheduleName == schedules
-    );
-    return feeSchedule;
   };
 
   const handleTempChange = async (value: any) => {
@@ -193,122 +89,96 @@ const BuildCarePlan = () => {
         description: "Please add an insurance to generate care plan",
       });
     }
-    gettingFeeSchedules();
-    gettingCarePlanTypes();
     gettingTemplateList();
   }, [cost]);
 
   return (
     <>
-      <div className="builder_header">
-        <span>
-          <p>Stage of Care</p>
-          <SelectInput
-            setOption={setSoc}
-            options={[...stageOfCare]}
-            placeholder={stageOfCare[0]}
-          />
-        </span>
-        <span>
-          <p>Fee Schedule</p>
-          <SelectInput
-            setOption={setSchedules}
-            options={[...fs]}
-            placeholder={"Selecte Fee Schedule"}
-          />
-        </span>
-        <span>
-          <p>Care Plan</p>
-          {/* <SelectInput setOption={setCp} options={carePlanType} placeholder="Care Plan Name" /> */}
-          <Select
-            defaultValue={carePlanType[0]}
-            onChange={handleCarePlanType}
-            placeholder="Select care plan"
-          >
-            {carePlanType.map((item: any) => (
-              <Select.Option key={item.id} value={item.id}>
-                {item.planName}
-              </Select.Option>
-            ))}
-          </Select>
-        </span>
-        <span>
-          <p>Phase of Degeneration</p>
-          <SelectInput
-            setOption={setPod}
-            size="small"
-            options={stageOfDegenration}
-            placeholder="phase of degen..."
-          />
-        </span>
-        <span>
-          <p>Credit:</p>
-          <Input
-            type="number"
-            name="credit"
-            placeholder="credit"
-            onChange={handleChange}
-            required
-          />
-        </span>
-        <span>
-          <p>Balance:</p>
-          <Input
-            type="number"
-            name="balance"
-            placeholder="balance"
-            onChange={handleChange}
-          />
-        </span>
-        <p>
-          <strong>Total Cost:</strong>
-          <p>{getTotalCost()}</p>
-        </p>
-        <p>
-          <strong>Patient Cost:</strong>
-          <p>{cost.userCost}</p>
-        </p>
-        <p>
-          <strong>1x Payment:</strong>
-          <p>{cost.userCost}</p>
-        </p>
-        <p>
-          <strong>Monthly:</strong>
-          <p>{cost.userCost / 4}</p>
-        </p>
-        <br />
-        <p>
-          <strong>Insurance Coverage: </strong>
-          <p>$ {user.primaryInsurance?.individual_deductable}</p>
-        </p>
-        <p>
-          <strong>Insurance Out of Pocket: </strong>
-          <p>
-            ${" "}
-            {getTotalCost() - user.primaryInsurance?.individual_deductable <= 0
-              ? 0
-              : getTotalCost() - user.primaryInsurance?.individual_deductable}
-          </p>
-        </p>
-      </div>
-      <div className="care_plan_container">
+      <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <div>
-          <h2>Frequency</h2>
+          <Form.Item name="Case Type" label="Case Type" rules={[{ required: true }]}>
+            <Select
+              placeholder="Select Case Type"
+              onChange={handleCPchange}
+            >
+              <Option value={"Cash"}>Cash</Option>
+              <Option value={"Insurance"}>Insurance</Option>
+              <Option value={"Medicare"}>Medicare</Option>
+              <Option value={"Personal Injury"}>Personal Injury</Option>
+              <Option value={"Worker's Comp"}>Worker&apos;s Comp</Option>
+            </Select>
+          </Form.Item>
+          <Form.Item name="Fee Schedule" label="Fee Schedule" rules={[{ required: true }]}>
+            <Select
+              placeholder="Select Fee Schedule"
+              onChange={(e) => setFeeSchedule(e)}
+            >
+              {
+                fsList.map((fs: any) => (
+                  <Option key={fs._id} value={fs._id}>{fs.name}</Option>
+                ))
+              }
+            </Select>
+          </Form.Item>
+          <Form.Item name="Insurance Visit" label="Insurance Visit" rules={[{ required: true }]}>
+            <InputNumber onChange={(e) => setInsuranceVisit(e)} placeholder="Insurance Visit" min={0} />
+          </Form.Item>
+          <Form.Item name="Stage of Care" label="Stage of Care" rules={[{ required: true }]}>
+            <Select
+              placeholder="Stage of Care"
+              onChange={handleSOC}
+              style={{ margin: "0 1.5rem" }}
+            >
+              <Option value="Initial Intensive Care">
+                Initial Intensive Care
+              </Option>
+              <Option value="Corrective Care">Corrective Care</Option>
+              <Option value="Wellness Care">Wellness Care</Option>
+              <Option value="Maintenance Care">Maintenance Care</Option>
+            </Select>
+          </Form.Item>
+          <Form.Item name="Care Plan" label="Care Plan" rules={[{ required: true }]}>
+            <Select
+              placeholder="Select Care Plan"
+              onChange={handleCarePlan}
+            >
+              {
+                carePlanList.map((cp: any) => (
+                  <Option key={cp._id} value={cp._id}>{cp.planName}</Option>
+                ))
+              }
+            </Select>
+          </Form.Item>
+          <Form.Item name="Phase of Degeneration" label="Phase of Degeneration" rules={[{ required: true }]}>
+            <Select
+              placeholder="Select Phase of Degeneration"
+              onChange={(e) => setPhaseOfDegeneration(e)}
+            >
+              {
+                pod.map((pd: any) => (
+                  <Option key={pd} value={pd}>{pd}</Option>
+                ))
+              }
+            </Select>
+          </Form.Item>
+          <Button type="primary" onClick={submitCarePlan}>Submit care plan</Button>
         </div>
-        <ScheduleCard />
-        <ExamsCard />
-        <XrayCard />
-        <TherapyCard />
-        <AddOnsCard />{" "}
+        <div>
+          <BuildCarePlanCard title="Adjustments" data={selectedCode['Adjustments']} />
+          <BuildCarePlanCard title="Add Ons" data={selectedCode['AddOns']} />
+          <BuildCarePlanCard title="Exams" data={selectedCode['Exams']} />
+          <BuildCarePlanCard title="Therapies" data={selectedCode['Therapies']} />
+          <BuildCarePlanCard title="X-rays" data={selectedCode['XRays']} />
+        </div>
       </div>
-      <Button
-        type="primary"
-        style={{ marginBottom: "1rem" }}
-        onClick={submitCarePlan}
-      >
-        Add Care Plan
-      </Button>
-      <br />
+      <div style={{ margin: 'auto', lineBreak: 'loose' }}>
+        <span style={{ margin: '1rem', fontWeight: '600' }}>Total Cost of Care Plan ${444}</span>
+        <span style={{ margin: '1rem', fontWeight: '600' }}>Total Cost of Care Plan (1x Payment) ${111}</span>
+        <span style={{ margin: '1rem', fontWeight: '600' }}>Total Cost of Care Plan (Monthly) ${111}</span>
+        <span style={{ margin: '1rem', fontWeight: '600' }}>Monthly Payment ${111} <br /></span>
+        <span style={{ margin: '1rem', fontWeight: '600' }}>Insurance Coverage ${111}</span>
+        <span style={{ margin: '1rem', fontWeight: '600' }}>Insurance Out of Pocket ${111}</span>
+      </div>
       Select template:{" "}
       <Select
         placeholder="Select template"
