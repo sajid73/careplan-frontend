@@ -2,22 +2,30 @@ import { Button, Checkbox, Form, Input, InputNumber, message, Modal, notificatio
 import React, { useEffect, useState } from "react";
 import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
-import { createNewCode, getCodeList, getDefaultFeeSchedule, setDefaultFeeSchedule, updateCode, updateFeeSchedule } from "../../../api";
+import {
+  createNewCode,
+  getCodeList,
+  getDefaultFeeSchedule,
+  setDefaultFeeSchedule,
+  updateBulkCodes,
+  updateCode,
+  updateFeeSchedule,
+} from "../../../api";
 import { codeStruct } from "../../../types";
-import styles from './FeeSchedule.module.scss';
+import styles from "./FeeSchedule.module.scss";
 
 const { Option } = Select;
 
 const FeeScheduleDetails = ({ item, fslist }: any) => {
   const [scheduleModal, setScheduleModal] = useState(false);
-  const [defaultfs, setDefaultfs] = useState({ name: '', _id: '' });
+  const [defaultfs, setDefaultfs] = useState({ name: "", _id: "" });
   const [loading, setLoading] = useState(false);
   const [addCode, setAddCode] = useState(false);
   const [updateSchedule, setUpdateSchedule] = useState(item);
   const [codeList, setCodeList] = useState<codeStruct[]>([]);
   const handleChange = (e: any) => {
     let updates;
-    if (e.target.name === 'discount') {
+    if (e.target.name === "discount") {
       updates = { ...updateSchedule, [e.target.name]: e.target.checked };
     } else {
       updates = { ...updateSchedule, [e.target.name]: e.target.value };
@@ -26,29 +34,39 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   };
   const handleCodeListChange = async (id: any, e: any) => {
     let res;
-    const code = codeList.find(obj => {
+    const code = codeList.find((obj) => {
       return obj._id === id;
     });
-    if (typeof (e) === "number") {
-      res = await updateCode({
-        amount: {
-          ...code?.amount, [item._id]: e,
-        }
-      }, id);
-    } else if (e.target.name === 'salesTax') {
-      res = await updateCode({
-        salesTax: {
-          ...code?.salesTax,
-          [item._id]: e.target.checked
-        }
-      }, id);
+    if (typeof e === "number") {
+      res = await updateCode(
+        {
+          amount: {
+            ...code?.amount,
+            [item._id]: e,
+          },
+        },
+        id
+      );
+    } else if (e.target.name === "salesTax") {
+      res = await updateCode(
+        {
+          salesTax: {
+            ...code?.salesTax,
+            [item._id]: e.target.checked,
+          },
+        },
+        id
+      );
     } else {
-      res = await updateCode({
-        disallow: {
-          ...code?.disallow,
-          [item._id]: e.target.checked
-        }
-      }, id);
+      res = await updateCode(
+        {
+          disallow: {
+            ...code?.disallow,
+            [item._id]: e.target.checked,
+          },
+        },
+        id
+      );
     }
     if (res?.status === 200) {
       message.success("Updated");
@@ -56,24 +74,36 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     } else {
       message.error("Something went wrong!");
     }
-  }
+  };
   const handleSetDefault = async () => {
+    const filterCodeList = codeList.filter((code) => !code.amount?.[item._id]);
+    const modifiedList = filterCodeList.map((code) => {
+      return {
+        ...code,
+        amount: { ...code.amount, [item._id || "new_default"]: code.amount[defaultfs._id] },
+      };
+    });
+    // update all modified code
+    // if update is successfull, then set fee schedule as default, else show error
+    const updateRes = await updateBulkCodes(modifiedList);
+    if (!updateRes) {
+      message.error("Can't set as default, please try again.");
+      return;
+    }
     const res = await setDefaultFeeSchedule(item._id);
     if (res?.status === 200) {
-      notification['success']({
-        message: 'Default set',
-        description:
-          `${item.name} set as default fee schedule`,
+      notification["success"]({
+        message: "Default set",
+        description: `${item.name} set as default fee schedule`,
       });
       fslist();
     } else {
-      notification['error']({
-        message: 'Something went wrong!',
-        description:
-          `${item.name} is not set as default fee schedule!`,
+      notification["error"]({
+        message: "Something went wrong!",
+        description: `${item.name} is not set as default fee schedule!`,
       });
     }
-  }
+  };
   const addingCode = async (values: any) => {
     if (!values.salesTax[item._id]) {
       values.salesTax[item._id] = false;
@@ -81,15 +111,15 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     if (!values.disallow[item._id]) {
       values.disallow[item._id] = false;
     }
-    console.log(values);
-    const createdCode = await createNewCode(values);
+    const modifyCode = { ...values, amount: { ...values.amount, [defaultfs._id]: values.amount[item._id] } };
+    const createdCode = await createNewCode(modifyCode);
     if (createdCode?.status === 201) {
-      message.success('code added');
+      message.success("code added");
       setAddCode(false);
     } else {
-      message.error('Something went wrong!');
+      message.error("Something went wrong!");
     }
-  }
+  };
   const handleAddSchedule = async () => {
     setLoading(true);
     const addResponse = await updateFeeSchedule(updateSchedule);
@@ -110,10 +140,10 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     const resArray = res?.data?.codeList;
     setCodeList(resArray);
     setDefaultfs(defaultFS?.data.schedule);
-  }
+  };
   useEffect(() => {
     gettingCodeList();
-  }, [addCode])
+  }, [addCode]);
   return (
     <>
       <tr>
@@ -207,7 +237,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             <Form.Item
               name={["amount", item._id]}
               label="Amount"
-              rules={[{ required: true, message: "Please input amount!" }]}
+              rules={[{ required: true, message: "Please enter amount!" }]}
             >
               <InputNumber placeholder="Enter amount" />
             </Form.Item>
@@ -234,38 +264,36 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             <th>Sales Tax</th>
             <th>Disallow</th>
           </tr>
-          {codeList
-            .filter((code) => code.amount?.[item._id] || code.amount?.[defaultfs._id])
-            .map((code) => (
-              <tr key={code._id}>
-                <td>{code.code}</td>
-                <td>{code.description.slice(0, 15)}...</td>
-                <td>{code.category}</td>
-                <td>
-                  <InputNumber
-                    name="amount"
-                    onChange={(e) => handleCodeListChange(code._id, e)}
-                    defaultValue={code.amount[item._id] || code.amount[defaultfs._id]}
-                  />
-                </td>
-                <td>
-                  <Checkbox
-                    onChange={(e) => handleCodeListChange(code._id, e)}
-                    name="salesTax"
-                    style={{ display: "flex", justifyContent: "center" }}
-                    defaultChecked={code.salesTax[item._id] || false}
-                  ></Checkbox>
-                </td>
-                <td>
-                  <Checkbox
-                    onChange={(e) => handleCodeListChange(code._id, e)}
-                    name="disallow"
-                    style={{ display: "flex", justifyContent: "center" }}
-                    defaultChecked={code.disallow[item._id] || false}
-                  ></Checkbox>
-                </td>
-              </tr>
-            ))}
+          {codeList.map((code) => (
+            <tr key={code._id}>
+              <td>{code.code}</td>
+              <td>{code.description.slice(0, 15)}...</td>
+              <td>{code.category}</td>
+              <td>
+                <InputNumber
+                  name="amount"
+                  onChange={(e) => handleCodeListChange(code._id, e)}
+                  defaultValue={code.amount?.[item._id]}
+                />
+              </td>
+              <td>
+                <Checkbox
+                  onChange={(e) => handleCodeListChange(code._id, e)}
+                  name="salesTax"
+                  style={{ display: "flex", justifyContent: "center" }}
+                  defaultChecked={code.salesTax?.[item._id] || false}
+                ></Checkbox>
+              </td>
+              <td>
+                <Checkbox
+                  onChange={(e) => handleCodeListChange(code._id, e)}
+                  name="disallow"
+                  style={{ display: "flex", justifyContent: "center" }}
+                  defaultChecked={code.disallow?.[item._id] || false}
+                ></Checkbox>
+              </td>
+            </tr>
+          ))}
         </table>
       </Modal>
     </>

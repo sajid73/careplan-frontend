@@ -625,6 +625,28 @@ export const updateCode = async (data: any, id: string) => {
   }
 }
 
+export const updateBulkCodes = async (codes: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const promises = codes.map(async (code: any) => {
+      const res = await axios.patch(
+        `${base}/code/${code._id}`,
+        { amount: code.amount },
+        {
+          headers,
+        }
+      );
+      return res.data;
+    });
+    const res = await Promise.all(promises);
+    return res;
+  } catch (error) {
+    return error;
+  }
+};
+
 export const queryCode = async (query: any) => {
   try {
     const headers = {

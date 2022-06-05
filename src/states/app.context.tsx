@@ -131,7 +131,7 @@ export const AppContextProvider = ({ children }: any) => {
 
   const gettingDefaultFS = async () => {
     const res = await getDefaultFeeSchedule();
-    setDefaultFS(res.data.schedule)
+    setDefaultFS(res?.data?.schedule);
   }
 
   useEffect(() => {
