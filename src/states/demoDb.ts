@@ -4,7 +4,7 @@ import {
   IInsurance,
   ISchedule,
   ITherapy,
-  IXrays,
+  IXrays
 } from "../types";
 
 export const users = [
@@ -45,7 +45,7 @@ export const demoPlan = [
 export const feeSchedulesData: ISchedule[] = [
   {
     _id: 1,
-    scheduleName: "Personal Injury 1",
+    name: "Personal Injury 1",
     caseType: "Cash",
     cost: 45,
     companyCost: {},
@@ -58,7 +58,7 @@ export const feeSchedulesData: ISchedule[] = [
   },
   {
     _id: 2,
-    scheduleName: "Personal Injury 2",
+    name: "Personal Injury 2",
     caseType: "Insurance",
     cost: 48,
     category: "New Patient",
@@ -71,7 +71,7 @@ export const feeSchedulesData: ISchedule[] = [
   },
   {
     _id: 3,
-    scheduleName: "Personal Injury 3",
+    name: "Personal Injury 3",
     caseType: "Insurance",
     cost: 43,
     category: "Adjustment",
@@ -84,7 +84,7 @@ export const feeSchedulesData: ISchedule[] = [
   },
   {
     _id: 4,
-    scheduleName: "Medicare schedule 1",
+    name: "Medicare schedule 1",
     caseType: "Medicare",
     cost: 50,
     category: "New Patient",
@@ -97,7 +97,7 @@ export const feeSchedulesData: ISchedule[] = [
   },
   {
     _id: 5,
-    scheduleName: "Medicare schedule 1",
+    name: "Medicare schedule 1",
     caseType: "Personal Injury",
     cost: 45.5,
     category: "New Patient",

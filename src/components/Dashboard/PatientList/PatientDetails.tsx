@@ -18,7 +18,7 @@ const PatientDetails = ({ patient }: any) => {
         </td>
         <td>{patient.currentCarePlan?.planName || "No Care Plan"}</td>
         <td>{patient.cash || "Not Defined"}</td>
-        <td>{patient.schedule?.scheduleName || "Not selected"}</td>
+        <td>{patient.schedule?.name || "Not selected"}</td>
       </tr>
       <Modal
         title="Patient Details"

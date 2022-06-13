@@ -79,7 +79,7 @@ export interface IUser {
   previousCarePlans?: ICareplan[];
   primaryInsurence?: IInsurance;
   secondaryInsurence?: IInsurance;
-  dob?: Date;
+  dob?: date;
   role?: string;
   cash?: string;
   schedule?: ISchedule;
@@ -87,7 +87,7 @@ export interface IUser {
 
 export interface ISchedule {
   _id?: string | number;
-  scheduleName?: string;
+  name?: string;
   code?: number | string;
   description?: string;
   category: string;
@@ -293,7 +293,7 @@ const exam1 = {
 }
 
 const PersonalInjury = {
-  scheduleName: "personal injury",
+  name: "personal injury",
   scheduleKey: "PersonalInjury",
   caseType: "Personal Injury",
   discount: false,

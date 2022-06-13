@@ -12,6 +12,7 @@ type Data = {
   email: string;
   password: string;
   role: string;
+  phone: string;
   permissions: string[];
 };
 
@@ -29,6 +30,7 @@ export const Register = () => {
     email: "",
     password: "",
     role: "patient",
+    phone: "",
     permissions: [],
   });
   const [pass2, setPass2] = useState("");
@@ -111,6 +113,14 @@ export const Register = () => {
             />
           </div>
           {error.email && <p className="error">Email is not valid.</p>}
+          <div>
+            <input
+              type="text"
+              name="phone"
+              onChange={handleInput}
+              placeholder="Phone"
+            />
+          </div>
           <div>
             <input
               type="password"

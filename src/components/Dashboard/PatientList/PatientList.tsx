@@ -1,8 +1,8 @@
-import { Button, Input, Modal, Skeleton } from "antd";
-import React, { useEffect, useState } from "react";
+import { Button, DatePicker, Input, Modal, Skeleton } from "antd";
+import { useEffect, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
-import { addPatient, getAllPatient } from "../../../api";
+import { getAllPatient, registerUser } from "../../../api";
 import { IUser } from "../../../types";
 import { Pagination } from "../../Pagination";
 import PatientDetails from "./PatientDetails";
@@ -23,6 +23,10 @@ const PatientList = () => {
     const updates = { ...newPatient, [e.target.name]: e.target.value };
     setNewPatient(updates);
   };
+  const handleDob = (e: any, value: string) => {
+    const updates = { ...newPatient, dob: value };
+    setNewPatient(updates);
+  }
   const validateForm = () => {
     const { firstName, lastName, email, password } = newPatient;
     if (firstName && lastName && email && password) {
@@ -38,7 +42,7 @@ const PatientList = () => {
     }
     setLoading(true);
 
-    const addResponse = await addPatient(newPatient);
+    const addResponse = await registerUser(newPatient);
     if (addResponse) {
       setVisible(false);
       setLoading(false);
@@ -191,6 +195,20 @@ const PatientList = () => {
             name="password"
             type="password"
             placeholder="Password"
+          />
+          <Input
+            onChange={handleChange}
+            value={newPatient.phone}
+            name="phone"
+            type="phone"
+            placeholder="Enter phone number"
+          />
+          <DatePicker
+            onChange={handleDob}
+            name="dob"
+            // defaultValue={moment("06-29-2022", "MM/DD/YYYY")}
+            format={"MM-DD-YYYY"}
+            placeholder="Date of Birth"
           />
         </div>
       </Modal>

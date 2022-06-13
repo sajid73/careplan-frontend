@@ -13,12 +13,12 @@ const PreviousCareItem = ({ item }: any) => {
   }, []);
 
   return (
-    <tr>
+    <tr key={item._id}>
       <td></td>
       <td>{plan?.carePlan}</td>
       <td>{plan?.stageOfCare}</td>
       <td>{plan?.adjustments.caseType}</td>
-      <td>{plan?.adjustments?.feeSchedule.scheduleName}</td>
+      <td>{plan?.adjustments?.feeSchedule?.name}</td>
       <td>{plan?.phaseOfDegeneration}</td>
     </tr>
   );
