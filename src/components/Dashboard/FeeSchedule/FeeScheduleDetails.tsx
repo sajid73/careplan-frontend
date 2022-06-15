@@ -1,5 +1,5 @@
 import { Button, Checkbox, Form, Input, InputNumber, message, Modal, notification, Select } from "antd";
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import {
@@ -11,6 +11,7 @@ import {
   updateCode,
   updateFeeSchedule,
 } from "../../../api";
+import { AppContext } from "../../../states/app.context";
 import { codeStruct } from "../../../types";
 import styles from "./FeeSchedule.module.scss";
 
@@ -18,11 +19,9 @@ const { Option } = Select;
 
 const FeeScheduleDetails = ({ item, fslist }: any) => {
   const [scheduleModal, setScheduleModal] = useState(false);
-  const [defaultfs, setDefaultfs] = useState({ name: "", _id: "" });
   const [loading, setLoading] = useState(false);
   const [addCode, setAddCode] = useState(false);
   const [updateSchedule, setUpdateSchedule] = useState(item);
-  const [codeList, setCodeList] = useState<codeStruct[]>([]);
   const handleChange = (e: any) => {
     let updates;
     if (e.target.name === "discount") {
@@ -32,9 +31,12 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     }
     setUpdateSchedule(updates);
   };
+
+  const { codeList, setCodeList, defaultFS, setDefaultFS } = useContext(AppContext);
+
   const handleCodeListChange = async (id: any, e: any) => {
     let res;
-    const code = codeList.find((obj) => {
+    const code = codeList.find((obj: any) => {
       return obj._id === id;
     });
     if (typeof e === "number") {
@@ -76,11 +78,11 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     }
   };
   const handleSetDefault = async () => {
-    const filterCodeList = codeList.filter((code) => !code.amount?.[item._id]);
-    const modifiedList = filterCodeList.map((code) => {
+    const filterCodeList = codeList.filter((code: codeStruct) => !code.amount?.[item._id]);
+    const modifiedList = filterCodeList.map((code: codeStruct) => {
       return {
         ...code,
-        amount: { ...code.amount, [item._id || "new_default"]: code.amount[defaultfs._id] },
+        amount: { ...code.amount, [item._id || "new_default"]: code.amount[defaultFS._id] },
       };
     });
     // update all modified code
@@ -111,7 +113,8 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     if (!values.disallow[item._id]) {
       values.disallow[item._id] = false;
     }
-    const modifyCode = { ...values, amount: { ...values.amount, [defaultfs._id]: values.amount[item._id] } };
+    console.log(values, "new code");
+    const modifyCode = { ...values, amount: { ...values.amount, [defaultFS._id]: values.amount[item._id] } };
     const createdCode = await createNewCode(modifyCode);
     if (createdCode?.status === 201) {
       message.success("code added");
@@ -136,10 +139,10 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   };
   const gettingCodeList = async () => {
     const res = await getCodeList();
-    const defaultFS = await getDefaultFeeSchedule();
+    const defaultFSres = await getDefaultFeeSchedule();
     const resArray = res?.data?.codeList;
     setCodeList(resArray);
-    setDefaultfs(defaultFS?.data.schedule);
+    setDefaultFS(defaultFSres?.data.schedule);
   };
   useEffect(() => {
     gettingCodeList();
@@ -255,45 +258,49 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             </Form.Item>
           </Form>
         </Modal>
-        <table style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black" }}>
-          <tr>
-            <th>Code</th>
-            <th>Description</th>
-            <th>Category</th>
-            <th>Amount</th>
-            <th>Sales Tax</th>
-            <th>Disallow</th>
-          </tr>
-          {codeList.map((code) => (
-            <tr key={code._id}>
-              <td>{code.code}</td>
-              <td>{code.description.slice(0, 15)}...</td>
-              <td>{code.category}</td>
-              <td>
-                <InputNumber
-                  name="amount"
-                  onChange={(e) => handleCodeListChange(code._id, e)}
-                  defaultValue={code.amount?.[item._id]}
-                />
-              </td>
-              <td>
-                <Checkbox
-                  onChange={(e) => handleCodeListChange(code._id, e)}
-                  name="salesTax"
-                  style={{ display: "flex", justifyContent: "center" }}
-                  defaultChecked={code.salesTax?.[item._id] || false}
-                ></Checkbox>
-              </td>
-              <td>
-                <Checkbox
-                  onChange={(e) => handleCodeListChange(code._id, e)}
-                  name="disallow"
-                  style={{ display: "flex", justifyContent: "center" }}
-                  defaultChecked={code.disallow?.[item._id] || false}
-                ></Checkbox>
-              </td>
+        <table className={styles.code_list} style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black" }}>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Sales Tax</th>
+              <th>Disallow</th>
             </tr>
-          ))}
+          </thead>
+          <tbody className={styles.fee_schedule_codelist}>
+            {codeList.map((code: codeStruct) => (
+              <tr key={code._id}>
+                <td>{code.code}</td>
+                <td>{code.description.slice(0, 15)}...</td>
+                <td>{code.category}</td>
+                <td>
+                  <InputNumber
+                    name="amount"
+                    onBlur={(e) => handleCodeListChange(code._id, e)}
+                    defaultValue={code.amount?.[item._id]}
+                  />
+                </td>
+                <td>
+                  <Checkbox
+                    onChange={(e) => handleCodeListChange(code._id, e)}
+                    name="salesTax"
+                    style={{ display: "flex", justifyContent: "center" }}
+                    defaultChecked={code.salesTax?.[item._id] || false}
+                  ></Checkbox>
+                </td>
+                <td>
+                  <Checkbox
+                    onChange={(e) => handleCodeListChange(code._id, e)}
+                    name="disallow"
+                    style={{ display: "flex", justifyContent: "center" }}
+                    defaultChecked={code.disallow?.[item._id] || false}
+                  ></Checkbox>
+                </td>
+              </tr>
+            ))}
+          </tbody>
         </table>
       </Modal>
     </>
