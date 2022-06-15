@@ -12,7 +12,7 @@ import CodeCategory from "./CodeCategory";
 const { Option } = Select;
 
 export const EditCarePlan = ({ item }: { item: any }) => {
-  const { selectedCode, setSelectedCode } = useContext(AppContext);
+  const { selectedCode, setSelectedCode, setVisit } = useContext(AppContext);
   const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"];
   const [builderInfo, setBuilderInfo] = useState<any>({
     visits: item.visits,
@@ -103,6 +103,10 @@ export const EditCarePlan = ({ item }: { item: any }) => {
       setTemplate(temp);
     }
   }
+
+  useEffect(() => {
+    setVisit(builderInfo.visits);
+  }, [builderInfo]);
 
   useEffect(() => {
     loadingFunction();

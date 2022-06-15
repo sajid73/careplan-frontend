@@ -6,6 +6,7 @@ import { caseType, demoInsurance } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
+  const [visit, setVisit] = useState(0);
   const [user, setUser] = useState<any>({});
   const [loading, setLoading] = useState(true);
   const [cost, setCost] = useState<any>({});
@@ -87,7 +88,9 @@ export const AppContextProvider = ({ children }: any) => {
     setClientPlan,
     codeList,
     setCodeList,
-    gettingCodeList
+    gettingCodeList,
+    visit,
+    setVisit
   };
 
   const getUser = async (refresh: string) => {

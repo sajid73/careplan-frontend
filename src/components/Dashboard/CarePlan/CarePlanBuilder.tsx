@@ -9,7 +9,7 @@ import CodeCategory from "./CodeCategory";
 const { Option } = Select;
 
 export const NewCarePlanTemplate = ({ load }: any) => {
-  const { selectedCode } = useContext(AppContext);
+  const { selectedCode, setVisit } = useContext(AppContext);
   const [builderInfo, setBuilderInfo] = useState({
     visits: 0,
     months: 0,
@@ -91,6 +91,7 @@ export const NewCarePlanTemplate = ({ load }: any) => {
     updatedInfo.visits = totalVisits;
     updatedInfo.months = Math.ceil(totalWeeks / 4);
     setVisits(totalVisits);
+    setVisit(totalVisits);
     setBuilderInfo(updatedInfo);
   };
   const handleCancel = () => {

@@ -1,8 +1,9 @@
-import { Checkbox, InputNumber, Modal } from 'antd';
+import { Checkbox, Modal } from 'antd';
 import { useContext, useEffect, useState } from 'react';
 import { BsPlusCircle } from 'react-icons/bs';
 import { queryCode } from '../../../api';
 import { AppContext } from '../../../states/app.context';
+import SingleVisit from './SingleVisit';
 
 const CodeCategory = ({ item }: any) => {
     const { selectedCode, setSelectedCode } = useContext(AppContext);
@@ -18,7 +19,7 @@ const CodeCategory = ({ item }: any) => {
     const handleCheck = (e: any, code: any) => {
         if (e.target.checked === true) {
             setSelectedCode({
-                ...selectedCode, [catName]: { ...selectedCode[catName], [code._id]: { code: code.code, id: code._id, visits: 0 } }
+                ...selectedCode, [catName]: { ...selectedCode[catName], [code._id]: { code: code.code, id: code._id, visits: [] } }
             });
         } else {
             delete selectedCode[catName][code._id]
@@ -36,6 +37,7 @@ const CodeCategory = ({ item }: any) => {
             setCodeList(response?.data.codeList);
         }
     }
+
     useEffect(() => {
         firstLoad();
     }, [selectedCode]);
@@ -52,8 +54,8 @@ const CodeCategory = ({ item }: any) => {
             <div>
             </div>
             {
-                Object.values(selectedCode[catName]).map((item: any) => (
-                    <p style={{ margin: '5px 0' }} key={item.id}>{item.code}  <InputNumber min={0} onChange={(e) => { handleVisits(e, item.id) }} defaultValue={item.visits || 0} /></p>
+                Object.values(selectedCode[catName]).map((code: any) => (
+                    <SingleVisit key={code._id} code={code} item={catName} handleVisits={handleVisits} />
                 ))
             }
         </div >

@@ -76,14 +76,15 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   };
   const handleUpdate = async (id: any, e: any) => {
     let res;
-    if (!e.target) {
+    if (typeof e === "number") {
+      res = await updateCode({ code: e }, id);
+    } else if (!e.target) {
       res = await updateCode({ category: e }, id);
     } else {
       res = await updateCode({
         [e.target.name]: e.target.value
       }, id)
     }
-
     if (res?.status === 200) {
       message.success("Updated!");
       fslist();
@@ -151,13 +152,6 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     setLoading(false);
     message.error("Failed to update schedule.");
   };
-  // const gettingCodeList = async () => {
-  //   const res = await getCodeList();
-  //   const defaultFSres = await getDefaultFeeSchedule();
-  //   const resArray = res?.data?.codeList;
-  //   setCodeList(resArray);
-  //   setDefaultFS(defaultFSres?.data.schedule);
-  // };
   useEffect(() => {
     gettingCodeList();
   }, [addCode]);
@@ -178,7 +172,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         onOk={handleAddSchedule}
         confirmLoading={loading}
         onCancel={() => setScheduleModal(false)}
-        width={750}
+        width={800}
         footer={[
           <Button key="defaultFS" type="ghost" onClick={handleSetDefault}>
             Set as default
@@ -272,7 +266,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             </Form.Item>
           </Form>
         </Modal>
-        <table className={styles.code_list} style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black" }}>
+        <table className={styles.code_list} style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black", borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               <th>Code</th>
@@ -286,7 +280,8 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
           <tbody className={styles.fee_schedule_codelist}>
             {codeList.map((code: codeStruct) => (
               <tr key={code._id}>
-                <td>{code.code}</td>
+                {/* <td>{code.code}</td> */}
+                <td><InputNumber onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.code} /></td>
                 <td><Input name="description" onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.description} /></td>
                 {/* <td>{code.category}</td> */}
                 <td><Select size="middle" onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.category}>
