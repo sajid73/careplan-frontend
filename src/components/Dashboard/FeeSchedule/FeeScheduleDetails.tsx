@@ -1,15 +1,12 @@
 import { Button, Checkbox, Form, Input, InputNumber, message, Modal, notification, Select } from "antd";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import {
-  createNewCode,
-  getCodeList,
-  getDefaultFeeSchedule,
-  setDefaultFeeSchedule,
+  createNewCode, setDefaultFeeSchedule,
   updateBulkCodes,
   updateCode,
-  updateFeeSchedule,
+  updateFeeSchedule
 } from "../../../api";
 import { AppContext } from "../../../states/app.context";
 import { codeStruct } from "../../../types";
@@ -32,7 +29,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     setUpdateSchedule(updates);
   };
 
-  const { codeList, setCodeList, defaultFS, setDefaultFS } = useContext(AppContext);
+  const { codeList, defaultFS, gettingCodeList } = useContext(AppContext);
 
   const handleCodeListChange = async (id: any, e: any) => {
     let res;
@@ -77,6 +74,23 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
       message.error("Something went wrong!");
     }
   };
+  const handleUpdate = async (id: any, e: any) => {
+    let res;
+    if (!e.target) {
+      res = await updateCode({ category: e }, id);
+    } else {
+      res = await updateCode({
+        [e.target.name]: e.target.value
+      }, id)
+    }
+
+    if (res?.status === 200) {
+      message.success("Updated!");
+      fslist();
+    } else {
+      message.error("Something went wrong!");
+    }
+  }
   const handleSetDefault = async () => {
     const filterCodeList = codeList.filter((code: codeStruct) => !code.amount?.[item._id]);
     const modifiedList = filterCodeList.map((code: codeStruct) => {
@@ -137,13 +151,13 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     setLoading(false);
     message.error("Failed to update schedule.");
   };
-  const gettingCodeList = async () => {
-    const res = await getCodeList();
-    const defaultFSres = await getDefaultFeeSchedule();
-    const resArray = res?.data?.codeList;
-    setCodeList(resArray);
-    setDefaultFS(defaultFSres?.data.schedule);
-  };
+  // const gettingCodeList = async () => {
+  //   const res = await getCodeList();
+  //   const defaultFSres = await getDefaultFeeSchedule();
+  //   const resArray = res?.data?.codeList;
+  //   setCodeList(resArray);
+  //   setDefaultFS(defaultFSres?.data.schedule);
+  // };
   useEffect(() => {
     gettingCodeList();
   }, [addCode]);
@@ -164,7 +178,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         onOk={handleAddSchedule}
         confirmLoading={loading}
         onCancel={() => setScheduleModal(false)}
-        width={700}
+        width={750}
         footer={[
           <Button key="defaultFS" type="ghost" onClick={handleSetDefault}>
             Set as default
@@ -273,8 +287,15 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             {codeList.map((code: codeStruct) => (
               <tr key={code._id}>
                 <td>{code.code}</td>
-                <td>{code.description.slice(0, 15)}...</td>
-                <td>{code.category}</td>
+                <td><Input name="description" onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.description} /></td>
+                {/* <td>{code.category}</td> */}
+                <td><Select size="middle" onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.category}>
+                  <Option value={"Adjustments"}>Adjustments</Option>
+                  <Option value={"Exams"}>Exams</Option>
+                  <Option value={"X-rays"}>X-rays</Option>
+                  <Option value={"Therapies"}>Therapies</Option>
+                  <Option value={"Add Ons"}>Add Ons</Option>
+                </Select></td>
                 <td>
                   <InputNumber
                     name="amount"

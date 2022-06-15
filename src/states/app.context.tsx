@@ -51,6 +51,13 @@ export const AppContextProvider = ({ children }: any) => {
       therapies: selectedTherapy,
     };
   };
+  const gettingCodeList = async () => {
+    const res = await getCodeList();
+    const defaultRes = await getDefaultFeeSchedule();
+    const resArray = res?.data?.codeList;
+    setCodeList(resArray);
+    setDefaultFS(defaultRes?.data?.schedule);
+  };
   const context = {
     user,
     setUser,
@@ -80,6 +87,7 @@ export const AppContextProvider = ({ children }: any) => {
     setClientPlan,
     codeList,
     setCodeList,
+    gettingCodeList
   };
 
   const getUser = async (refresh: string) => {
@@ -110,14 +118,6 @@ export const AppContextProvider = ({ children }: any) => {
     updateCost(plan);
     gettingDefaultFS();
   }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
-
-  const gettingCodeList = async () => {
-    const res = await getCodeList();
-    const defaultRes = await getDefaultFeeSchedule();
-    const resArray = res?.data?.codeList;
-    setCodeList(resArray);
-    setDefaultFS(defaultRes?.data?.schedule);
-  };
 
   const handleCost = () => {
     const cost = latestCalculations(codeList, clientPlan, defaultFS);

@@ -1,5 +1,5 @@
 import { Checkbox, InputNumber, Modal } from 'antd';
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { BsPlusCircle } from 'react-icons/bs';
 import { queryCode } from '../../../api';
 import { AppContext } from '../../../states/app.context';
@@ -18,17 +18,16 @@ const CodeCategory = ({ item }: any) => {
     const handleCheck = (e: any, code: any) => {
         if (e.target.checked === true) {
             setSelectedCode({
-                ...selectedCode, [catName]: { ...selectedCode[catName], [code.code]: { code: code.code, id: code._id, visits: 0 } }
+                ...selectedCode, [catName]: { ...selectedCode[catName], [code._id]: { code: code.code, id: code._id, visits: 0 } }
             });
         } else {
-            delete selectedCode[catName][code.code]
+            delete selectedCode[catName][code._id]
             setSelectedCode({ ...selectedCode, [catName]: { ...selectedCode[catName] } });
         }
     }
     const handleVisits = (e: any, co: any) => {
-        const code = co.toString();
         setSelectedCode({
-            ...selectedCode, [catName]: { ...selectedCode[catName], [code]: { ...selectedCode[catName][code], visits: e } }
+            ...selectedCode, [catName]: { ...selectedCode[catName], [co]: { ...selectedCode[catName][co], visits: e } }
         })
     }
     const firstLoad = async () => {
@@ -54,7 +53,7 @@ const CodeCategory = ({ item }: any) => {
             </div>
             {
                 Object.values(selectedCode[catName]).map((item: any) => (
-                    <p style={{ margin: '5px 0' }} key={item.id}>{item.code}  <InputNumber min={0} onChange={(e) => { handleVisits(e, item.code) }} defaultValue={item.visits || 0} /></p>
+                    <p style={{ margin: '5px 0' }} key={item.id}>{item.code}  <InputNumber min={0} onChange={(e) => { handleVisits(e, item.id) }} defaultValue={item.visits || 0} /></p>
                 ))
             }
         </div >
