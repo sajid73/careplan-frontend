@@ -19,7 +19,7 @@ const BuildCarePlan = () => {
   const [selectedTemp, setSelectedTemp] = useState();
 
   const handleCPchange = async (e: any) => {
-    setClientPlan((p: any) => ({ ...p, caseType: e }));
+    setClientPlan( {caseType: e });
     const res = await getScheduleByCaseType({ caseType: e });
     setFsList(res?.data.schedule);
   };
@@ -40,11 +40,10 @@ const BuildCarePlan = () => {
         return el;
       }
     });
-    console.log(carePlanTemplate, "template");
-    const { Adjustments, AddOns, Exams, Therapies, XRays, frequency, months } = carePlanTemplate;
+    const { Adjustments, AddOns, Exams, Therapies, XRays, frequency, months, visits } = carePlanTemplate;
     setClientPlan((p: any) => ({
       ...p,
-      carePlan: { Adjustments, AddOns, Exams, months, Therapies, XRays, frequency },
+      carePlan: { Adjustments, AddOns, Exams, months, Therapies, XRays, frequency, visits },
     }));
     setSelectedCode({
       Adjustments,
@@ -99,6 +98,7 @@ const BuildCarePlan = () => {
                 setFeeSchedule(e);
                 handleClientPlan("feeSchedule", e);
               }}
+              value={clientPlan.feeSchedule}
             >
               {fsList.map((fs: any) => (
                 <Option key={fs._id} value={fs._id}>
@@ -111,6 +111,7 @@ const BuildCarePlan = () => {
             <InputNumber
               onChange={(e) => handleClientPlan("insuranceVisits", e)}
               value={clientPlan.insuranceVisits}
+              disabled={clientPlan.caseType != 'Insurance'}
               placeholder="Insurance Visit"
               min={0}
             />

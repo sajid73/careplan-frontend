@@ -173,6 +173,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         confirmLoading={loading}
         onCancel={() => setScheduleModal(false)}
         width={800}
+        style={{top: '2rem', bottom: '1rem'}}
         footer={[
           <Button key="defaultFS" type="ghost" onClick={handleSetDefault}>
             Set as default
@@ -295,7 +296,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
                   <InputNumber
                     name="amount"
                     onBlur={(e) => handleCodeListChange(code._id, e)}
-                    defaultValue={code.amount?.[item._id]}
+                    defaultValue={code.amount?.[item._id] || code.amount?.[defaultFS.id]}
                   />
                 </td>
                 <td>

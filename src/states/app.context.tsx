@@ -127,7 +127,7 @@ export const AppContextProvider = ({ children }: any) => {
     setCost(cost);
   };
   useEffect(() => {
-    if (clientPlan.carePlan) handleCost();
+     handleCost();
   }, [clientPlan]);
 
   useEffect(() => {

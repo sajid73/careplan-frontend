@@ -71,32 +71,51 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
 // };
 
 export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
-  let totalVisits = 0;
-  const getCodeCosts = (codes: any) =>
-    codes.reduce((sum: number, item: any) => {
-      const code = codeList.find((code) => item.code === code.code);
-      const amount = code?.amount[clientPlan.feeSchedule] || code?.amount[defaultFS._id] || 0;
-      const visits = item.visits || 0;
-      totalVisits += visits;
-      return sum + amount * visits;
-    }, 0);
-
-  const adjustments = Object.values(clientPlan.carePlan.Adjustments);
+  let insuranceVisits = clientPlan.insuranceVisits;
+  if(!clientPlan.carePlan) return {userCost: 0, totalCost: 0, insuranceCoverage: 0, monthlyCost: 0}
+  if(clientPlan.caseType !== 'Insurance') insuranceVisits = 0;
+  const totalVisits = clientPlan.carePlan.visits;
+  const adjustment : any = Object.values(clientPlan.carePlan.Adjustments)[0];
   const exams = Object.values(clientPlan.carePlan.Exams);
   const xrays = Object.values(clientPlan.carePlan.XRays);
   const therapies = Object.values(clientPlan.carePlan.Therapies);
   const addOns = Object.values(clientPlan.carePlan.AddOns);
 
-  const adjustmentCosts = adjustments.length ? getCodeCosts(adjustments) : 0;
-  const examCosts = exams.length ? getCodeCosts(exams) : 0;
-  const xrayCosts = exams.length ? getCodeCosts(xrays) : 0;
-  const addOnsCosts = exams.length ? getCodeCosts(addOns) : 0;
-  const therapyCosts = exams.length ? getCodeCosts(therapies) : 0;
-  const totalCost = adjustmentCosts + examCosts + xrayCosts + addOnsCosts + therapyCosts;
-  const avgVisitsCost = Number((totalCost / totalVisits).toFixed(2));
-  const insuranceCoverage = Number((avgVisitsCost * clientPlan.insuranceVisits).toFixed(2));
-  const userCost = totalCost < insuranceCoverage ? 0 : totalCost - insuranceCoverage;
+  const getAdjustmentCosts = () => {
+    const code = codeList?.find((code: any) => adjustment.code === code.code);
+    const amount = code?.amount?.[clientPlan.feeSchedule] || code?.amount?.[defaultFS._id] || 0;
+    const covered = insuranceVisits * amount;
+    const uncovered = (totalVisits - insuranceVisits) * amount;
+    return {covered, uncovered};
+  };
+
+  const getCodeCost = (items: any) => {
+      let covered = 0;
+      let uncovered = 0;
+      if (!items.length) return { covered, uncovered };
+
+      items.forEach((item: any) => {
+        const code = codeList?.find((code) => item.code === code.code);
+        const amount = code?.amount?.[clientPlan.feeSchedule] || code?.amount?.[defaultFS._id] || 0;
+        item.visits.forEach((vis: number) => {
+          if (vis <= insuranceVisits) {
+            covered += amount;
+          } else {
+            uncovered += amount;
+          }
+        });
+      });
+      return { covered, uncovered };
+  }
+  
+  const adjustmentCost = getAdjustmentCosts();
+  const examsCost = getCodeCost(exams);
+  const xraysCost = getCodeCost(xrays);
+  const therapiesCost = getCodeCost(therapies);
+  const addonsCost = getCodeCost(addOns);
+  const insuranceCoverage = adjustmentCost.covered + examsCost.covered + therapiesCost.covered + xraysCost.covered + addonsCost.covered;
+  const userCost = adjustmentCost.uncovered + examsCost.uncovered + therapiesCost.uncovered + xraysCost.uncovered + addonsCost.uncovered;
+  const totalCost = insuranceCoverage + userCost;
   const monthlyCost = Number((userCost / clientPlan.carePlan.months).toFixed(2));
-  // console.log({ exam: { visits: exams[0]?.visits || 0, amount: getCodeAmount(exams[0].code) } });
   return { totalCost, insuranceCoverage, userCost, monthlyCost };
 };

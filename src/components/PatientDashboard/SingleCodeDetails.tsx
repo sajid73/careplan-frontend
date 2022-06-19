@@ -8,7 +8,7 @@ const SingleCodeDetails = ({ data }: any) => {
     const [codeDetails, setCodeDetails] = useState<any>({});
     const gettingCodeDetails = async () => {
       const res = await getACode(data.id);
-      setCodeDetails(res?.data.code);
+      setCodeDetails(res?.data?.code);
     };
     useEffect(() => {
       gettingCodeDetails();
@@ -19,7 +19,7 @@ const SingleCodeDetails = ({ data }: any) => {
         <td>
           <InputNumber defaultValue={data.visits} min={0} />
         </td>
-        <td>{codeDetails?.amount?.[feeSchedule] || codeDetails?.amount?.[defaultFS._id]}</td>
+        <td>{codeDetails?.amount?.[feeSchedule] || codeDetails?.amount?.[defaultFS?._id]}</td>
       </tr>
     );
 };
