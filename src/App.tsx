@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.scss";
+import TemplateEditor from "./components/Common/TemplateEditor";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
 import { CurrentCarePlan } from "./components/PatientDashboard/CurrentCarePlan";
@@ -33,6 +34,7 @@ function App() {
         <Route path="care-plan" element={<CurrentCarePlan />} />
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
         <Route path="template-builder" element={<TemplateBuilder />} />
+        <Route path="template" element={<TemplateEditor data={""} mode="" />} />
       </Route>
       <Route path="/register" element={<Register />} />
       <Route path="*" element={<NotFound />} />

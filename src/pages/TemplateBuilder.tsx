@@ -1,6 +1,6 @@
 import { Skeleton } from "antd";
-import React, { useContext, useEffect, useState } from "react";
-import TextEditor from "../components/Common/TextEditor";
+import { useContext, useEffect, useState } from "react";
+import TemplateEditor from "../components/Common/TemplateEditor";
 import TemplateDetails from "../components/Dashboard/TemplateBuilder/TemplateDetails";
 import { AppContext } from "../states/app.context";
 
@@ -39,7 +39,7 @@ const TemplateBuilder = () => {
           )}
         </tbody>
       </table>
-      <TextEditor data={edit} mode={mode} />
+      <TemplateEditor data={edit} mode={mode} />
     </div>
   );
 };

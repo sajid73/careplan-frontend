@@ -11,8 +11,8 @@ import CodeCategory from "./CodeCategory";
 
 const { Option } = Select;
 
-export const CloneCarePlan = ({ item }: { item: any }) => {
-  const { selectedCode, setSelectedCode } = useContext(AppContext);
+export const CloneCarePlan = ({ item }: any) => {
+  const { selectedCode, setSelectedCode, setVisit } = useContext(AppContext);
   const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"];
   const [builderInfo, setBuilderInfo] = useState<any>({
     visits: item.visits,
@@ -84,6 +84,7 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
     const updatedInfo = { ...builderInfo, frequency: updateFrequency };
     updatedInfo.visits = totalVisits;
     updatedInfo.months = Math.ceil(totalWeeks / 4);
+    setVisit(updatedInfo.visits);
     setBuilderInfo(updatedInfo);
   };
   const handleCancel = () => {
@@ -114,6 +115,7 @@ export const CloneCarePlan = ({ item }: { item: any }) => {
 
   useEffect(() => {
     loadingFunction();
+    setVisit(item.visits);
   }, []);
   return (
     <>

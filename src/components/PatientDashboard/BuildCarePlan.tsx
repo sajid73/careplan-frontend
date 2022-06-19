@@ -3,7 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import { getCarePlanBySOC, getScheduleByCaseType, getTemplateById, getTemplateList } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { Itemplate } from "../../types";
-import TextEditor from "../Common/TextEditor";
+import TemplateEditor from "../Common/TemplateEditor";
 import BuildCarePlanCard from "./BuildCarePlanCard";
 
 const { Option } = Select;
@@ -176,7 +176,7 @@ const BuildCarePlan = () => {
           </Select.Option>
         ))}
       </Select>
-      <TextEditor data={selectedTemp} mode="pdf" />
+      <TemplateEditor data={selectedTemp} mode="pdf" />
     </>
   );
 };

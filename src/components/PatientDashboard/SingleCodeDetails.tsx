@@ -1,5 +1,5 @@
 import { InputNumber } from 'antd';
-import React, { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { getACode } from '../../api';
 import { AppContext } from '../../states/app.context';
 
@@ -17,7 +17,7 @@ const SingleCodeDetails = ({ data }: any) => {
       <tr>
         <td>{data.code}</td>
         <td>
-          <InputNumber defaultValue={data.visits} min={0} />
+          <InputNumber defaultValue={data.visits.length} min={0} />
         </td>
         <td>{codeDetails?.amount?.[feeSchedule] || codeDetails?.amount?.[defaultFS._id]}</td>
       </tr>
