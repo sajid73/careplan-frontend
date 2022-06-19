@@ -6,7 +6,7 @@ import { replaceData } from '../../hooks/templateHooks';
 import { AppContext } from "../../states/app.context";
 
 const TemplateEditor = ({ data, mode }) => {
-    const { gettingTemplateBuilderList, user } = useContext(AppContext);
+    const { gettingTemplateBuilderList, user, cost, clientPlan } = useContext(AppContext);
     const [tiny, setTiny] = useState();
     const [name, setName] = useState();
 
@@ -66,7 +66,7 @@ const TemplateEditor = ({ data, mode }) => {
     useEffect(() => {
         if (data) {
             if (mode === "pdf") {
-                data.data = replaceData(data.data, user);
+                data.data = replaceData(data.data, user, cost, clientPlan);
             }
             setTiny(data.data);
         }

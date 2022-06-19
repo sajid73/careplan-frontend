@@ -1,8 +1,8 @@
-export const replaceData = (text: any, user: any) => {
-    console.log(user)
-    text = text.replaceAll("{totalvisit}", 37);
-    text = text.replaceAll("{totalamount}", 45.00);
-    text = text.replaceAll("{totalamount}", 45.00);
+export const replaceData = (text: any, user: any, cost: any, clientPlan: any) => {
+    console.log(clientPlan)
+    text = text.replaceAll("{totalvisit}", clientPlan.carePlan.visits);
+    text = text.replaceAll("{totalCost}", cost.totalCost);
     text = text.replaceAll("{memberName}", user.firstName + ' ' + user.lastName);
+    text = text.replaceAll("{monthlyCost}", cost.monthlyCost);
     return text;
 }
