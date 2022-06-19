@@ -20,7 +20,7 @@ export const NewCarePlanTemplate = ({ load }: any) => {
       twoperweek: 0,
       oneperweek: 0,
       everyperweek: 0,
-    },
+    }
   });
   const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"]
   const [visits, setVisits] = useState(0);
