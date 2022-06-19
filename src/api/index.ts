@@ -429,7 +429,7 @@ export const createCarePlan = async (info: any) => {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.post(`${base}/careplan/template`, info, {
+    const res = await axios.post(`${base}/careplan`, info, {
       headers,
     });
     return res;

@@ -11,11 +11,6 @@ const TemplateEditor = ({ data, mode }) => {
     const [name, setName] = useState();
 
     const editorRef = useRef(null);
-    // const log = () => {
-    //     if (editorRef.current) {
-    //         console.log(editorRef.current.getContent());
-    //     }
-    // };
     const handleChange = (e) => {
         setName(e.target.value);
     };
@@ -66,11 +61,18 @@ const TemplateEditor = ({ data, mode }) => {
     useEffect(() => {
         if (data) {
             if (mode === "pdf") {
-                data.data = replaceData(data.data, user, cost, clientPlan);
+                if (clientPlan.carePlan !== undefined) {
+                    data.data = replaceData(data.data, user, cost, clientPlan);
+                } else {
+                    notification['warn']({
+                        message: "Not enough data!",
+                        description: "Select all possible data to get template"
+                    })
+                }
             }
             setTiny(data.data);
         }
-    }, [data]);
+    }, [data, clientPlan]);
     return (
         <>
             <div style={{ margin: "0rem 1.5rem", textAlign: "center" }}>

@@ -1,6 +1,6 @@
-import { Button, Form, InputNumber, Select } from "antd";
+import { Button, Form, InputNumber, notification, Select } from "antd";
 import { useContext, useEffect, useState } from "react";
-import { getCarePlanBySOC, getScheduleByCaseType, getTemplateById, getTemplateList } from "../../api";
+import { createCarePlan, getCarePlanBySOC, getScheduleByCaseType, getTemplateById, getTemplateList, updateUser } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { Itemplate } from "../../types";
 import TemplateEditor from "../Common/TemplateEditor";
@@ -11,7 +11,7 @@ const { Option } = Select;
 const pod = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
-  const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan } =
+  const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan, user } =
     useContext(AppContext);
   const [fsList, setFsList] = useState([]);
   const [carePlanList, setCarePlanList] = useState([]);
@@ -19,7 +19,7 @@ const BuildCarePlan = () => {
   const [selectedTemp, setSelectedTemp] = useState();
 
   const handleCPchange = async (e: any) => {
-    setClientPlan( {caseType: e });
+    setClientPlan({ caseType: e });
     const res = await getScheduleByCaseType({ caseType: e });
     setFsList(res?.data.schedule);
   };
@@ -56,10 +56,34 @@ const BuildCarePlan = () => {
 
   const submitCarePlan = async () => {
     console.log({
+      user: user._id,
       ...clientPlan,
       cost,
     });
-    console.log("Submit clicked!");
+    const response = await createCarePlan({
+      user: user._id,
+      ...clientPlan,
+      cost,
+    });
+    if (response.status === 201) {
+      if (user.currentCarePlan) {
+        const current = user.currentCarePlan;
+        if (!user.previousCarePlans) {
+          user.previousCarePlans = [];
+        }
+        user.previousCarePlans.push(current);
+        user.currentCarePlan = response.data._id;
+      } else {
+        user.currentCarePlan = response.data._id;
+      }
+      const res = await updateUser(user);
+      if(res){
+        notification['success']({
+          message: "Success!",
+          description: "Care plan added!"
+        })
+      }
+    }
   };
 
   const gettingTemplateList = async () => {
