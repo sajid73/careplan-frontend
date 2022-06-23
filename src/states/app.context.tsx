@@ -128,7 +128,7 @@ export const AppContextProvider = ({ children }: any) => {
   };
   useEffect(() => {
      handleCost();
-  }, [clientPlan]);
+  }, [clientPlan, selectedCode]);
 
   useEffect(() => {
     const refresh = localStorage.getItem("refresh");

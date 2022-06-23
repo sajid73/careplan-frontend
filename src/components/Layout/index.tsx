@@ -52,6 +52,7 @@ const Index = () => {
     setUser({});
     localStorage.clear();
     navigate("/");
+    window.location.reload();
   };
   if (loading) return <LoadingScreen />;
   return (
@@ -100,7 +101,7 @@ const Index = () => {
                 <Link to="/insurance">Insurance</Link>
               </Menu.Item>
               <Menu.Item key="2">
-                <Link to="/care-plan">Care Plan</Link>
+                <Link to="/care-plan">Create Care Plan</Link>
               </Menu.Item>
               <Menu.Item key="3">
                 <Link to="/previous-care-plans">Previous Care</Link>

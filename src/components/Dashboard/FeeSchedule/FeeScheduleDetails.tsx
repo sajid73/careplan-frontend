@@ -1,9 +1,11 @@
+import { ExclamationCircleOutlined } from '@ant-design/icons';
 import { Button, Checkbox, Form, Input, InputNumber, message, Modal, notification, Select } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
+import { MdDeleteForever } from "react-icons/md";
 import {
-  createNewCode, setDefaultFeeSchedule,
+  createNewCode, deleteCode, setDefaultFeeSchedule,
   updateBulkCodes,
   updateCode,
   updateFeeSchedule
@@ -12,6 +14,7 @@ import { AppContext } from "../../../states/app.context";
 import { codeStruct } from "../../../types";
 import styles from "./FeeSchedule.module.scss";
 
+const { confirm } = Modal;
 const { Option } = Select;
 
 const FeeScheduleDetails = ({ item, fslist }: any) => {
@@ -86,8 +89,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
       }, id)
     }
     if (res?.status === 200) {
-      message.success("Updated!");
-      fslist();
+      // message.success("Updated!");
     } else {
       message.error("Something went wrong!");
     }
@@ -138,15 +140,44 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
       message.error("Something went wrong!");
     }
   };
+
+  const deleteACode = async (id: string) => {
+    const res = await deleteCode(id);
+    if (res?.status === 200) {
+      message.success("code deleted");
+      gettingCodeList();
+    } else {
+      message.error("Something went wrong!");
+    }
+  }
+
+  const showDeleteConfirm = async (code: any) => {
+    confirm({
+      title: `Are you sure delete code ${code.code}?`,
+      icon: <ExclamationCircleOutlined />,
+      content: 'Some descriptions',
+      okText: 'Yes',
+      okType: 'danger',
+      cancelText: 'No',
+      onOk() {
+        deleteACode(code._id);
+      },
+      onCancel() {
+        console.log('Cancel');
+      },
+    });
+  };
+
   const handleAddSchedule = async () => {
     setLoading(true);
     const addResponse = await updateFeeSchedule(updateSchedule);
-    // console.log(addResponse);
-    if (addResponse) {
+    console.log(addResponse);
+    if (addResponse?.status === 200) {
       setLoading(false);
       // setUpdateSchedule({});
       setScheduleModal(false);
       message.success("Fee schedule updated");
+      fslist();
       return;
     }
     setLoading(false);
@@ -173,7 +204,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         confirmLoading={loading}
         onCancel={() => setScheduleModal(false)}
         width={800}
-        style={{top: '2rem', bottom: '1rem'}}
+        style={{ top: '2rem', bottom: '1rem' }}
         footer={[
           <Button key="defaultFS" type="ghost" onClick={handleSetDefault}>
             Set as default
@@ -276,6 +307,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
               <th>Amount</th>
               <th>Sales Tax</th>
               <th>Disallow</th>
+              <th>Delete</th>
             </tr>
           </thead>
           <tbody className={styles.fee_schedule_codelist}>
@@ -315,6 +347,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
                     defaultChecked={code.disallow?.[item._id] || false}
                   ></Checkbox>
                 </td>
+                <td><Button danger onClick={() => showDeleteConfirm(code)}><MdDeleteForever /></Button></td>
               </tr>
             ))}
           </tbody>

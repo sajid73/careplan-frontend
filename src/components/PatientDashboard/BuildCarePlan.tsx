@@ -11,7 +11,7 @@ const { Option } = Select;
 const pod = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
-  const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan, user } =
+  const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan, user, setVisit } =
     useContext(AppContext);
   const [fsList, setFsList] = useState([]);
   const [carePlanList, setCarePlanList] = useState([]);
@@ -45,6 +45,7 @@ const BuildCarePlan = () => {
       ...p,
       carePlan: { Adjustments, AddOns, Exams, months, Therapies, XRays, frequency, visits },
     }));
+    setVisit(visits);
     setSelectedCode({
       Adjustments,
       AddOns,
@@ -104,6 +105,7 @@ const BuildCarePlan = () => {
 
   return (
     <>
+    <h1>Create Care Plan</h1>
       <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap" }}>
         <div>
           <Form.Item name="Case Type" label="Case Type" rules={[{ required: true }]}>

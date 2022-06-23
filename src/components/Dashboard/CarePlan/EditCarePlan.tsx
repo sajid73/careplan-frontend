@@ -1,7 +1,9 @@
-import { Button, Col, Input, Modal, notification, Row, Select } from "antd";
+import { ExclamationCircleOutlined } from '@ant-design/icons';
+import { Button, Col, Input, message, Modal, notification, Row, Select } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { FaWrench } from "react-icons/fa";
 import {
+  deleteCarePlanType,
   getTemplateList,
   updateCarePlanType
 } from "../../../api";
@@ -10,8 +12,9 @@ import { Itemplate } from "../../../types";
 import CodeCategory from "./CodeCategory";
 
 const { Option } = Select;
+const { confirm } = Modal;
 
-export const EditCarePlan = ({ item }: { item: any }) => {
+export const EditCarePlan = ({ item, load }: any) => {
   const { selectedCode, setSelectedCode, setVisit } = useContext(AppContext);
   const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"];
   const [builderInfo, setBuilderInfo] = useState<any>({
@@ -86,6 +89,34 @@ export const EditCarePlan = ({ item }: { item: any }) => {
   const handleCancel = () => {
     setOpenModal(false);
   };
+
+  const handleDelete = async (id: string) => {
+    const res = await deleteCarePlanType(id);
+    if (res?.status === 200) {
+      message.success("Care plan deleted");
+      load();
+    } else {
+      message.error("Something went wrong!");
+    }
+  }
+
+  const showDeleteConfirm = async () => {
+    confirm({
+      title: `Are you sure delete care plan ${item.planName}?`,
+      icon: <ExclamationCircleOutlined />,
+      content: 'Some descriptions',
+      okText: 'Yes',
+      okType: 'danger',
+      cancelText: 'No',
+      onOk() {
+        handleDelete(item._id);
+      },
+      onCancel() {
+        console.log('Cancel');
+      },
+    });
+  };
+
   const editCarePlanType = () => {
     setSelectedCode({
       Adjustments: { ...item.Adjustments },
@@ -133,6 +164,7 @@ export const EditCarePlan = ({ item }: { item: any }) => {
           >
             Update Care Plan
           </Button>,
+          <Button onClick={showDeleteConfirm} style={{ display: 'flex', justifyContent: 'flex-start' }} key="delete" type="primary" danger>Delete</Button>
         ]}
       >
         <div className="care_plan_builder">

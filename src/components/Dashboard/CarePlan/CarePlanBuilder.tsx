@@ -9,7 +9,7 @@ import CodeCategory from "./CodeCategory";
 const { Option } = Select;
 
 export const NewCarePlanTemplate = ({ load }: any) => {
-  const { selectedCode, setVisit } = useContext(AppContext);
+  const { selectedCode, setSelectedCode, setVisit } = useContext(AppContext);
   const [builderInfo, setBuilderInfo] = useState({
     visits: 0,
     months: 0,
@@ -98,6 +98,13 @@ export const NewCarePlanTemplate = ({ load }: any) => {
     setOpenModal(false);
   };
   const loadingFunction = async () => {
+    setSelectedCode({
+      Adjustments: {},
+      Exams: {},
+      XRays: {},
+      Therapies: {},
+      AddOns: {},
+    })
     const temp = await getTemplateList();
     if (temp) {
       setTemplate(temp);

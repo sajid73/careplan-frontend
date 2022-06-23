@@ -1,5 +1,4 @@
 import { Card } from 'antd';
-import React from 'react';
 import SingleCodeDetails from './SingleCodeDetails';
 
 const BuildCarePlanCard = ({ data, title }: any) => {
@@ -18,8 +17,8 @@ const BuildCarePlanCard = ({ data, title }: any) => {
                 </thead>
                 <tbody>
                     {
-                        Object.values(data).map((el: any) => (
-                            <SingleCodeDetails key={el._id} data={el} />
+                        Object.values(data).map((code: any) => (
+                            <SingleCodeDetails key={code._id} data={code} title={title} />
                         ))
                     }
                 </tbody>

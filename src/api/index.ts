@@ -317,8 +317,7 @@ export const updateFeeSchedule = async (schedule: any) => {
     const res = await axios.patch(`${base}/fee-schedule/${sID}`, schedule, {
       headers,
     });
-    console.log(res);
-    return res.data.schedule;
+    return res;
   } catch ({ message }) {
     console.log(message);
   }
@@ -492,6 +491,18 @@ export const updateCarePlanType = async (info: any, id: string) => {
   }
 };
 
+export const deleteCarePlanType = async (id: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/careplan/type/${id}`, { headers });
+    return res;
+  } catch (error) {
+    return error;
+  }
+};
+
 export const getCarePlanBySOC = async (query: any) => {
   try {
     const headers = {
@@ -660,3 +671,16 @@ export const queryCode = async (query: any) => {
     return error;
   }
 }
+
+export const deleteCode = async (cid: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/code/${cid}`, { headers });
+    return res;
+  } catch (error) {
+    return error;
+    console.log(error);
+  }
+};
