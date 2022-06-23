@@ -88,6 +88,7 @@ export const EditCarePlan = ({ item, load }: any) => {
   };
   const handleCancel = () => {
     setOpenModal(false);
+    window.location.reload();
   };
 
   const handleDelete = async (id: string) => {
@@ -153,18 +154,20 @@ export const EditCarePlan = ({ item, load }: any) => {
         onCancel={() => setOpenModal(false)}
         width={1200}
         footer={[
-          <Button key="back" onClick={handleCancel}>
-            Cancel
-          </Button>,
-          <Button
-            key="submit"
-            type="primary"
-            loading={loading}
-            onClick={handleUpdatePlan}
-          >
-            Update Care Plan
-          </Button>,
-          <Button onClick={showDeleteConfirm} style={{ display: 'flex', justifyContent: 'flex-start' }} key="delete" type="primary" danger>Delete</Button>
+          <div key="buttons" style={{display: 'grid', gridTemplateColumns: '1fr auto auto', gridGap: '1rem'}}>
+            <Button onClick={showDeleteConfirm} style={{width: '100px'}} key="delete" type="primary" danger>Delete</Button>
+            <Button key="back" onClick={handleCancel}>
+              Cancel
+            </Button>
+            <Button
+              key="submit"
+              type="primary"
+              loading={loading}
+              onClick={handleUpdatePlan}
+            >
+              Update Care Plan
+            </Button>
+          </div>
         ]}
       >
         <div className="care_plan_builder">

@@ -112,6 +112,7 @@ export const NewCarePlanTemplate = ({ load }: any) => {
   }
   useEffect(() => {
     loadingFunction();
+    console.log(selectedCode);
   }, [])
 
   return (
