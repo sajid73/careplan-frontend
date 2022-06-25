@@ -22,8 +22,7 @@ export const NewCarePlanTemplate = ({ load }: any) => {
       everyperweek: 0,
     }
   });
-  const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"]
-  const [visits, setVisits] = useState(0);
+  const categories = ["Adjustments", "Exams", "X-rays", "Therapies", "Add Ons"];
   const [openModal, setOpenModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [soc, setSoc] = useState("Initial Intensive Care");
@@ -90,7 +89,6 @@ export const NewCarePlanTemplate = ({ load }: any) => {
     const updatedInfo = { ...builderInfo, frequency: updateFrequency };
     updatedInfo.visits = totalVisits;
     updatedInfo.months = Math.ceil(totalWeeks / 4);
-    setVisits(totalVisits);
     setVisit(totalVisits);
     setBuilderInfo(updatedInfo);
   };
@@ -98,6 +96,12 @@ export const NewCarePlanTemplate = ({ load }: any) => {
     setOpenModal(false);
   };
   const loadingFunction = async () => {
+    const temp = await getTemplateList();
+    if (temp) {
+      setTemplate(temp);
+    }
+  }
+  useEffect(() => {
     setSelectedCode({
       Adjustments: {},
       Exams: {},
@@ -105,12 +109,6 @@ export const NewCarePlanTemplate = ({ load }: any) => {
       Therapies: {},
       AddOns: {},
     })
-    const temp = await getTemplateList();
-    if (temp) {
-      setTemplate(temp);
-    }
-  }
-  useEffect(() => {
     loadingFunction();
     console.log(selectedCode);
   }, [])
@@ -186,7 +184,7 @@ export const NewCarePlanTemplate = ({ load }: any) => {
                       type="number"
                       className="inputNumber"
                       name="visits"
-                      value={visits}
+                      value={builderInfo.visits}
                       min={0}
                       readOnly
                     // onChange={handleChange}
