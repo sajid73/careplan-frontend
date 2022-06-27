@@ -1,17 +1,39 @@
-import React from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Input } from "antd";
+import { useContext, useEffect, useState } from "react";
+import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
+import { findPatient } from "../../api";
+import { AppContext } from "../../states/app.context";
 import styles from "./PatientDashboard.module.scss";
 
 const PatientDashboard = () => {
+  const { user, setUser, loading } = useContext(AppContext);
+  const [patient, setPatient] = useState<any>({})
+  const navigate = useNavigate();
+  const { pid } = useParams();
+
+  const loadPatient = async () => {
+    const res = await findPatient(pid);
+    if(res.status === 200){
+      setPatient(res.data.patient);
+    }
+  }
+  useEffect(() => {
+    loadPatient();
+    console.log(pid);
+    if (loading) return;
+    if (user?.email === undefined) {
+      navigate("/login");
+    }
+  }, []);
   return (
     <div className={styles.patientDashboard}>
       <div>
         <label>
-          Patient Name
-          <input type="text" name="patientName" id="patientName" />
+          Patient Name: 
+          <Input value={`${patient?.firstName} ${patient?.lastName}`} style={{width: "200px"}} />
         </label>
         <label className={styles.patientdob}>
-          DOB <input type="text" name="dob" id="dob" />
+          DOB <input type="date" id="dob" name="dob" defaultValue={patient?.dob?.slice(0,10)} disabled />
         </label>
       </div>
       <ul className={styles.patientDashTab}>

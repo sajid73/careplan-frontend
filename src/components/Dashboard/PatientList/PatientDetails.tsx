@@ -1,6 +1,7 @@
 import { Button, Col, Modal, Row } from "antd";
-import React, { useState } from "react";
+import { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 const PatientDetails = ({ patient }: any) => {
   const [detailsModal, setDetailsModal] = useState(false);
@@ -8,13 +9,12 @@ const PatientDetails = ({ patient }: any) => {
     <>
       <tr>
         <td>
-          <div>
+          <Link to={`/patient/${patient._id}`}>
             <FaPlusCircle
               style={{ cursor: "pointer" }}
-              onClick={() => setDetailsModal(true)}
             />{" "}
             {patient.firstName} {patient.lastName}
-          </div>
+          </Link>
         </td>
         <td>{patient.currentCarePlan?.planName || "No Care Plan"}</td>
         <td>{patient.cash || "Not Defined"}</td>

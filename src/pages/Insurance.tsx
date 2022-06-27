@@ -1,5 +1,5 @@
 import { Col, Row } from "antd";
-import React, { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { addPrimaryInsurance, addSecondaryInsurance } from "../api";
 import NewInsurance from "../components/PatientDashboard/NewInsurance";
@@ -10,10 +10,10 @@ export const Insurance = () => {
   const { user } = useContext(AppContext);
   const navigate = useNavigate();
 
-  useEffect(() => {
-    if (!user.email) navigate("/login");
-    if (user?.role !== "patient") navigate("/");
-  }, [user]);
+  // useEffect(() => {
+  //   if (!user.email) navigate("/login");
+  //   if (user?.role !== "patient") navigate("/");
+  // }, [user]);
   if (user.primaryInsurance?.company) {
     return (
       <Row gutter={16}>

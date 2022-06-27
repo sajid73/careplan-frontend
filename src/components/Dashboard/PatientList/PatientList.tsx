@@ -191,13 +191,6 @@ const PatientList = () => {
           />
           <Input
             onChange={handleChange}
-            value={newPatient.password}
-            name="password"
-            type="password"
-            placeholder="Password"
-          />
-          <Input
-            onChange={handleChange}
             value={newPatient.phone}
             name="phone"
             type="phone"

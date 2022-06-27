@@ -4,6 +4,7 @@ import TemplateEditor from "./components/Common/TemplateEditor";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
 import { CurrentCarePlan } from "./components/PatientDashboard/CurrentCarePlan";
+import PatientDashboard from "./components/PatientDashboard/PatientDashboard";
 import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
 import { CarePlanTemplate } from "./pages/CarePlanTemplate";
 import Dashboard from "./pages/Dashboard";
@@ -35,6 +36,9 @@ function App() {
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
         <Route path="template-builder" element={<TemplateBuilder />} />
         <Route path="template" element={<TemplateEditor data={""} mode="" />} />
+      </Route>
+      <Route path="patient/:pid" element={<PatientDashboard />}>
+        <Route index element={<Insurance />} />
       </Route>
       <Route path="/register" element={<Register />} />
       <Route path="*" element={<NotFound />} />

@@ -137,7 +137,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
       message.success("code added");
       setAddCode(false);
     } else {
-      message.error("Something went wrong!");
+      message.error(createdCode.response.data.message);
     }
   };
 
@@ -272,6 +272,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
               <Select size="middle" placeholder="Category">
                 <Option value={"Adjustments"}>Adjustments</Option>
                 <Option value={"Exams"}>Exams</Option>
+                <Option value={"Exams22"}>Exams2</Option>
                 <Option value={"X-rays"}>X-rays</Option>
                 <Option value={"Therapies"}>Therapies</Option>
                 <Option value={"Add Ons"}>Add Ons</Option>

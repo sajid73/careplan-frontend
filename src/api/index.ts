@@ -113,6 +113,18 @@ export const addPatient = async (member: IUser) => {
   }
 };
 
+export const findPatient = async (id: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/patients/${id}`, { headers });
+    return res;
+  } catch (error) {
+    return error;
+  }
+}
+
 export const addPrimaryInsurance = async (
   primaryInsurance: IInsurance,
   pid: string
