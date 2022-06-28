@@ -1,29 +1,21 @@
 import { Input } from "antd";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect } from "react";
 import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
-import { findPatient } from "../../api";
 import { AppContext } from "../../states/app.context";
 import styles from "./PatientDashboard.module.scss";
 
 const PatientDashboard = () => {
-  const { user, setUser, loading } = useContext(AppContext);
-  const [patient, setPatient] = useState<any>({})
+  const { user, loading, getPatient, patient } = useContext(AppContext);
   const navigate = useNavigate();
   const { pid } = useParams();
 
-  const loadPatient = async () => {
-    const res = await findPatient(pid);
-    if(res.status === 200){
-      setPatient(res.data.patient);
-    }
-  }
   useEffect(() => {
-    loadPatient();
-    console.log(pid);
+    getPatient(pid);
     if (loading) return;
     if (user?.email === undefined) {
       navigate("/login");
     }
+    console.log(patient);
   }, []);
   return (
     <div className={styles.patientDashboard}>
@@ -38,13 +30,13 @@ const PatientDashboard = () => {
       </div>
       <ul className={styles.patientDashTab}>
         <li>
-          <Link to="/patient">Insurance</Link>
+          <Link to="">Insurance</Link>
         </li>
         <li>
-          <Link to="/patient/create-careplan">Create Care Plan</Link>
+          <Link to="create-careplan">Create Care Plan</Link>
         </li>
         <li>
-          <Link to="/patient/previous-care-plans">Previous Care Plan</Link>
+          <Link to="previous-care-plans">Previous Care Plan</Link>
         </li>
       </ul>
       <div className={styles.patientOutlet}>

@@ -3,6 +3,7 @@ import "./App.scss";
 import TemplateEditor from "./components/Common/TemplateEditor";
 import UserSettings from "./components/Dashboard/UserSettings/UserSettings";
 import Layout from "./components/Layout/index";
+import BuildCarePlan from "./components/PatientDashboard/BuildCarePlan";
 import { CurrentCarePlan } from "./components/PatientDashboard/CurrentCarePlan";
 import PatientDashboard from "./components/PatientDashboard/PatientDashboard";
 import PreviousCarePlan from "./components/PatientDashboard/PreviousCarePlan";
@@ -33,12 +34,15 @@ function App() {
         <Route path="user-settings" element={<UserSettings />} />
         <Route path="insurance" element={<Insurance />} />
         <Route path="care-plan" element={<CurrentCarePlan />} />
-        <Route path="previous-care-plans" element={<PreviousCarePlan />} />
+        {/* <Route path="previous-care-plans" element={<PreviousCarePlan />} /> */}
         <Route path="template-builder" element={<TemplateBuilder />} />
         <Route path="template" element={<TemplateEditor data={""} mode="" />} />
       </Route>
       <Route path="patient/:pid" element={<PatientDashboard />}>
         <Route index element={<Insurance />} />
+        <Route path="insurance" element={<Insurance />} />
+        <Route path="create-careplan" element={<BuildCarePlan />} />
+        <Route path="previous-care-plans" element={<PreviousCarePlan />} />
       </Route>
       <Route path="/register" element={<Register />} />
       <Route path="*" element={<NotFound />} />

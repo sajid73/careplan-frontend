@@ -134,13 +134,13 @@ export const addPrimaryInsurance = async (
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.patch(
+    const res = await axios.post(
       `${base}/patients/primaryinsurance/${pid}`,
-      { primaryInsurance },
+      { primary: primaryInsurance },
       { headers }
     );
     console.log(res);
-    return res.data;
+    return res;
   } catch ({ message }) {
     console.log(message);
   }
@@ -155,17 +155,32 @@ export const addSecondaryInsurance = async (
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.patch(
+    const res = await axios.post(
       `${base}/patients/secondaryinsurance/${pid}`,
-      { secondaryInsurance },
+      { secondary: secondaryInsurance },
       { headers }
     );
     console.log(res);
-    return res.data;
+    return res;
   } catch ({ message }) {
     console.log(message);
   }
 };
+
+export const findInsurance = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/patients/insurance/${id}`, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+}
 
 export const logoutUserApi = async () => {
   try {

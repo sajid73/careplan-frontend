@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from "react";
-import { getCodeList, getDefaultFeeSchedule, getTemplateList, refreshUser } from "../api";
+import { findPatient, getCodeList, getDefaultFeeSchedule, getTemplateList, refreshUser } from "../api";
 import { AddonsData, codeStruct, ExamData, ISchedule, Itemplate, ScheduleData, TherapyData, XrayData } from "../types";
 import { calculateCost, latestCalculations } from "../utils/calculatePay";
 import { caseType, demoInsurance } from "./demoDb";
@@ -8,6 +8,7 @@ export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
   const [visit, setVisit] = useState(0);
   const [user, setUser] = useState<any>({});
+  const [patient, setPatient] = useState<any>();
   const [loading, setLoading] = useState(true);
   const [cost, setCost] = useState<any>({});
   const [feeSchedule, setFeeSchedule] = useState("");
@@ -59,6 +60,11 @@ export const AppContextProvider = ({ children }: any) => {
     setCodeList(resArray);
     setDefaultFS(defaultRes?.data?.schedule);
   };
+  const getPatient = async (id: string) => {
+    const res = await findPatient(id);
+    setPatient(res.data.patient);
+    return res.data.patient;
+  }
   const context = {
     user,
     setUser,
@@ -90,7 +96,9 @@ export const AppContextProvider = ({ children }: any) => {
     setCodeList,
     gettingCodeList,
     visit,
-    setVisit
+    setVisit,
+    getPatient,
+    patient
   };
 
   const getUser = async (refresh: string) => {

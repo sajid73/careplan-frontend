@@ -1,10 +1,11 @@
 import { Button, Input, message } from "antd";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { AppContext } from "../../states/app.context";
 import { IInsurance } from "../../types";
 
 const NewInsurance = ({ addInsurance }: any) => {
-  const { user } = useContext(AppContext);
+  const { getPatient, patient } = useContext(AppContext);
   const [loading, setLoading] = useState(false);
   const [edited, setEdited] = useState<IInsurance>({
     x_ray_coverage: "no",
@@ -14,6 +15,7 @@ const NewInsurance = ({ addInsurance }: any) => {
     },
     start_meeting_deductable: "yes",
   } as IInsurance);
+  const { pid } = useParams();
   const handleChange = (e: any) => {
     const updated = { ...edited, [e.target.name]: e.target.value };
     setEdited(updated);
@@ -42,17 +44,20 @@ const NewInsurance = ({ addInsurance }: any) => {
   const updateInsurance = async (e: any) => {
     e.preventDefault();
     console.log(edited);
-    console.log("updating insurance..");
     setLoading(true);
-    const res = await addInsurance(edited, user._id);
+    const res = await addInsurance(edited, patient._id);
+    console.log(res);
     setLoading(false);
-    if (res.patient) {
+    if (res.status === 201) {
       message.success("Insurance added");
     } else {
       message.error("Something went wrong!");
     }
-    console.log(res);
   };
+  useEffect(() => {
+    getPatient(pid);
+  }, [])
+  
   return (
     <form onSubmit={updateInsurance}>
       <table>

@@ -1,16 +1,29 @@
-import React, { useContext, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useContext, useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { findPatient } from "../../api";
 import { AppContext } from "../../states/app.context";
 import PreviousCareItem from "./PreviousCareItem";
 
 const PreviousCarePlan = () => {
-  const { user } = useContext(AppContext);
+  const { user, loading } = useContext(AppContext);
+  const [patient, setPatient] = useState<any>({})
   const navigate = useNavigate();
+  const { pid } = useParams();
 
+  const loadPatient = async () => {
+    const res = await findPatient(pid);
+    if(res.status === 200){
+      setPatient(res.data.patient);
+    }
+  }
   useEffect(() => {
-    if (!user.email) navigate("/login");
-    if (user?.role !== "patient") navigate("/");
-  }, [user]);
+    loadPatient();
+    console.log(pid);
+    if (loading) return;
+    if (user?.email === undefined) {
+      navigate("/login");
+    }
+  }, []);
   return (
     <div>
       <h1 style={{ textAlign: "center" }}>Previous Care Plans</h1>

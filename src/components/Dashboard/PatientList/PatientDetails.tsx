@@ -1,10 +1,7 @@
-import { Button, Col, Modal, Row } from "antd";
-import { useState } from "react";
 import { FaPlusCircle } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const PatientDetails = ({ patient }: any) => {
-  const [detailsModal, setDetailsModal] = useState(false);
   return (
     <>
       <tr>
@@ -20,7 +17,7 @@ const PatientDetails = ({ patient }: any) => {
         <td>{patient.cash || "Not Defined"}</td>
         <td>{patient.schedule?.name || "Not selected"}</td>
       </tr>
-      <Modal
+      {/* <Modal
         title="Patient Details"
         visible={detailsModal}
         onCancel={() => setDetailsModal(false)}
@@ -80,7 +77,7 @@ const PatientDetails = ({ patient }: any) => {
             {patient.cash}
           </Col>
         </Row>
-      </Modal>
+      </Modal> */}
     </>
   );
 };

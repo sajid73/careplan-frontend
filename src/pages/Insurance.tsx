@@ -1,33 +1,29 @@
 import { Col, Row } from "antd";
 import { useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { addPrimaryInsurance, addSecondaryInsurance } from "../api";
 import NewInsurance from "../components/PatientDashboard/NewInsurance";
 import { PrimaryInsurance } from "../components/PatientDashboard/PrimaryInsurance";
 import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
-  const { user } = useContext(AppContext);
-  const navigate = useNavigate();
+  const { user, getPatient, patient } = useContext(AppContext);
+  const { pid } = useParams();
 
-  // useEffect(() => {
-  //   if (!user.email) navigate("/login");
-  //   if (user?.role !== "patient") navigate("/");
-  // }, [user]);
-  if (user.primaryInsurance?.company) {
+  if (patient?.primaryInsurance) {
     return (
       <Row gutter={16}>
         <Col xs={24} sm={24} md={24} lg={12} xl={12}>
           <PrimaryInsurance
             type="Primary Insurance"
-            insurance={user.primaryInsurance}
+            data={patient.primaryInsurance}
           />
         </Col>
-        {user.secondaryInsurance?.company ? (
+        {patient?.secondaryInsurance ? (
           <Col xs={24} sm={24} md={24} lg={12} xl={12}>
             <PrimaryInsurance
               type="Secondary Insurance"
-              insurance={user.secondaryInsurance}
+              insurance={patient.secondaryInsurance}
             />
           </Col>
         ) : (
