@@ -1,25 +1,27 @@
-import React, { useEffect, useState } from "react";
-import { getPreviousCarePlan } from "../../api";
-import { IcarePlans } from "../../types";
+import { useEffect, useState } from "react";
+import { getCarePlanType, getPreviousCarePlan } from "../../api";
 
 const PreviousCareItem = ({ item }: any) => {
-  const [plan, setPlan] = useState<IcarePlans>();
+  const [plan, setPlan] = useState<any>();
+  const [cpt, setCpt] = useState<any>({});
   const gettingData = async () => {
     const response = await getPreviousCarePlan(item);
-    setPlan(response?.data?.data?.plan);
+    const res = await getCarePlanType(response?.data?.plan.carePlanType);
+    setPlan(response?.data?.plan);
+    setCpt(res?.data.data.plan);
   };
   useEffect(() => {
     gettingData();
   }, []);
 
   return (
-    <tr key={item._id}>
+    <tr>
       <td></td>
-      <td>{plan?.carePlan}</td>
+      <td>{cpt?.planName}</td>
       <td>{plan?.stageOfCare}</td>
-      <td>{plan?.adjustments.caseType}</td>
-      <td>{plan?.adjustments?.feeSchedule?.name}</td>
-      <td>{plan?.phaseOfDegeneration}</td>
+      <td>{plan?.caseType}</td>
+      <td>{plan?.feeSchedule?.name}</td>
+      <td>{plan?.phaseOfDegenration}</td>
     </tr>
   );
 };

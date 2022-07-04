@@ -1,6 +1,6 @@
 import { Button, Form, InputNumber, notification, Select } from "antd";
 import { useContext, useEffect, useState } from "react";
-import { createCarePlan, getCarePlanBySOC, getScheduleByCaseType, getTemplateById, getTemplateList, updateUser } from "../../api";
+import { createCarePlan, getCarePlanBySOC, getScheduleByCaseType, getTemplateById, getTemplateList, updatePatient } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { Itemplate } from "../../types";
 import TemplateEditor from "../Common/TemplateEditor";
@@ -11,12 +11,13 @@ const { Option } = Select;
 const pod = ["normal 1", "normal 2", "normal 3", "normal 4"];
 
 const BuildCarePlan = () => {
-  const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan, user, setVisit } =
+  const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan, patient, setVisit } =
     useContext(AppContext);
   const [fsList, setFsList] = useState([]);
   const [carePlanList, setCarePlanList] = useState([]);
   const [template, setTemplate] = useState<Itemplate[]>([]);
   const [selectedTemp, setSelectedTemp] = useState();
+  const [cp, setCp] = useState()
 
   const handleCPchange = async (e: any) => {
     setClientPlan({ caseType: e });
@@ -35,6 +36,7 @@ const BuildCarePlan = () => {
   };
   const handleCarePlan = (e: any) => {
     setCarePlan(e);
+    setCp(e);
     const carePlanTemplate: any = carePlanList.find((el: any) => {
       if (el._id === e) {
         return el;
@@ -57,27 +59,25 @@ const BuildCarePlan = () => {
 
   const submitCarePlan = async () => {
     console.log({
-      user: user._id,
-      ...clientPlan,
+      patient: patient._id,
+      carePlanType: cp,
       cost,
     });
     const response = await createCarePlan({
-      user: user._id,
       ...clientPlan,
+      carePlanType: cp,
       cost,
     });
     if (response.status === 201) {
-      if (user.currentCarePlan) {
-        const current = user.currentCarePlan;
-        if (!user.previousCarePlans) {
-          user.previousCarePlans = [];
-        }
-        user.previousCarePlans.push(current);
-        user.currentCarePlan = response.data._id;
+      if (patient.currentCarePlan) {
+        const current = patient.currentCarePlan;
+        patient.previousCarePlans.push(current);
+        patient.currentCarePlan = response.data.newPlan._id;
       } else {
-        user.currentCarePlan = response.data._id;
+        patient.currentCarePlan = response.data.newPlan._id;
       }
-      const res = await updateUser(user);
+      console.log(patient);
+      const res = await updatePatient(patient._id, patient);
       if(res){
         notification['success']({
           message: "Success!",

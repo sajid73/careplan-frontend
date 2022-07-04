@@ -3,8 +3,8 @@ import {
   IInsurance, IUser
 } from "../types";
 
-// const base = "http://localhost:3305";
-const base = "https://dry-wave-62399.herokuapp.com";
+const base = "http://localhost:3305";
+// const base = "https://dry-wave-62399.herokuapp.com";
 // const base = "https://secret-mesa-25481.herokuapp.com";
 
 
@@ -121,6 +121,21 @@ export const findPatient = async (id: any) => {
     const res = await axios.get(`${base}/patients/${id}`, { headers });
     return res;
   } catch (error) {
+    return error;
+  }
+}
+
+export const updatePatient = async (pid: string, info: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/patients/${pid}`, info, {
+      headers,
+    });
+    return res.status;
+  } catch (error) {
+    console.log(error);
     return error;
   }
 }
@@ -510,6 +525,20 @@ export const updateCarePlanType = async (info: any, id: string) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.patch(`${base}/careplan/type/${id}`, info, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getCarePlanType = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/careplan/type/${id}`, {
       headers,
     });
     return res;

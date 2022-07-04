@@ -1,4 +1,4 @@
-import { Input, notification } from "antd";
+import { Input, InputNumber, notification } from "antd";
 import Title from "antd/lib/typography/Title";
 import { useEffect, useState } from "react";
 import { findInsurance } from "../../api";
@@ -35,7 +35,7 @@ export const PrimaryInsurance = ({ data, type }: any) => {
             </td>
             <td>
               <Input
-              style={{width: "150px"}}
+                style={{ width: "150px" }}
                 type="text"
                 name="company"
                 value={insurance?.company}
@@ -49,7 +49,7 @@ export const PrimaryInsurance = ({ data, type }: any) => {
             </td>
             <td>
               <Input
-              style={{width: "150px"}}
+                style={{ width: "150px" }}
                 type="text"
                 value={new Date(insurance?.effective_date).toDateString()}
                 readOnly
@@ -64,7 +64,7 @@ export const PrimaryInsurance = ({ data, type }: any) => {
             </td>
             <td>
               <Input
-              style={{width: "150px"}}
+                style={{ width: "150px" }}
                 type="text"
                 value={new Date(insurance?.expiration_date).toDateString()}
                 name="expiration_date"
@@ -79,9 +79,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
               </label>
             </td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 name="individual_deductable"
                 defaultValue={insurance?.individual_deductable}
                 id="individualDeductable"
@@ -95,9 +94,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
               </label>
             </td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 defaultValue={insurance?.individual_deductable_Met}
                 name="individual_deductable_Met"
                 id="individualDeductableMet"
@@ -114,9 +112,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
               <label htmlFor="familyDeductable">Family Deductable</label>
             </td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 defaultValue={insurance?.family_deductable}
                 name="family_deductable"
                 id="familyDeductable"
@@ -128,9 +125,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
               <label htmlFor="familyDeductableMet">Family Deductable Met</label>
             </td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 defaultValue={insurance?.family_deductable_Met}
                 name="family_deductable_Met"
                 id="familyDeductableMet"
@@ -167,11 +163,11 @@ export const PrimaryInsurance = ({ data, type }: any) => {
               </select>
               {insurance?.benefitsBase?.type === "Benefit" && (
                 <Input
-                style={{width: "150px"}}
-                  placeholder={new Date(
+                  style={{ width: "150px" }}
+                  value={new Date(
                     insurance?.benefitsBase?.date || new Date()
                   ).toDateString()}
-                  type="date"
+                  
                 />
               )}
             </td>
@@ -179,9 +175,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Number of Visits allowed</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.visits_allowed}
                 name="visits_allowed"
@@ -192,9 +187,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Number of Visits used</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.visits_used}
                 name="visits_used"
@@ -206,9 +200,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Allowed Percentage</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.allowed_percentage}
                 name="allowed_percentage"
@@ -219,9 +212,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Amount Max per visit</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.amount_max_per_visit}
                 name="amount_max_per_visit"
@@ -232,9 +224,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Visit Co Pay</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.visit_co_pay}
                 name="visit_co_pay"
@@ -245,9 +236,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.exam_co_pay}
                 name="exam_co_pay"
@@ -258,9 +248,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
           <tr>
             <td>Co - Insurance</td>
             <td>
-              <Input
-              style={{width: "150px"}}
-              type={"number"}
+              <InputNumber
+                style={{ width: "150px" }}
                 min={0}
                 defaultValue={insurance?.co_insurance}
                 name="co_insurance"
@@ -288,12 +277,11 @@ export const PrimaryInsurance = ({ data, type }: any) => {
             <tr>
               <td>X-ray Percent coverage</td>
               <td>
-                <Input
-                style={{width: "150px"}}
+                <InputNumber
+                  style={{ width: "150px" }}
                   min={0}
                   defaultValue={insurance?.x_ray_percent_coverage}
                   readOnly
-                  type="number"
                   name="x_ray_percent_coverage"
                   id="x_ray_percent_coverage"
                 />

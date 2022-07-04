@@ -2,7 +2,7 @@ import { Button, DatePicker, Input, Modal, Skeleton } from "antd";
 import { useEffect, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
-import { getAllPatient, registerUser } from "../../../api";
+import { addPatient, getAllPatient } from "../../../api";
 import { IUser } from "../../../types";
 import { Pagination } from "../../Pagination";
 import PatientDetails from "./PatientDetails";
@@ -28,8 +28,8 @@ const PatientList = () => {
     setNewPatient(updates);
   }
   const validateForm = () => {
-    const { firstName, lastName, email, password } = newPatient;
-    if (firstName && lastName && email && password) {
+    const { firstName, lastName, email } = newPatient;
+    if (firstName && lastName && email) {
       return true;
     }
     return false;
@@ -42,10 +42,11 @@ const PatientList = () => {
     }
     setLoading(true);
 
-    const addResponse = await registerUser(newPatient);
+    const addResponse = await addPatient(newPatient);
     if (addResponse) {
       setVisible(false);
       setLoading(false);
+      getPatients();
       setNewPatient({});
       setPatients([...patients, addResponse]);
       setFilter([...patients, addResponse]);

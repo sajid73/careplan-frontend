@@ -111,10 +111,8 @@ const Index = () => {
           <Menu.Item key="7">
             <Link to="/user-settings">User Settings</Link>
           </Menu.Item>
-          <Menu.Item key={"8"}>
-            <button className="logout" onClick={logoutUser}>
-              Logout
-            </button>
+          <Menu.Item key={"8"} onClick={logoutUser}>
+            Logout
           </Menu.Item>
         </Menu>
       </Sider>

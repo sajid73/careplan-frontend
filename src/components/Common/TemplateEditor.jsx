@@ -102,11 +102,11 @@ const TemplateEditor = ({ data, mode }) => {
                     plugins: [
                         'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
                         'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount', 'a11ychecker', 'advcode', 'casechange',
+                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount',
                     ],
                     toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright alignjustify | ' +
                         'bullist numlist outdent indent | link image | print media fullscreen | ' +
-                        'forecolor backcolor removeformat table a11ycheck export | help',
+                        'forecolor backcolor removeformat table export | help',
                     content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
                 }}
             />
