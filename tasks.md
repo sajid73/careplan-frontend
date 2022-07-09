@@ -1,0 +1,25 @@
+# Task Left
+
+[x] Add team member Form modal
+[x] Add Patient Form modal
+[x] Add fee Schedule Form modal
+[ ] Add Care Plan Modal and api
+[x] Logout api
+[x] Patient Details Modal -
+[x] Fee Schedule Edit Modal -
+[x] Search patient
+[ ] Improve Patient table UI
+[ ] Show care plan Table
+[ ] Add Care plan form modal
+[ ] Clone Care Plan
+[ ] Show Success/failed alert for updating data
+[x] Update data after adding
+[ ] Mobile layout
+[ ] Fix patient list table style
+[ ] Patient add insurance
+[ ] Patient select / add care plan
+[ ] Previous care plan list
+[ ] Get insurance with user data
+[ ] Calculate care plan
+
+[ ] Build Care Plan ui for patient user
