@@ -3,8 +3,8 @@ import {
   IInsurance, IUser
 } from "../types";
 
-const base = "http://localhost:3305";
-// const base = "https://dry-wave-62399.herokuapp.com";
+// const base = "http://localhost:3305";
+const base = "https://dry-wave-62399.herokuapp.com";
 // const base = "https://secret-mesa-25481.herokuapp.com";
 
 
