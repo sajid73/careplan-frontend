@@ -1,8 +1,8 @@
 import { createContext, useEffect, useState } from "react";
 import { findPatient, getCodeList, getDefaultFeeSchedule, getTemplateList, refreshUser } from "../api";
 import { AddonsData, codeStruct, ExamData, ISchedule, Itemplate, ScheduleData, TherapyData, XrayData } from "../types";
-import { calculateCost, latestCalculations } from "../utils/calculatePay";
-import { caseType, demoInsurance } from "./demoDb";
+import { latestCalculations } from "../utils/calculatePay";
+import { caseType } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
@@ -10,7 +10,13 @@ export const AppContextProvider = ({ children }: any) => {
   const [user, setUser] = useState<any>({});
   const [patient, setPatient] = useState<any>();
   const [loading, setLoading] = useState(true);
-  const [cost, setCost] = useState<any>({});
+  const [cost, setCost] = useState<any>({
+    totalCost: 0,
+    insuranceCoverage: 0,
+    userCost: 0,
+    monthlyCost: 0,
+    defaultFeeScheduleCost: 0,
+  });
   const [feeSchedule, setFeeSchedule] = useState("");
   const [defaultFS, setDefaultFS] = useState();
   const [carePlan, setCarePlan] = useState();
@@ -107,17 +113,6 @@ export const AppContextProvider = ({ children }: any) => {
     setLoading(false);
   };
 
-  const updateCost = async (plan: any) => {
-    const userInsurance = await user.primaryInsurance;
-    let { userCost, insuranceCost } = calculateCost(plan, userInsurance || demoInsurance);
-    if (userCost < 0) {
-      userCost = 0;
-    } else if (insuranceCost < 0) {
-      insuranceCost = 0;
-    }
-    setCost({ insuranceCost, userCost });
-  };
-
   const gettingDefaultFS = async () => {
     const res = await getDefaultFeeSchedule();
     setDefaultFS(res?.data?.schedule);
@@ -126,16 +121,16 @@ export const AppContextProvider = ({ children }: any) => {
   useEffect(() => {
     const plan = getCarePlan();
     if (!plan) return;
-    updateCost(plan);
     gettingDefaultFS();
   }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
 
   const handleCost = () => {
     const cost = latestCalculations(codeList, clientPlan, defaultFS);
     setCost(cost);
+    // setClientPlan(p => ({...p, cost}))
   };
   useEffect(() => {
-     handleCost();
+    handleCost();
   }, [clientPlan, selectedCode]);
 
   useEffect(() => {

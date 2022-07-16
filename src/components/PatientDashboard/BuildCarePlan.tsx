@@ -102,7 +102,6 @@ const BuildCarePlan = () => {
   useEffect(() => {
     gettingTemplateList();
   }, [cost]);
-
   return (
     <>
     <h1>Create Care Plan</h1>
@@ -194,6 +193,7 @@ const BuildCarePlan = () => {
         </span>
         <span style={{ margin: "1rem", fontWeight: "600" }}>Insurance Coverage ${cost.insuranceCoverage}</span>
         <span style={{ margin: "1rem", fontWeight: "600" }}>Insurance Out of Pocket ${cost.userCost}</span>
+        <span style={{ margin: "1rem", fontWeight: "600" }}>Default Fee Schedule cost ${cost.defaultFeeScheduleCost}</span>
       </div>
       Select template:{" "}
       <Select placeholder="Select template" style={{ width: 120, margin: "3rem" }} onChange={handleTempChange}>

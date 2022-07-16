@@ -7,8 +7,7 @@ import { PrimaryInsurance } from "../components/PatientDashboard/PrimaryInsuranc
 import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
-  const { user, getPatient, patient } = useContext(AppContext);
-  const { pid } = useParams();
+  const {  patient } = useContext(AppContext);
 
   if (patient?.primaryInsurance) {
     return (

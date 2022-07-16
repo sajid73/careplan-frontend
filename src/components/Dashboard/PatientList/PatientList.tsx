@@ -28,13 +28,16 @@ const PatientList = () => {
     setNewPatient(updates);
   }
   const validateForm = () => {
-    const { firstName, lastName, email, password } = newPatient;
-    if (firstName && lastName && email && password) {
+    console.log(newPatient, 'new ')
+    const { firstName, lastName, email } = newPatient;
+    console.log({ firstName, lastName, email });
+    if (firstName && lastName && email) {
       return true;
     }
     return false;
   };
   const handleAddPatient = async () => {
+
     const isValid = validateForm();
     if (!isValid) {
       alert("Please fill all the information");
