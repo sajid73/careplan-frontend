@@ -102,7 +102,7 @@ const TemplateEditor = ({ data, mode }) => {
                     plugins: [
                         'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
                         'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount', 'a11ychecker', 'advcode', 'casechange',
+                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount',
                     ],
                     toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright alignjustify | ' +
                         'bullist numlist outdent indent | link image | print media fullscreen | ' +

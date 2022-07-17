@@ -1,6 +1,5 @@
 import { Col, Row } from "antd";
 import { useContext } from "react";
-import { useParams } from "react-router-dom";
 import { addPrimaryInsurance, addSecondaryInsurance } from "../api";
 import NewInsurance from "../components/PatientDashboard/NewInsurance";
 import { PrimaryInsurance } from "../components/PatientDashboard/PrimaryInsurance";
@@ -8,6 +7,7 @@ import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
   const {  patient } = useContext(AppContext);
+  console.log(patient);
 
   if (patient?.primaryInsurance) {
     return (
@@ -22,7 +22,7 @@ export const Insurance = () => {
           <Col xs={24} sm={24} md={24} lg={12} xl={12}>
             <PrimaryInsurance
               type="Secondary Insurance"
-              insurance={patient.secondaryInsurance}
+              data={patient?.secondaryInsurance}
             />
           </Col>
         ) : (

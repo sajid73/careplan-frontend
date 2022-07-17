@@ -172,6 +172,7 @@ export const findInsurance = async (id: string) => {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
+    console.log(id);
     const res = await axios.get(`${base}/patients/insurance/${id}`, {
       headers,
     });

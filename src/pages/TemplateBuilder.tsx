@@ -1,8 +1,9 @@
-import { Skeleton } from "antd";
+import { Button, Modal, Skeleton, Table } from "antd";
 import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import TemplateEditor from "../components/Common/TemplateEditor";
 import { NoPermission } from "../components/Dashboard/NoPermission/NoPermission";
+import { columnsData, placeholders } from "../components/Dashboard/TemplateBuilder/PlaceholderData";
 import TemplateDetails from "../components/Dashboard/TemplateBuilder/TemplateDetails";
 import { AppContext } from "../states/app.context";
 
@@ -11,6 +12,7 @@ const TemplateBuilder = () => {
   const navigate = useNavigate();
   const [edit, setEdit] = useState();
   const [mode, setMode] = useState();
+  const [modal, setModal] = useState(false);
 
   useEffect(() => {
     gettingTemplateBuilderList();
@@ -26,7 +28,7 @@ const TemplateBuilder = () => {
               <tr>
                 <td></td>
                 <td></td>
-                <td>Template Name</td>
+                <th>Template Name</th>
               </tr>
             </thead>
             <tbody>
@@ -44,6 +46,10 @@ const TemplateBuilder = () => {
               )}
             </tbody>
           </table>
+          <Button onClick={() => setModal(true)}>Placeholder list</Button>
+          <Modal title="Basic Modal" visible={modal} onOk={() => setModal(false)} onCancel={() => setModal(false)}>
+            <Table columns={columnsData} dataSource={placeholders} pagination={false} />
+          </Modal>
           <TemplateEditor data={edit} mode={mode} />
         </div> : <NoPermission />
       }
