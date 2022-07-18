@@ -144,6 +144,7 @@ export const AppContextProvider = ({ children }: any) => {
     }
     getUser(refresh);
     gettingCodeList();
+    gettingDefaultFS()
   }, []);
 
   return <AppContext.Provider value={context}>{children}</AppContext.Provider>;

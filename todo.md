@@ -12,6 +12,9 @@
   [X] Rename `edit template` button to `Update Template`
   [x] Add `Fee schedule` name in `clientPlan`
   [ ] Add `careplan name` in `clientPlan` then in `placeholder data`
+  [ ] Remove `register` page and options
+  [ ] On Fee Schedule page, `defaulFS` is undefined in first load
+  [ ] Error handling with axios and fix backend response
 
   ### Custom Fields
 

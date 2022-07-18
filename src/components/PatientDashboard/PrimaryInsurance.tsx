@@ -1,4 +1,4 @@
-import { Input, notification } from "antd";
+import { Input, InputNumber, notification } from "antd";
 import Title from "antd/lib/typography/Title";
 import { useEffect, useState } from "react";
 import { findInsurance } from "../../api";
@@ -38,6 +38,13 @@ setLoading(false);
             </td>
             <td>
               <Input style={{ width: "150px" }} type="text" name="company" value={insurance?.company} id="company" />
+              <Input
+                style={{ width: "150px" }}
+                type="text"
+                name="company"
+                value={insurance?.company}
+                id="company"
+              />
             </td>
           </tr>
           <tr>
@@ -74,9 +81,8 @@ setLoading(false);
               <label htmlFor="individualDeductable">Individual Deductable</label>
             </td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 name="individual_deductable"
                 defaultValue={insurance?.individual_deductable}
                 id="individualDeductable"
@@ -88,9 +94,8 @@ setLoading(false);
               <label htmlFor="individualDeductableMet">Individual Deductable Met</label>
             </td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 defaultValue={insurance?.individual_deductable_Met}
                 name="individual_deductable_Met"
                 id="individualDeductableMet"
@@ -103,9 +108,8 @@ setLoading(false);
               <label htmlFor="familyDeductable">Family Deductable</label>
             </td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 defaultValue={insurance?.family_deductable}
                 name="family_deductable"
                 id="familyDeductable"
@@ -117,9 +121,8 @@ setLoading(false);
               <label htmlFor="familyDeductableMet">Family Deductable Met</label>
             </td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 defaultValue={insurance?.family_deductable_Met}
                 name="family_deductable_Met"
                 id="familyDeductableMet"
@@ -148,8 +151,10 @@ setLoading(false);
               {insurance?.benefitsBase?.type === "Benefit" && (
                 <Input
                   style={{ width: "150px" }}
-                  placeholder={new Date(insurance?.benefitsBase?.date || new Date()).toDateString()}
-                  type="date"
+                  value={new Date(
+                    insurance?.benefitsBase?.date || new Date()
+                  ).toDateString()}
+                  
                 />
               )}
             </td>
@@ -157,9 +162,8 @@ setLoading(false);
           <tr>
             <td>Number of Visits allowed</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.visits_allowed}
                 name="visits_allowed"
@@ -170,9 +174,8 @@ setLoading(false);
           <tr>
             <td>Number of Visits used</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.visits_used}
                 name="visits_used"
@@ -184,9 +187,8 @@ setLoading(false);
           <tr>
             <td>Allowed Percentage</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.allowed_percentage}
                 name="allowed_percentage"
@@ -197,9 +199,8 @@ setLoading(false);
           <tr>
             <td>Amount Max per visit</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.amount_max_per_visit}
                 name="amount_max_per_visit"
@@ -210,9 +211,8 @@ setLoading(false);
           <tr>
             <td>Visit Co Pay</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.visit_co_pay}
                 name="visit_co_pay"
@@ -223,9 +223,8 @@ setLoading(false);
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.exam_co_pay}
                 name="exam_co_pay"
@@ -236,9 +235,8 @@ setLoading(false);
           <tr>
             <td>Co - Insurance</td>
             <td>
-              <Input
+              <InputNumber
                 style={{ width: "150px" }}
-                type={"number"}
                 min={0}
                 defaultValue={insurance?.co_insurance}
                 name="co_insurance"
@@ -262,12 +260,11 @@ setLoading(false);
             <tr>
               <td>X-ray Percent coverage</td>
               <td>
-                <Input
+                <InputNumber
                   style={{ width: "150px" }}
                   min={0}
                   defaultValue={insurance?.x_ray_percent_coverage}
                   readOnly
-                  type="number"
                   name="x_ray_percent_coverage"
                   id="x_ray_percent_coverage"
                 />

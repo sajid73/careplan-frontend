@@ -1,6 +1,5 @@
 import { Button, Modal, Skeleton, Table } from "antd";
 import { useContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import TemplateEditor from "../components/Common/TemplateEditor";
 import { NoPermission } from "../components/Dashboard/NoPermission/NoPermission";
 import { columnsData, placeholders } from "../components/Dashboard/TemplateBuilder/PlaceholderData";
@@ -9,7 +8,6 @@ import { AppContext } from "../states/app.context";
 
 const TemplateBuilder = () => {
   const { templateList, gettingTemplateBuilderList, user } = useContext(AppContext);
-  const navigate = useNavigate();
   const [edit, setEdit] = useState();
   const [mode, setMode] = useState();
   const [modal, setModal] = useState(false);

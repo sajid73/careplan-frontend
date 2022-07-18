@@ -125,6 +125,21 @@ export const findPatient = async (id: any) => {
   }
 }
 
+export const updatePatient = async (pid: string, info: any) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.patch(`${base}/patients/${pid}`, info, {
+      headers,
+    });
+    return res.status;
+  } catch (error) {
+    console.log(error);
+    return error;
+  }
+}
+
 export const addPrimaryInsurance = async (
   primaryInsurance: IInsurance,
   pid: string
@@ -511,6 +526,20 @@ export const updateCarePlanType = async (info: any, id: string) => {
       token: localStorage.getItem("token") || "",
     };
     const res = await axios.patch(`${base}/careplan/type/${id}`, info, {
+      headers,
+    });
+    return res;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+export const getCarePlanType = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.get(`${base}/careplan/type/${id}`, {
       headers,
     });
     return res;
