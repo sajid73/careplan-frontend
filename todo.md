@@ -6,8 +6,12 @@
   [ ] Add Placeholder variables helper docs
   [ ] Add placeholder for template
       *Need a details code for template with adjustment (and others) code default cost, total cost, ets.*
+      *Need to add patient info with careplan.*
   [ ] Clean context api data state
   [ ] Update layout for patient menu
+  [X] Rename `edit template` button to `Update Template`
+  [x] Add `Fee schedule` name in `clientPlan`
+  [ ] Add `careplan name` in `clientPlan` then in `placeholder data`
 
   ### Custom Fields
 

@@ -2,11 +2,13 @@ import { createContext, useEffect, useState } from "react";
 import { findPatient, getCodeList, getDefaultFeeSchedule, getTemplateList, refreshUser } from "../api";
 import { AddonsData, codeStruct, ExamData, ISchedule, Itemplate, ScheduleData, TherapyData, XrayData } from "../types";
 import { latestCalculations } from "../utils/calculatePay";
+import { Data } from "../utils/interface";
 import { caseType } from "./demoDb";
 
 export const AppContext = createContext<any>({});
 export const AppContextProvider = ({ children }: any) => {
   const [visit, setVisit] = useState(0);
+  const [placeHolderData, setPlaceHolderData] = useState<Data>({} as Data);
   const [user, setUser] = useState<any>({});
   const [patient, setPatient] = useState<any>();
   const [loading, setLoading] = useState(true);
@@ -104,7 +106,8 @@ export const AppContextProvider = ({ children }: any) => {
     visit,
     setVisit,
     getPatient,
-    patient
+    patient,
+    placeHolderData
   };
 
   const getUser = async (refresh: string) => {
@@ -125,9 +128,9 @@ export const AppContextProvider = ({ children }: any) => {
   }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
 
   const handleCost = () => {
-    const cost = latestCalculations(codeList, clientPlan, defaultFS);
-    setCost(cost);
-    // setClientPlan(p => ({...p, cost}))
+    const costResult = latestCalculations(codeList, clientPlan, defaultFS);
+    setCost(costResult.costSummary);
+    setPlaceHolderData(costResult.placeHolderData as Data);
   };
   useEffect(() => {
     handleCost();

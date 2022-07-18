@@ -6,7 +6,7 @@ import { replaceData } from '../../hooks/templateHooks';
 import { AppContext } from "../../states/app.context";
 
 const TemplateEditor = ({ data, mode }) => {
-    const { gettingTemplateBuilderList, user, cost, clientPlan } = useContext(AppContext);
+    const { gettingTemplateBuilderList, user, cost, clientPlan, placeHolderData } = useContext(AppContext);
     const [tiny, setTiny] = useState();
     const [name, setName] = useState();
 
@@ -62,7 +62,7 @@ const TemplateEditor = ({ data, mode }) => {
         if (data) {
             if (mode === "pdf") {
                 if (clientPlan.carePlan !== undefined) {
-                    data.data = replaceData(data.data, user, cost, clientPlan);
+                    data.data = replaceData(data.data, user, placeHolderData);
                 } else {
                     notification['warn']({
                         message: "Not enough data!",
@@ -112,8 +112,8 @@ const TemplateEditor = ({ data, mode }) => {
             />
             {mode !== "pdf" ? (
                 <Button onClick={handleData} style={{ margin: "2rem" }} type="primary">
-                    {mode === "edit" ? "Edit" : mode === "clone" ? "Clone" : "Save"}{" "}
-                    template
+                    {mode === "edit" ? "Update" : mode === "clone" ? "Clone" : "Save"}{" "}
+                    Template
                 </Button>
             ) : ''}
         </>

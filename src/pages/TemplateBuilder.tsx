@@ -47,7 +47,7 @@ const TemplateBuilder = () => {
             </tbody>
           </table>
           <Button onClick={() => setModal(true)}>Placeholder list</Button>
-          <Modal title="Basic Modal" visible={modal} onOk={() => setModal(false)} onCancel={() => setModal(false)}>
+          <Modal style={{maxHeight: '600px', overflowY: 'scroll'}} title="Template Placeholder variables" visible={modal} onOk={() => setModal(false)} onCancel={() => setModal(false)}>
             <Table columns={columnsData} dataSource={placeholders} pagination={false} />
           </Modal>
           <TemplateEditor data={edit} mode={mode} />

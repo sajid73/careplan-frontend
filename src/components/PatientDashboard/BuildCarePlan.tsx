@@ -13,7 +13,7 @@ const pod = ["normal 1", "normal 2", "normal 3", "normal 4"];
 const BuildCarePlan = () => {
   const { cost, selectedCode, setSelectedCode, setFeeSchedule, setCarePlan, clientPlan, setClientPlan, user, setVisit } =
     useContext(AppContext);
-  const [fsList, setFsList] = useState([]);
+  const [fsList, setFsList] = useState<any>([]);
   const [carePlanList, setCarePlanList] = useState([]);
   const [template, setTemplate] = useState<Itemplate[]>([]);
   const [selectedTemp, setSelectedTemp] = useState();
@@ -25,7 +25,12 @@ const BuildCarePlan = () => {
   };
 
   const handleClientPlan = (key: string, value: any) => {
-    setClientPlan((p: any) => ({ ...p, [key]: value }));
+    if (key === "feeSchedule"){
+      const feeScheduleName = fsList.find((item: any) => item._id == value).name;
+      setClientPlan((p: any) => ({ ...p, feeSchedule: value, feeScheduleName }));
+    }else{
+      setClientPlan((p: any) => ({ ...p, [key]: value }));
+    }
   };
 
   const handleSOC = async (e: any) => {
@@ -126,7 +131,7 @@ const BuildCarePlan = () => {
               value={clientPlan.feeSchedule}
             >
               {fsList.map((fs: any) => (
-                <Option key={fs._id} value={fs._id}>
+                <Option key={fs._id} value={fs._id} >
                   {fs.name}
                 </Option>
               ))}

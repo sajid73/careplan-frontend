@@ -1,18 +1,22 @@
-export const replaceData = (text: any, user: any, cost: any, clientPlan: any) => {
-    console.log(clientPlan, 'client plan');
+import { Data } from "../utils/interface";
+
+export const replaceData = (text: any, user: any,  placeHolderData: Data) => {
     // const { progressExam, progressXray, foamRoller, denneRoll } = {};
-    text = text.replaceAll("{totalVisit}", clientPlan.carePlan.visits);
-    text = text.replaceAll("{totalCost}", cost.totalCost);
+    Object.keys(placeHolderData).forEach(key => {
+        text = text.replaceAll(key, placeHolderData[key]);
+    })
+    // text = text.replaceAll("{totalVisit}", placeHolderData["{totalVisit}"]);
+    // text = text.replaceAll("{totalCost}", cost.totalCost);
     text = text.replaceAll("{memberName}", user.firstName + " " + user.lastName);
-    text = text.replaceAll("{monthlyCost}", cost.monthlyCost);
-    text = text.replaceAll("{totalMonths}", clientPlan.carePlan.months);
-    text = text.replaceAll("{fiveperweek}", clientPlan.carePlan.frequency.fiveperweek); // need to check
-    text = text.replaceAll("{fourperweek}", clientPlan.carePlan.frequency.threeperweek); // need to check
-    text = text.replaceAll("{threeperweek}", clientPlan.carePlan.frequency.threeperweek);
-    text = text.replaceAll("{twoperweek}", clientPlan.carePlan.frequency.twoperweek);
-    text = text.replaceAll("{oneperweek}", clientPlan.carePlan.frequency.oneperweek);
-    text = text.replaceAll("{everyperweek}", clientPlan.carePlan.frequency.everyperweek);
-    text = text.replaceAll("{stageOfCare}", clientPlan.carePlan.stageOfCare);
+    // text = text.replaceAll("{monthlyCost}", cost.monthlyCost);
+    // text = text.replaceAll("{totalMonths}", clientPlan.carePlan.months);
+    // text = text.replaceAll("{fiveperweek}", placeHolderData["{fivePerWeek}"]); // need to check
+    // text = text.replaceAll("{fourperweek}", placeHolderData["{fourPerWeek}"]); // need to check
+    // text = text.replaceAll("{threePerWeek}", placeHolderData["{threePerWeek}"]);
+    // text = text.replaceAll("{twoperweek}", placeHolderData["{twoPerWeek}"]);
+    // text = text.replaceAll("{oneperweek}", placeHolderData["{onePerWeek}"]);
+    // text = text.replaceAll("{everyperweek}", placeHolderData["{everyPerWeek}"]);
+    // text = text.replaceAll("{stageOfCare}", placeHolderData["{stageOfCare}"]);
 //   text = text.replaceAll("{progressExam}", progressExam);
 //   text = text.replaceAll("{progressXray}", progressXray);
 //   text = text.replaceAll("{foamRoller}", foamRoller);

@@ -37,33 +37,61 @@ const placeholders = [
     details: "Total number of months",
   },
   {
-    placeholder: "{fiveperweek}",
+    placeholder: "{fivePerWeek}",
     details: "5 visits per week",
   },
   {
-    placeholder: "{fourperweek}",
+    placeholder: "{fourPerWeek}",
     details: "4 visits per week",
   },
   {
-    placeholder: "{threeperweek}",
+    placeholder: "{threePerWeek}",
     details: "3 visits per week",
   },
   {
-    placeholder: "{twoperweek}",
+    placeholder: "{twoPerWeek}",
     details: "2 visits per week",
   },
   {
-    placeholder: "{oneperweek}",
+    placeholder: "{onePerWeek}",
     details: "1 visit per week",
   },
   {
-    placeholder: "{everyperweek}",
+    placeholder: "{everyPerWeek}",
     details: "Every day visits per week",
   },
   {
     placeholder: "{stageOfCare}",
     details: "Selected stage of care",
   },
+  {
+    placeholder: "{adjustmentCode}",
+    details: "Adjustment Code",
+  },
+  {
+    placeholder: "{adjustmentDefaultAmount}",
+    details: "Adjustment Default Amount",
+  },
+  {
+    placeholder: "{adjustmentTotalDefaultCost}",
+    details: "Adjustment Total Default Cost",
+  },
+  {
+    placeholder: "{adjustmentCareplanAmount}",
+    details: "Adjustment Careplan Amount",
+  },
+  {
+    placeholder: "{adjustmentTotalCareplanCost}",
+    details: "Adjustment Total Careplan Amount",
+  },
+  {
+    placeholder: "{monthlyPrice}",
+    details: "Cost per months",
+  },
+  // {
+  //   placeholder: "{stageOfCare}",
+  //   details: "",
+  // },
 ];
 
 export { columnsData, placeholders };

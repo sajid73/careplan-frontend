@@ -1,4 +1,5 @@
 import { codeStruct, ICareplan, IInsurance } from "../types";
+import { Data } from "./interface";
 
 // get covered visits
 // uncovered visits
@@ -67,48 +68,107 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
 //   return { totalCost, patientCost };
 // };
 
+const getCodeDefaultAmount = (codelist: codeStruct[], code: number, defaultFS: string) => {
+  return codelist.find(item => item.code == code)?.amount[defaultFS] || 0;
+}
+const getCodeFeeScheduleAmount = (codelist: codeStruct[], code: number, feeSchedule: string) => {
+  return codelist.find(item => item.code == code)?.amount[feeSchedule] || 0;
+}
+
 export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
+  const placeHolderData: Data = {} as Data;
   let insuranceVisits = clientPlan.insuranceVisits;
-  if(!clientPlan.carePlan) return { userCost: 0, totalCost: 0, insuranceCoverage: 0, monthlyCost: 0, defaultFeeScheduleCost: 0 };
-  if(clientPlan.caseType !== 'Insurance') insuranceVisits = 0;
-  const adjustments : any = Object.values(clientPlan.carePlan.Adjustments);
+  if (!clientPlan.carePlan)
+    return {costSummary: { userCost: 0, totalCost: 0, insuranceCoverage: 0, monthlyCost: 0, defaultFeeScheduleCost: 0 }, placeHolderData: {}};
+  if (clientPlan.caseType !== "Insurance") insuranceVisits = 0;
+  const adjustments: any = Object.values(clientPlan.carePlan.Adjustments);
   const exams = Object.values(clientPlan.carePlan.Exams);
   const xrays = Object.values(clientPlan.carePlan.XRays);
   const therapies = Object.values(clientPlan.carePlan.Therapies);
   const addOns = Object.values(clientPlan.carePlan.AddOns);
 
   const getCodeCost = (items: any) => {
-      let covered = 0;
-      let uncovered = 0;
-      let defaultCost = 0;
-      if (!items.length) return { covered, uncovered, defaultCost };
+    let covered = 0;
+    let uncovered = 0;
+    let defaultCost = 0;
+    if (!items.length) return { covered, uncovered, defaultCost };
 
-      items.forEach((item: any) => {
-        const code = codeList?.find((code) => item.code == code.code);
-        const amount = code?.amount?.[clientPlan.feeSchedule] || code?.amount?.[defaultFS._id] || 0;
-        const defaultAmount = code?.amount?.[defaultFS?.id] || 0;
-        const cost = defaultAmount * item.visits.length;
-        defaultCost+= cost;
-        item.visits.forEach((vis: number) => {
-          if (vis <= insuranceVisits) {
-            covered += amount;
-          } else {
-            uncovered += amount;
-          }
-        });
+    items.forEach((item: any) => {
+      const code = codeList?.find((code) => item.code == code.code);
+      const amount = code?.amount?.[clientPlan.feeSchedule] || code?.amount?.[defaultFS._id] || 0;
+      const defaultAmount = code?.amount?.[defaultFS?.id] || 0;
+      const cost = defaultAmount * item.visits.length;
+      defaultCost += cost;
+      item.visits.forEach((vis: number) => {
+        if (vis <= insuranceVisits) {
+          covered += amount;
+        } else {
+          uncovered += amount;
+        }
       });
-      return { covered, uncovered, defaultCost };
-  }
+    });
+    return { covered, uncovered, defaultCost };
+  };
 
   const adjustmentCost = getCodeCost(adjustments);
   const examsCost = getCodeCost(exams);
   const xraysCost = getCodeCost(xrays);
   const therapiesCost = getCodeCost(therapies);
   const addonsCost = getCodeCost(addOns);
-  const insuranceCoverage = Number((adjustmentCost.covered + examsCost.covered + therapiesCost.covered + xraysCost.covered + addonsCost.covered).toFixed(2));
-  const userCost = Number((adjustmentCost.uncovered + examsCost.uncovered + therapiesCost.uncovered + xraysCost.uncovered + addonsCost.uncovered).toFixed(2));
+  const insuranceCoverage = Number(
+    (
+      adjustmentCost.covered +
+      examsCost.covered +
+      therapiesCost.covered +
+      xraysCost.covered +
+      addonsCost.covered
+    ).toFixed(2)
+  );
+  const userCost = Number(
+    (
+      adjustmentCost.uncovered +
+      examsCost.uncovered +
+      therapiesCost.uncovered +
+      xraysCost.uncovered +
+      addonsCost.uncovered
+    ).toFixed(2)
+  );
   const totalCost = insuranceCoverage + userCost;
   const monthlyCost = Number((userCost / clientPlan.carePlan.months).toFixed(2));
-  const defaultFeeScheduleCost = adjustmentCost.defaultCost + examsCost.defaultCost + therapiesCost.defaultCost + xraysCost.defaultCost + addonsCost.defaultCost;
-  return { totalCost, insuranceCoverage, userCost, monthlyCost, defaultFeeScheduleCost };
+  const defaultFeeScheduleCost =
+    adjustmentCost.defaultCost +
+    examsCost.defaultCost +
+    therapiesCost.defaultCost +
+    xraysCost.defaultCost +
+    addonsCost.defaultCost;
+
+  placeHolderData["{adjustmentCode}"] = adjustments[0].code;
+  placeHolderData["{adjustmentDefaultAmount}"] = getCodeDefaultAmount(
+    codeList,
+    placeHolderData["{adjustmentCode}"],
+    defaultFS.id
+  );
+  placeHolderData["{adjustmentTotalDefaultCost}"] =
+    clientPlan.carePlan.visits * placeHolderData["{adjustmentDefaultAmount}"];
+    placeHolderData["{totalVisit}"] = clientPlan.carePlan.visits;
+    placeHolderData["{totalCost}"] = totalCost;
+    placeHolderData["{totalMonths}"] = clientPlan.carePlan.months;
+    placeHolderData["{fivePerWeek}"] = clientPlan.carePlan.frequency.fiveperweek;
+    placeHolderData["{fourPerWeek}"] = clientPlan.carePlan.frequency.fourperweek;
+    placeHolderData["{threePerWeek}"] = clientPlan.carePlan.frequency.threeperweek;
+    placeHolderData["{twoPerWeek}"] = clientPlan.carePlan.frequency.twoperweek;
+    placeHolderData["{onePerWeek}"] = clientPlan.carePlan.frequency.oneperweek;
+    placeHolderData["{everyPerWeek}"] = clientPlan.carePlan.frequency.everyperweek;
+    placeHolderData["{stageOfCare}"] = clientPlan.stageOfCare;
+    placeHolderData["{totalDefaultFeeSchedulePrice}"] = defaultFeeScheduleCost;
+    placeHolderData["{totalCareplanPrice}"] = totalCost;
+    placeHolderData["{outOfPocket}"] = userCost;
+    placeHolderData["{insuranceCoverage}"] = insuranceCoverage;
+    placeHolderData["{monthlyPrice}"] = monthlyCost;
+    placeHolderData["{patientName}"] = 'john doe';
+    placeHolderData["{phaseOfDegeneration}"] = clientPlan.phaseOfDegenration;
+    placeHolderData["{feeSchedule}"] = clientPlan.feeScheduleName;
+    // need to add placeholder data for exams, xray, addons and therapies like adjustment. But they have muiltiple items.
+  const costSummary = { totalCost, insuranceCoverage, userCost, monthlyCost, defaultFeeScheduleCost };
+  return {costSummary, placeHolderData};
 };
