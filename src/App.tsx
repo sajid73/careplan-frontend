@@ -44,7 +44,6 @@ function App() {
         <Route path="create-careplan" element={<BuildCarePlan />} />
         <Route path="previous-care-plans" element={<PreviousCarePlan />} />
       </Route>
-      <Route path="/register" element={<Register />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );

@@ -11,6 +11,24 @@ import { Data } from "./interface";
 // uncovered therapy
 // covered xray
 
+export interface SingleCodeBreakdown {
+  code: number | string;
+  quantity: number;
+  defaultAmount: number;
+  careplanAmount: number;
+  defaultCost: number;
+  careplanCost: number;
+}
+
+export interface CodeBreakdown {
+  adjustments: SingleCodeBreakdown[],
+  exams: SingleCodeBreakdown[],
+  addOns: SingleCodeBreakdown[],
+  therapies: SingleCodeBreakdown[],
+  xrays: SingleCodeBreakdown[],
+  [key: string]: SingleCodeBreakdown[],
+}
+
 export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
   const { company, allowed_percentage, x_ray_percent_coverage, x_rays_subject_to_deductable } = insurance;
   const deductLeft = insurance.individual_deductable - insurance.individual_deductable_Met;
@@ -68,18 +86,18 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
 //   return { totalCost, patientCost };
 // };
 
-const getCodeDefaultAmount = (codelist: codeStruct[], code: number, defaultFS: string) => {
-  return codelist.find(item => item.code == code)?.amount[defaultFS] || 0;
-}
-const getCodeFeeScheduleAmount = (codelist: codeStruct[], code: number, feeSchedule: string) => {
-  return codelist.find(item => item.code == code)?.amount[feeSchedule] || 0;
-}
-
 export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
   const placeHolderData: Data = {} as Data;
+    const codesBreakdown: CodeBreakdown = {
+      adjustments: [],
+      exams: [],
+      addOns: [],
+      xrays: [],
+      therapies: [],
+    };
   let insuranceVisits = clientPlan.insuranceVisits;
   if (!clientPlan.carePlan)
-    return {costSummary: { userCost: 0, totalCost: 0, insuranceCoverage: 0, monthlyCost: 0, defaultFeeScheduleCost: 0 }, placeHolderData: {}};
+    return {costSummary: { userCost: 0, totalCost: 0, insuranceCoverage: 0, monthlyCost: 0, defaultFeeScheduleCost: 0 }, placeHolderData: {}, codesBreakdown};
   if (clientPlan.caseType !== "Insurance") insuranceVisits = 0;
   const adjustments: any = Object.values(clientPlan.carePlan.Adjustments);
   const exams = Object.values(clientPlan.carePlan.Exams);
@@ -87,7 +105,7 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
   const therapies = Object.values(clientPlan.carePlan.Therapies);
   const addOns = Object.values(clientPlan.carePlan.AddOns);
 
-  const getCodeCost = (items: any) => {
+  const getCodeCost = (items: any, name: string) => {
     let covered = 0;
     let uncovered = 0;
     let defaultCost = 0;
@@ -99,6 +117,17 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
       const defaultAmount = code?.amount?.[defaultFS?.id] || 0;
       const cost = defaultAmount * item.visits.length;
       defaultCost += cost;
+      codesBreakdown[name] = [
+        ...codesBreakdown[name],
+        {
+          code: item.code,
+          quantity: item.visits.length,
+          defaultAmount,
+          defaultCost: cost,
+          careplanAmount: amount,
+          careplanCost: Number((amount * item.visits.length).toFixed(2)),
+        },
+      ];
       item.visits.forEach((vis: number) => {
         if (vis <= insuranceVisits) {
           covered += amount;
@@ -109,12 +138,11 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
     });
     return { covered, uncovered, defaultCost };
   };
-
-  const adjustmentCost = getCodeCost(adjustments);
-  const examsCost = getCodeCost(exams);
-  const xraysCost = getCodeCost(xrays);
-  const therapiesCost = getCodeCost(therapies);
-  const addonsCost = getCodeCost(addOns);
+  const adjustmentCost = getCodeCost(adjustments, "adjustments");
+  const examsCost = getCodeCost(exams, "exams");
+  const xraysCost = getCodeCost(xrays, "xrays");
+  const therapiesCost = getCodeCost(therapies, "therapies");
+  const addonsCost = getCodeCost(addOns, "addOns");
   const insuranceCoverage = Number(
     (
       adjustmentCost.covered +
@@ -142,14 +170,6 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
     xraysCost.defaultCost +
     addonsCost.defaultCost;
 
-  placeHolderData["{adjustmentCode}"] = adjustments[0].code;
-  placeHolderData["{adjustmentDefaultAmount}"] = getCodeDefaultAmount(
-    codeList,
-    placeHolderData["{adjustmentCode}"],
-    defaultFS.id
-  );
-  placeHolderData["{adjustmentTotalDefaultCost}"] =
-    clientPlan.carePlan.visits * placeHolderData["{adjustmentDefaultAmount}"];
     placeHolderData["{totalVisit}"] = clientPlan.carePlan.visits;
     placeHolderData["{totalCost}"] = totalCost;
     placeHolderData["{totalMonths}"] = clientPlan.carePlan.months;
@@ -168,7 +188,8 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
     placeHolderData["{patientName}"] = 'john doe';
     placeHolderData["{phaseOfDegeneration}"] = clientPlan.phaseOfDegenration;
     placeHolderData["{feeSchedule}"] = clientPlan.feeScheduleName;
+    placeHolderData["{careplanTemplateName}"] = clientPlan.planName;
     // need to add placeholder data for exams, xray, addons and therapies like adjustment. But they have muiltiple items.
   const costSummary = { totalCost, insuranceCoverage, userCost, monthlyCost, defaultFeeScheduleCost };
-  return {costSummary, placeHolderData};
+  return {costSummary, placeHolderData, codesBreakdown};
 };

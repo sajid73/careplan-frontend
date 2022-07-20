@@ -3,18 +3,22 @@
   [X] Fix patient care plan calculations
         *Code type changed to string created the problem*
   [X] Fix insurance data showing on UI
-  [ ] Add Placeholder variables helper docs
-  [ ] Add placeholder for template
+  [X] Add Placeholder variables helper docs
+  [X] Add placeholder for template
       *Need a details code for template with adjustment (and others) code default cost, total cost, ets.*
       *Need to add patient info with careplan.*
   [ ] Clean context api data state
   [ ] Update layout for patient menu
   [X] Rename `edit template` button to `Update Template`
-  [x] Add `Fee schedule` name in `clientPlan`
-  [ ] Add `careplan name` in `clientPlan` then in `placeholder data`
+  [X] Add `Fee schedule` name in `clientPlan`
+  [X] Add `careplan name` in `clientPlan` then in `placeholder data`
   [ ] Remove `register` page and options
   [ ] On Fee Schedule page, `defaulFS` is undefined in first load
   [ ] Error handling with axios and fix backend response
+  [X] 10. `Break down each code` details
+        *total qty * default code amount = total.*
+        *total qty * fee schedule code amount = total.*
+  [ ] Code default fee schedule cost seems undefined
 
   ### Custom Fields
 

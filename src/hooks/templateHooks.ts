@@ -1,28 +1,45 @@
+import { CodeBreakdown } from "../utils/calculatePay";
 import { Data } from "../utils/interface";
 
-export const replaceData = (text: any, user: any,  placeHolderData: Data) => {
+export const replaceData = (text: any, user: any,  placeHolderData: Data, codesBreakdown: CodeBreakdown) => {
     // const { progressExam, progressXray, foamRoller, denneRoll } = {};
+    console.log(codesBreakdown, 'break down')
     Object.keys(placeHolderData).forEach(key => {
         text = text.replaceAll(key, placeHolderData[key]);
     })
     // text = text.replaceAll("{totalVisit}", placeHolderData["{totalVisit}"]);
     // text = text.replaceAll("{totalCost}", cost.totalCost);
     text = text.replaceAll("{memberName}", user.firstName + " " + user.lastName);
-    // text = text.replaceAll("{monthlyCost}", cost.monthlyCost);
-    // text = text.replaceAll("{totalMonths}", clientPlan.carePlan.months);
-    // text = text.replaceAll("{fiveperweek}", placeHolderData["{fivePerWeek}"]); // need to check
-    // text = text.replaceAll("{fourperweek}", placeHolderData["{fourPerWeek}"]); // need to check
-    // text = text.replaceAll("{threePerWeek}", placeHolderData["{threePerWeek}"]);
-    // text = text.replaceAll("{twoperweek}", placeHolderData["{twoPerWeek}"]);
-    // text = text.replaceAll("{oneperweek}", placeHolderData["{onePerWeek}"]);
-    // text = text.replaceAll("{everyperweek}", placeHolderData["{everyPerWeek}"]);
-    // text = text.replaceAll("{stageOfCare}", placeHolderData["{stageOfCare}"]);
-//   text = text.replaceAll("{progressExam}", progressExam);
-//   text = text.replaceAll("{progressXray}", progressXray);
-//   text = text.replaceAll("{foamRoller}", foamRoller);
-//   text = text.replaceAll("{denneRoll}", denneRoll);
-//   text = text.replaceAll("{denneRoll}", denneRoll);
-//   text = text.replaceAll("{denneRoll}", denneRoll);
+    const adjustmentsBreakdownData = codesBreakdown?.adjustments?.map(item => {
+        return `${item.code} default cost => ${item.quantity} @ $${item.defaultAmount} = $${item.defaultCost} <br />
+            ${item.code} careplan cost => ${item.quantity} @ $${item.careplanAmount} = $${item.careplanCost}
+        `;
+    })
+    text = text.replaceAll("{adjustmentsBreakdown}", adjustmentsBreakdownData);
+    const examBreakdownData = codesBreakdown?.exams?.map(item => {
+        return `${item.code} default cost => ${item.quantity} @ $${item.defaultAmount} = $${item.defaultCost} <br />
+            ${item.code} careplan cost => ${item.quantity} @ $${item.careplanAmount} = $${item.careplanCost} <br />
+        `;
+    })
+    text = text.replaceAll("{examsBreakdown}", examBreakdownData);
+    const xraysBreakdownData = codesBreakdown?.xrays?.map(item => {
+        return `${item.code} default cost => ${item.quantity} @ $${item.defaultAmount} = $${item.defaultCost} <br />
+            ${item.code} careplan cost => ${item.quantity} @ $${item.careplanAmount} = $${item.careplanCost} <br />
+        `;
+    })
+    text = text.replaceAll("{xraysBreakdown}", xraysBreakdownData);
+    const addonsBreakdownData = codesBreakdown?.addOns?.map(item => {
+        return `${item.code} default cost => ${item.quantity} @ $${item.defaultAmount} = $${item.defaultCost} <br />
+            ${item.code} careplan cost => ${item.quantity} @ $${item.careplanAmount} = $${item.careplanCost} <br />
+        `;
+    })
+    text = text.replaceAll("{addonsBreakdown}", addonsBreakdownData);
+    const therapiesBreakdownData = codesBreakdown?.therapies?.map(item => {
+        return `${item.code} default cost => ${item.quantity} @ $${item.defaultAmount} = $${item.defaultCost} <br />
+            ${item.code} careplan cost => ${item.quantity} @ $${item.careplanAmount} = $${item.careplanCost} <br />
+        `;
+    })
+    text = text.replaceAll("{therapiesBreakdown}", therapiesBreakdownData);
     return text;
 }
 

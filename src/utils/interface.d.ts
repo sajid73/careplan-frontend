@@ -9,31 +9,6 @@ export interface Data {
 "{onePerWeek}": number;
 "{everyPerWeek}": number;
 "{stageOfCare}": string;
-"{adjustmentCode}": number;
-"{adjustmentDefaultAmount}": number;
-"{adjustmentTotalDefaultCost}": number;
-"{adjustmentCareplanAmount}": number;
-"{adjustmentTotalCareplanCost}": number;
-"{examCode}": number;
-"{examDefaultAmount}": number;
-"{examTotalDefaultCost}": number;
-"{examCareplanAmount}": number;
-"{examTotalCareplanCost}": number;
-"{xrayCode}": number;
-"{xrayDefaultAmount}": number;
-"{xrayTotalDefaultCost}": number;
-"{xrayCareplanAmount}": number;
-"{xrayTotalCareplanCost}": number;
-"{therapyCode}": number;
-"{therapyDefaultAmount}": number;
-"{therapyTotalDefaultCost}": number;
-"{therapyCareplanAmount}": number;
-"{therapyTotalCareplanCost}": number;
-"{addonsCode}": number;
-"{addonsDefaultAmount}": number;
-"{addonsTotalDefaultCost}": number;
-"{addonsCareplanAmount}": number;
-"{addonsTotalCareplanCost}": number;
 "{totalDefaultFeeSchedulePrice}": number;
 "{totalCareplanPrice}": number;
 "{monthlyPrice}": number;
@@ -42,5 +17,6 @@ export interface Data {
 "{insuranceCoverage}": number;
 "{phaseOfDegeneration}": string;
 "{feeSchedule}": string;
+"{careplanTemplateName}": string;
 [key: string]: string;
 }

@@ -29,6 +29,10 @@ const placeholders = [
     details: "Total amount",
   },
   {
+    placeholder: "{outOfPocket}",
+    details: "Out of pocket",
+  },
+  {
     placeholder: "{totalVisit}",
     details: "Total number of visit",
   },
@@ -65,34 +69,88 @@ const placeholders = [
     details: "Selected stage of care",
   },
   {
-    placeholder: "{adjustmentCode}",
-    details: "Adjustment Code",
-  },
-  {
-    placeholder: "{adjustmentDefaultAmount}",
-    details: "Adjustment Default Amount",
-  },
-  {
-    placeholder: "{adjustmentTotalDefaultCost}",
-    details: "Adjustment Total Default Cost",
-  },
-  {
-    placeholder: "{adjustmentCareplanAmount}",
-    details: "Adjustment Careplan Amount",
-  },
-  {
-    placeholder: "{adjustmentTotalCareplanCost}",
-    details: "Adjustment Total Careplan Amount",
-  },
-  {
     placeholder: "{monthlyPrice}",
     details: "Cost per months",
   },
+  {
+    placeholder: "{careplanTemplateName}",
+    details: "Careplan Template Name",
+  },
+  {
+    placeholder: "{AdjustmentsBreakdown}",
+    details: "Adjutstments Codes Breakdown",
+  },
+  {
+    placeholder: "{xraysBreakdown}",
+    details: "Xrays Codes Breakdown",
+  },
+  {
+    placeholder: "{TherapiesBreakdown}",
+    details: "Therapies Codes Breakdown",
+  },
+  {
+    placeholder: "{examsBreakdown}",
+    details: "Exams Codes Breakdown",
+  },
+  {
+    placeholder: "{addonsBreakdown}",
+    details: "Addons Codes Breakdown",
+  },
+  {
+    placeholder: "{patientName}",
+    details: "Patient name",
+  },
+  {
+    placeholder: "{totalDefaultFeeSchedulePrice}",
+    details: "Total Default Fee Schedule Price",
+  },
+  {
+    placeholder: "{totalCareplanPrice}",
+    details: "Total Careplan Price",
+  },
+  {
+    placeholder: "{insuranceCoverage}",
+    details: "Insurance Coverage",
+  },
+  {
+    placeholder: "{phaseOfDegeneration}",
+    details: "Phase of Degeneration",
+  },
+  {
+    placeholder: "{feeSchedule}",
+    details: "Fee Schedule",
+  },
   // {
-  //   placeholder: "{stageOfCare}",
+  //   placeholder: "{}",
+  //   details: "",
+  // },
+  // {
+  //   placeholder: "{}",
   //   details: "",
   // },
 ];
+
+/*
+  "{totalCost}": number;
+"{totalVisit}": number;
+"{totalMonths}": number;
+"{fivePerWeek}": number;
+"{fourPerWeek}": number;
+"{threePerWeek}": number;
+"{twoPerWeek}": number;
+"{onePerWeek}": number;
+"{everyPerWeek}": number;
+"{stageOfCare}": string;
+"{totalDefaultFeeSchedulePrice}": number;
+"{totalCareplanPrice}": number;
+"{monthlyPrice}": number;
+"{outOfPocket}": number;
+"{patientName}": string;
+"{insuranceCoverage}": number;
+"{phaseOfDegeneration}": string;
+"{feeSchedule}": string;
+"{careplanTemplateName}": string;
+*/ 
 
 export { columnsData, placeholders };
 

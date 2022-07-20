@@ -15,7 +15,6 @@ const PatientDashboard = () => {
     if (user?.email === undefined) {
       navigate("/login");
     }
-    console.log(patient);
   }, []);
   return (
     <div className={styles.patientDashboard}>

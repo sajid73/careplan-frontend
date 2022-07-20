@@ -47,10 +47,12 @@ const BuildCarePlan = () => {
         return el;
       }
     });
+    console.log(carePlanTemplate, e, 'care plan')
     const { Adjustments, AddOns, Exams, Therapies, XRays, frequency, months, visits } = carePlanTemplate;
     setClientPlan((p: any) => ({
       ...p,
       carePlan: { Adjustments, AddOns, Exams, months, Therapies, XRays, frequency, visits },
+      planName: carePlanTemplate.planName,
     }));
     setVisit(visits);
     setSelectedCode({

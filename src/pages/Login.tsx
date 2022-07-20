@@ -1,6 +1,6 @@
 import { Button, Form, Input, Modal, notification, Spin } from "antd";
 import React, { useContext, useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import { loginUser, sendResetPassEmail } from "../api";
 import { LoadingScreen } from "../components/LoadingScreen";
 import { AppContext } from "../states/app.context";
@@ -93,10 +93,6 @@ export const Login = () => {
             </span>
           </form>
         </div>
-        <p>
-          Do not have a account?
-          <Link to={"/register"}> Register now</Link>
-        </p>
       </Spin>
       <Modal
         title="Reset password"
