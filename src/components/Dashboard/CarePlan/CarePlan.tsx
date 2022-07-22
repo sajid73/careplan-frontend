@@ -1,3 +1,4 @@
+import { Skeleton } from "antd";
 import { useEffect, useState } from "react";
 import { getCarePlanTypeList } from "../../../api";
 import { ICareplan } from "../../../types";
@@ -21,16 +22,18 @@ export const CarePlan = () => {
     <main>
       <h2>Care Plan builder</h2>
       <NewCarePlanTemplate load={getCarePlans} />
-      <div className="care_list">
-        <div>
-          <span />
-          <span>Care Plane Name</span>
-          <span>Stage of care</span>
-        </div>
-        {carePlanTypeList?.map((plan) => (
-          <CareItem item={plan} key={plan.planName} load={getCarePlans} />
-        ))}
-      </div>
+      {
+        carePlanTypeList ? (<div className="care_list">
+          <div>
+            <span />
+            <span>Care Plane Name</span>
+            <span>Stage of care</span>
+          </div>
+          {carePlanTypeList?.map((plan) => (
+            <CareItem item={plan} key={plan.planName} load={getCarePlans} />
+          ))}
+        </div>) : <Skeleton active />
+      }
     </main>
   );
 };

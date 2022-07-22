@@ -6,14 +6,14 @@ const columnsData = [
     dataIndex: "placeholder",
     key: "placeholder",
     render: (text) => (
-      <em
+      <span
         onClick={() => {
           navigator.clipboard.writeText(text);
           message.info(`${text} copied`, 0.5);
         }}
       >
         {text}
-      </em>
+      </span>
     ),
   },
   {
@@ -119,6 +119,18 @@ const placeholders = [
   {
     placeholder: "{feeSchedule}",
     details: "Fee Schedule",
+  },
+  {
+    placeholder: "{currentDate}",
+    details: "Current Date",
+  },
+  {
+    placeholder: "{currentMonth}",
+    details: "Current Month",
+  },
+  {
+    placeholder: "{currentYear}",
+    details: "Current Year",
   },
   // {
   //   placeholder: "{}",

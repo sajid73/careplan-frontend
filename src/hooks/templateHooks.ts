@@ -40,6 +40,9 @@ export const replaceData = (text: any, user: any,  placeHolderData: Data, codesB
         `;
     })
     text = text.replaceAll("{therapiesBreakdown}", therapiesBreakdownData);
+    text = text.replaceAll("{currentDate}", new Date().getDate());
+    text = text.replaceAll("{currentMonth}", new Date().getMonth() + 1);
+    text = text.replaceAll("{currentYear}", new Date().getFullYear());
     return text;
 }
 

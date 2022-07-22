@@ -5,7 +5,7 @@ import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import { MdDeleteForever } from "react-icons/md";
 import {
-  createNewCode, deleteCode, setDefaultFeeSchedule,
+  createNewCode, deleteCode, getDefaultFeeSchedule, setDefaultFeeSchedule,
   updateBulkCodes,
   updateCode,
   updateFeeSchedule
@@ -18,10 +18,12 @@ const { confirm } = Modal;
 const { Option } = Select;
 
 const FeeScheduleDetails = ({ item, fslist }: any) => {
+  const { codeList, gettingCodeList } = useContext(AppContext);
   const [scheduleModal, setScheduleModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [addCode, setAddCode] = useState(false);
   const [updateSchedule, setUpdateSchedule] = useState(item);
+  const [defaultFS, setDefaultFS] = useState<any>({})
   const handleChange = (e: any) => {
     let updates;
     if (e.target.name === "discount") {
@@ -31,8 +33,6 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     }
     setUpdateSchedule(updates);
   };
-
-  const { codeList, defaultFS, gettingCodeList } = useContext(AppContext);
 
   const handleCodeListChange = async (id: any, e: any) => {
     let res;
@@ -94,6 +94,14 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
       message.error("Something went wrong!");
     }
   }
+  const getDefaultFeeScheduleData = async () => {
+    const res = await getDefaultFeeSchedule();
+    if(res.status === 200){
+      setDefaultFS(res?.data?.schedule);
+    } else {
+      setDefaultFS(null);
+    }
+  }
   const handleSetDefault = async () => {
     const filterCodeList = codeList.filter((code: codeStruct) => !code.amount?.[item._id]);
     const modifiedList = filterCodeList.map((code: codeStruct) => {
@@ -130,7 +138,6 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     if (!values.disallow[item._id]) {
       values.disallow[item._id] = false;
     }
-    console.log(values, "new code");
     const modifyCode = { ...values, amount: { ...values.amount, [defaultFS._id]: values.amount[item._id] } };
     const createdCode = await createNewCode(modifyCode);
     if (createdCode?.status === 201) {
@@ -163,7 +170,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         deleteACode(code._id);
       },
       onCancel() {
-        console.log('Cancel');
+        // console.log('Cancel');
       },
     });
   };
@@ -171,7 +178,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   const handleAddSchedule = async () => {
     setLoading(true);
     const addResponse = await updateFeeSchedule(updateSchedule);
-    console.log(addResponse);
+    // console.log(addResponse);
     if (addResponse?.status === 200) {
       setLoading(false);
       // setUpdateSchedule({});
@@ -186,6 +193,11 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   useEffect(() => {
     gettingCodeList();
   }, [addCode]);
+  useEffect(() => {
+    getDefaultFeeScheduleData();
+  }, [])
+  
+  
   return (
     <>
       <tr>
