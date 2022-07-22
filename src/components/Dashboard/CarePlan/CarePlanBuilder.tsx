@@ -110,7 +110,15 @@ export const NewCarePlanTemplate = ({ load }: any) => {
       AddOns: {},
     })
     loadingFunction();
-    console.log(selectedCode);
+    return () => {
+      setSelectedCode({
+        Adjustments: {},
+        Exams: {},
+        XRays: {},
+        Therapies: {},
+        AddOns: {},
+      })
+    }
   }, [])
 
   return (

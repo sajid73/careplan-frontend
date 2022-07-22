@@ -65,11 +65,11 @@ const BuildCarePlan = () => {
   };
 
   const submitCarePlan = async () => {
-    console.log({
-      patient: patient._id,
-      carePlanType: cp,
-      cost,
-    });
+    // console.log({
+    //   patient: patient._id,
+    //   carePlanType: cp,
+    //   cost,
+    // });
     const response = await createCarePlan({
       ...clientPlan,
       carePlanType: cp,
