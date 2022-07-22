@@ -1,8 +1,10 @@
-import { Input } from "antd";
+import { Layout, Menu } from "antd";
+import { Content } from "antd/lib/layout/layout";
+import Sider from "antd/lib/layout/Sider";
 import { useContext, useEffect } from "react";
 import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
 import { AppContext } from "../../states/app.context";
-import styles from "./PatientDashboard.module.scss";
+import PatientInfo from "./common/PatientInfo";
 
 const PatientDashboard = () => {
   const { user, loading, getPatient, patient } = useContext(AppContext);
@@ -17,31 +19,41 @@ const PatientDashboard = () => {
     }
   }, []);
   return (
-    <div className={styles.patientDashboard}>
-      <div>
-        <label>
-          Patient Name: 
-          <Input value={`${patient?.firstName} ${patient?.lastName}`} style={{width: "200px"}} />
-        </label>
-        <label className={styles.patientdob}>
-          DOB <input type="date" id="dob" name="dob" defaultValue={patient?.dob?.slice(0,10)} disabled />
-        </label>
-      </div>
-      <ul className={styles.patientDashTab}>
-        <li>
-          <Link to="">Insurance</Link>
-        </li>
-        <li>
-          <Link to="create-careplan">Create Care Plan</Link>
-        </li>
-        <li>
-          <Link to="previous-care-plans">Previous Care Plan</Link>
-        </li>
-      </ul>
-      <div className={styles.patientOutlet}>
-        <Outlet />
-      </div>
-    </div>
+    <Layout hasSider>
+      <Sider
+        width={220}
+        breakpoint="sm"
+        collapsedWidth="1rem"
+        style={{
+          backgroundColor: "white",
+          overflow: 'auto',
+          height: '100vh',
+          position: 'fixed',
+          left: 0,
+          top: 0,
+          bottom: 0,
+        }}
+      >
+        <h1 style={{textAlign: 'center', height: '2rem'}}>{patient?.firstName} {patient?.lastName}</h1>
+        <Menu mode="inline" theme="light" defaultSelectedKeys={['1']}>
+          <Menu.Item key="1">
+            <Link to="">Insurance</Link>
+          </Menu.Item>
+          <Menu.Item key="2">
+            <Link to="create-careplan">Create Care Plan</Link>
+          </Menu.Item>
+          <Menu.Item key="3">
+            <Link to="previous-care-plans">Previous Care Plan</Link>
+          </Menu.Item>
+        </Menu>
+      </Sider>
+      <Layout className="site-layout" style={{ marginLeft: 200 }}>
+        <Content style={{ margin: '24px 16px 0', overflow: 'initial', minHeight: '100vh' }}>
+          <PatientInfo />
+          <Outlet />
+        </Content>
+      </Layout>
+    </Layout>
   );
 };
 
