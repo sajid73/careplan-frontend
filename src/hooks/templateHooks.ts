@@ -1,15 +1,16 @@
 import { CodeBreakdown } from "../utils/calculatePay";
 import { Data } from "../utils/interface";
 
-export const replaceData = (text: any, user: any,  placeHolderData: Data, codesBreakdown: CodeBreakdown) => {
+export const replaceData = (text: any, patient: any, placeHolderData: Data, codesBreakdown: CodeBreakdown) => {
     // const { progressExam, progressXray, foamRoller, denneRoll } = {};
     console.log(codesBreakdown, 'break down')
+    console.log(patient)
     Object.keys(placeHolderData).forEach(key => {
         text = text.replaceAll(key, placeHolderData[key]);
     })
     // text = text.replaceAll("{totalVisit}", placeHolderData["{totalVisit}"]);
     // text = text.replaceAll("{totalCost}", cost.totalCost);
-    text = text.replaceAll("{memberName}", user.firstName + " " + user.lastName);
+    text = text.replaceAll("{patientName}", patient.firstName + " " + patient.lastName);
     const adjustmentsBreakdownData = codesBreakdown?.adjustments?.map(item => {
         return `${item.code} default cost => ${item.quantity} @ $${item.defaultAmount} = $${item.defaultCost} <br />
             ${item.code} careplan cost => ${item.quantity} @ $${item.careplanAmount} = $${item.careplanCost}

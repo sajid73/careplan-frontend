@@ -21,7 +21,7 @@ export const AppContextProvider = ({ children }: any) => {
     defaultFeeScheduleCost: 0,
   });
   const [feeSchedule, setFeeSchedule] = useState("");
-  const [defaultFS, setDefaultFS] = useState({});
+  const [defaultFS, setDefaultFS] = useState();
   const [carePlan, setCarePlan] = useState();
   const [codeList, setCodeList] = useState<codeStruct[]>([]);
   const [selectedCode, setSelectedCode] = useState({
@@ -67,9 +67,7 @@ export const AppContextProvider = ({ children }: any) => {
     const defaultRes = await getDefaultFeeSchedule();
     const resArray = res?.data?.codeList;
     setCodeList(resArray);
-    if (defaultFS !== undefined) {
-      setDefaultFS(defaultRes?.data?.schedule);
-    }
+    setDefaultFS(defaultRes?.data?.schedule);
   };
   const getPatient = async (id: string) => {
     const res = await findPatient(id);
@@ -128,7 +126,6 @@ export const AppContextProvider = ({ children }: any) => {
   useEffect(() => {
     const plan = getCarePlan();
     if (!plan) return;
-    gettingDefaultFS();
   }, [selectedAddons, selectedData, selectedExam, selectedTherapy, selectedXray]);
 
   const handleCost = () => {
@@ -149,8 +146,14 @@ export const AppContextProvider = ({ children }: any) => {
     }
     getUser(refresh);
     gettingCodeList();
-    gettingDefaultFS()
   }, []);
+
+  useEffect(() => {
+    if (user) {
+      gettingDefaultFS();
+    }
+  }, [user])
+
 
   return <AppContext.Provider value={context}>{children}</AppContext.Provider>;
 };

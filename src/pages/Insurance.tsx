@@ -7,7 +7,6 @@ import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
   const {  patient } = useContext(AppContext);
-  console.log(patient);
 
   if (patient?.primaryInsurance) {
     return (
