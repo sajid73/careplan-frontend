@@ -226,6 +226,9 @@ export interface codeStruct {
   amount: {
     [key: string]: number,
   },
+  discountedAmount: {
+    [key: string]: number,
+  },
   salesTax: {
     [key: string]: boolean,
   },

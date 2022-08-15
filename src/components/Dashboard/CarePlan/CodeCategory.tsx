@@ -47,7 +47,7 @@ const CodeCategory = ({ item }: any) => {
             <Modal title={`${item} list`} visible={visible} onOk={() => { setVisible(false) }} onCancel={() => setVisible(false)}>
                 {
                     codeList.map((code) => (
-                        <div key={code._id}><Checkbox onChange={(e) => handleCheck(e, code)} defaultChecked={selectedCode[catName][code.code] || false}>{code.code}</Checkbox></div>
+                        <div key={code._id} style={{borderBottom: '1px solid skyblue', marginBottom: '5px', padding: '5px'}}><Checkbox onChange={(e) => handleCheck(e, code)} defaultChecked={selectedCode[catName][code.code] || false}>{code.code} {'\u00a0\u00a0\u00a0'} <em><b>{code.description}</b></em></Checkbox></div>
                     ))
                 }
             </Modal>

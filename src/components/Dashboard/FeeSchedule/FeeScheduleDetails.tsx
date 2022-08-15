@@ -5,7 +5,7 @@ import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import { MdDeleteForever } from "react-icons/md";
 import {
-  createNewCode, deleteCode, getDefaultFeeSchedule, setDefaultFeeSchedule,
+  createNewCode, deleteCode, setDefaultFeeSchedule,
   updateBulkCodes,
   updateCode,
   updateFeeSchedule
@@ -18,15 +18,16 @@ const { confirm } = Modal;
 const { Option } = Select;
 
 const FeeScheduleDetails = ({ item, fslist }: any) => {
-  const { codeList, gettingCodeList } = useContext(AppContext);
   const [scheduleModal, setScheduleModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [addCode, setAddCode] = useState(false);
   const [updateSchedule, setUpdateSchedule] = useState(item);
-  const [defaultFS, setDefaultFS] = useState<any>({})
   const handleChange = (e: any) => {
     let updates;
-    if (e.target.name === "discount") {
+    if (typeof e === 'string') {
+      updates = { ...updateSchedule, caseType: e };
+    }
+    else if (e.target.name === "discount") {
       updates = { ...updateSchedule, [e.target.name]: e.target.checked };
     } else {
       updates = { ...updateSchedule, [e.target.name]: e.target.value };
@@ -34,42 +35,21 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     setUpdateSchedule(updates);
   };
 
+  const { codeList, defaultFS, gettingCodeList } = useContext(AppContext);
+
   const handleCodeListChange = async (id: any, e: any) => {
-    let res;
     const code = codeList.find((obj: any) => {
       return obj._id === id;
     });
-    if (typeof e === "number") {
-      res = await updateCode(
-        {
-          amount: {
-            ...code?.amount,
-            [item._id]: e,
-          },
+    const res = await updateCode(
+      {
+        [e.target.name]: {
+          ...code?.[e.target.name],
+          [item._id]: e.target.value || e.target.checked,
         },
-        id
-      );
-    } else if (e.target.name === "salesTax") {
-      res = await updateCode(
-        {
-          salesTax: {
-            ...code?.salesTax,
-            [item._id]: e.target.checked,
-          },
-        },
-        id
-      );
-    } else {
-      res = await updateCode(
-        {
-          disallow: {
-            ...code?.disallow,
-            [item._id]: e.target.checked,
-          },
-        },
-        id
-      );
-    }
+      },
+      id
+    );
     if (res?.status === 200) {
       message.success("Updated");
       fslist();
@@ -92,14 +72,6 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
       // message.success("Updated!");
     } else {
       message.error("Something went wrong!");
-    }
-  }
-  const getDefaultFeeScheduleData = async () => {
-    const res = await getDefaultFeeSchedule();
-    if(res.status === 200){
-      setDefaultFS(res?.data?.schedule);
-    } else {
-      setDefaultFS(null);
     }
   }
   const handleSetDefault = async () => {
@@ -138,6 +110,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     if (!values.disallow[item._id]) {
       values.disallow[item._id] = false;
     }
+    console.log(values, "new code");
     const modifyCode = { ...values, amount: { ...values.amount, [defaultFS._id]: values.amount[item._id] } };
     const createdCode = await createNewCode(modifyCode);
     if (createdCode?.status === 201) {
@@ -170,7 +143,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         deleteACode(code._id);
       },
       onCancel() {
-        // console.log('Cancel');
+        console.log('Cancel');
       },
     });
   };
@@ -178,7 +151,6 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   const handleAddSchedule = async () => {
     setLoading(true);
     const addResponse = await updateFeeSchedule(updateSchedule);
-    // console.log(addResponse);
     if (addResponse?.status === 200) {
       setLoading(false);
       // setUpdateSchedule({});
@@ -193,11 +165,6 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
   useEffect(() => {
     gettingCodeList();
   }, [addCode]);
-  useEffect(() => {
-    getDefaultFeeScheduleData();
-  }, [])
-  
-  
   return (
     <>
       <tr>
@@ -215,7 +182,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
         onOk={handleAddSchedule}
         confirmLoading={loading}
         onCancel={() => setScheduleModal(false)}
-        width={800}
+        width={1000}
         style={{ top: '2rem', bottom: '1rem' }}
         footer={[
           <Button key="defaultFS" type="ghost" onClick={handleSetDefault}>
@@ -311,13 +278,14 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             </Form.Item>
           </Form>
         </Modal>
-        <table className={styles.code_list} style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black", borderCollapse: 'collapse' }}>
+        <table style={{ width: "100%", marginTop: "1rem", borderTop: "2px solid black", borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               <th>Code</th>
               <th>Description</th>
               <th>Category</th>
               <th>Amount</th>
+              {updateSchedule?.discount && <th>Discounted Amount</th>}
               <th>Sales Tax</th>
               <th>Disallow</th>
               <th>Delete</th>
@@ -327,8 +295,8 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
             {codeList.map((code: codeStruct) => (
               <tr key={code._id}>
                 {/* <td>{code.code}</td> */}
-                <td><InputNumber onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.code} /></td>
-                <td><Input name="description" onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.description} /></td>
+                <td><InputNumber onBlur={(e) => handleUpdate(code._id, e)} defaultValue={code.code} /></td>
+                <td><Input name="description" onBlur={(e) => handleUpdate(code._id, e)} defaultValue={code.description} /></td>
                 {/* <td>{code.category}</td> */}
                 <td><Select size="middle" onChange={(e) => handleUpdate(code._id, e)} defaultValue={code.category}>
                   <Option value={"Adjustments"}>Adjustments</Option>
@@ -341,9 +309,16 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
                   <InputNumber
                     name="amount"
                     onBlur={(e) => handleCodeListChange(code._id, e)}
-                    defaultValue={code.amount?.[item._id] || code.amount?.[defaultFS.id]}
+                    defaultValue={code.amount?.[item?._id] || code.amount?.[defaultFS?._id]}
                   />
                 </td>
+                {updateSchedule?.discount && <td>
+                  <InputNumber
+                    name='discountedAmount'
+                    onBlur={(e) => handleCodeListChange(code._id, e)}
+                    defaultValue={code.discountedAmount?.[item._id] || code.discountedAmount?.[defaultFS._id] || 0}
+                  />
+                </td>}
                 <td>
                   <Checkbox
                     onChange={(e) => handleCodeListChange(code._id, e)}

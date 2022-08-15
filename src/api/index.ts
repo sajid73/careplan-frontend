@@ -133,7 +133,7 @@ export const updatePatient = async (pid: string, info: any) => {
     const res = await axios.patch(`${base}/patients/${pid}`, info, {
       headers,
     });
-    return res.status;
+    return res;
   } catch (error) {
     console.log(error);
     return error;
@@ -187,7 +187,6 @@ export const findInsurance = async (id: string) => {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    console.log(id);
     const res = await axios.get(`${base}/patients/insurance/${id}`, {
       headers,
     });
