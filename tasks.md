@@ -23,3 +23,10 @@
 [ ] Calculate care plan
 
 [ ] Build Care Plan ui for patient user
+
+<!-- 27.08.20022 -->
+  [ ] Single Code extra visit checkbox
+  [ ] Remove code from selected XRays (Exams...)
+  [ ] Add insurance data in calculations
+  [ ] Setup redux store
+  

@@ -40,7 +40,7 @@ const TemplateEditor = ({ data, mode }) => {
             });
         }
         gettingTemplateBuilderList();
-        console.log(response);
+        // console.log(response);
         if (response?.status === 200 || response?.status === 201) {
             notification["success"]({
                 message: `${mode === undefined ? "Creation" : mode} done`,
