@@ -27,6 +27,10 @@
 <!-- 27.08.20022 -->
   [ ] Single Code extra visit checkbox
   [ ] Remove code from selected XRays (Exams...)
-  [ ] Add insurance data in calculations
-  [ ] Setup redux store
-  
+  [x] Add insurance data in calculations
+  [x] Setup redux store
+  [ ] Backbutton in patient dashboard menu
+  [ ] Replace context store with redux
+  [ ] Code Breakdown placeholder data
+  [ ] Placeholder data text
+  [ ] database code type string, implementation has number

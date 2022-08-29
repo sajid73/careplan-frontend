@@ -1,7 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import { findPatient, getCodeList, getDefaultFeeSchedule, getTemplateList, refreshUser } from "../api";
 import { AddonsData, codeStruct, ExamData, ISchedule, Itemplate, ScheduleData, TherapyData, XrayData } from "../types";
-import { CodeBreakdown, insuranceCalculation, latestCalculations } from "../utils/calculatePay";
+import { carePlanCalculation, CodeBreakdown } from "../utils/calculatePay";
 import { Data } from "../utils/interface";
 import { caseType } from "./demoDb";
 
@@ -130,7 +130,7 @@ export const AppContextProvider = ({ children }: any) => {
 
   const handleCost = () => {
     // const costResult = latestCalculations(codeList, clientPlan, defaultFS);
-    const costResult = insuranceCalculation(codeList, clientPlan, defaultFS);
+    const costResult = carePlanCalculation(codeList, clientPlan, defaultFS);
     setCost(costResult.costSummary);
     setPlaceHolderData(costResult.placeHolderData as Data);
     setCodesBreakdown(costResult.codesBreakdown);

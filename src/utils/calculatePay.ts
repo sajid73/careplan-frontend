@@ -1,3 +1,4 @@
+import store from "../store/store";
 import { codeStruct, ICareplan, IInsurance } from "../types";
 import { Data } from "./interface";
 
@@ -65,26 +66,14 @@ export const calculateCost = (plan: ICareplan, insurance: IInsurance) => {
   return { insuranceCost, userCost };
 };
 
-// export const calculatePayment = (plan: ICareplan, insurance: IInsurance) => {
-//   const unCoveredVisits = plan.visits - (insurance.visits_allowed - insurance.visits_used);
-//   const coveredVisits = plan.visits - unCoveredVisits;
-//   const coveredExams = plan.exams.qty > 0 ? Math.floor(coveredVisits / adjustment) : 0;
-//   const unCoveredExams = plan.exams?.qty || 0 - coveredExams;
-//   const xrayPayment = plan.xrays.qty > 0 ? plan.xrays?.qty * xrayPrice : 0;
-//   const totalCost = (plan.visits + plan.exams.qty) * fee + xrayPayment;
-//   const coveredCost = (coveredVisits + (plan.exams.qty - unCoveredExams)) * fee;
-//   const deductLeft = insurance.individual_deductable - insurance.individual_deductable_Met;
-//   const xrayCoverage =
-//     insurance.x_ray_coverage === "yes" ? xrayPayment * ((100 - (insurance.x_ray_percent_coverage || 0)) / 100) : 0;
-//   console.log(coveredCost, "coveredCost", deductLeft, xrayCoverage);
-//   const insuranceCovered =
-//     deductLeft > coveredCost
-//       ? coveredCost + xrayCoverage
-//       : (coveredCost - deductLeft) * ((100 - insurance.allowed_percentage) / 100) + deductLeft + xrayCoverage;
-//   console.log(insuranceCovered, "covered");
-//   const patientCost = Number((totalCost - insuranceCovered).toFixed(2));
-//   return { totalCost, patientCost };
-// };
+export const carePlanCalculation = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
+  if(clientPlan.caseType !== "Insurance"){
+    return latestCalculations(codeList, clientPlan, defaultFS);
+  }else{
+    return insuranceCalculation(codeList, clientPlan, defaultFS);
+  }
+
+}
 
 export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
   const placeHolderData: Data = {} as Data;
@@ -209,9 +198,10 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
 export const insuranceCalculation = (
   codeList: codeStruct[],
   clientPlan: any,
-  defaultFS: any,
-  insurance: any = undefined
+  defaultFS: any
 ) => {
+  const storeData = store.getState();
+  const insurance = storeData.patient.insurance;
   const placeHolderData: Data = {} as Data;
   const codesBreakdown: CodeBreakdown = {
     adjustments: [],
@@ -220,8 +210,9 @@ export const insuranceCalculation = (
     xrays: [],
     therapies: [],
   };
-  // console.log(clientPlan, "plan");
-  const insuranceVisits = clientPlan.insuranceVisits;
+  const insuranceVisits = insurance.visits_allowed - insurance.visits_used;
+  const deductableLeft = insurance.individual_deductable - insurance.individual_deductable_Met
+  const co_insurance = insurance.co_insurance
   if (!clientPlan.carePlan)
     return {
       costSummary: {
@@ -235,51 +226,84 @@ export const insuranceCalculation = (
       placeHolderData: {},
       codesBreakdown,
     };
-  if (!insurance) {
-    insurance = {
-      deductableLeft: 750,
-      visitLeft: 19,
-      coInsurance: .10,
-    };
-  }
+
   const calculations = {
     deductableMet: 0,
     insuranceCoverage: 0,
     insuranceSavings: 0,
     userCost: 0,
   };
-  console.log(insurance, "insurance");
-  for (let i = 0; i <= clientPlan.carePlan.visits; i++) {
+  for (let i = 1; i <= clientPlan.carePlan.visits; i++) {
     const adjustmentCost = getCodeCost(clientPlan.carePlan.Adjustments, i, clientPlan.feeSchedule, defaultFS._id, codeList);
     const examCost = getCodeCost(clientPlan.carePlan.Exams, i, clientPlan.feeSchedule, defaultFS._id, codeList);
     const xrayCost = getCodeCost(clientPlan.carePlan.XRays, i, clientPlan.feeSchedule, defaultFS._id, codeList);
     const addonsCost = getCodeCost(clientPlan.carePlan.AddOns, i, clientPlan.feeSchedule, defaultFS._id, codeList);
     const therapiesCost = getCodeCost(clientPlan.carePlan.Therapies, i, clientPlan.feeSchedule, defaultFS._id, codeList);
     const currentVisitCost = adjustmentCost + addonsCost + examCost + xrayCost + therapiesCost;
-    console.log({adjustmentCost, examCost, xrayCost, addonsCost});
-    if(insurance.deductableLeft > calculations.deductableMet + currentVisitCost){
+    if(deductableLeft > calculations.deductableMet + currentVisitCost){
       calculations.deductableMet += currentVisitCost;
     }else{
-      // check current visit number, if inside allowed visits, apply co insurance pay
-      // else add to user cost;
-      // need to check xray is covered or not
-      if(i <= insurance.visitLeft){
-        const cost = currentVisitCost * insurance.coInsurance;
+      if(i <= insuranceVisits){
+        const cost = currentVisitCost * co_insurance / 100;
         calculations.insuranceSavings += currentVisitCost - cost;
         calculations.userCost += cost;
       }else{
         calculations.userCost += currentVisitCost;
       }
-      console.log(calculations, 'calculations');
     }
   }
-  console.log(calculations, 'calculations')
+  const defaultFullCost = getDefaultFullCost(codeList, clientPlan.carePlan,defaultFS._id); // need to calculate
+  placeHolderData["{totalVisit}"] = clientPlan.carePlan.visits;
+  placeHolderData["{totalCost}"] = defaultFullCost;
+  placeHolderData["{totalMonths}"] = clientPlan.carePlan.months;
+  placeHolderData["{fivePerWeek}"] = clientPlan.carePlan.frequency.fiveperweek;
+  placeHolderData["{fourPerWeek}"] = clientPlan.carePlan.frequency.fourperweek;
+  placeHolderData["{threePerWeek}"] = clientPlan.carePlan.frequency.threeperweek;
+  placeHolderData["{twoPerWeek}"] = clientPlan.carePlan.frequency.twoperweek;
+  placeHolderData["{onePerWeek}"] = clientPlan.carePlan.frequency.oneperweek;
+  placeHolderData["{everyPerWeek}"] = clientPlan.carePlan.frequency.everyperweek;
+  placeHolderData["{stageOfCare}"] = clientPlan.stageOfCare;
+  placeHolderData["{totalDefaultFeeSchedulePrice}"] = defaultFullCost;
+  placeHolderData["{totalCareplanPrice}"] = defaultFullCost;
+  placeHolderData["{outOfPocket}"] = calculations.userCost;
+  placeHolderData["{insuranceCoverage}"] = calculations.insuranceCoverage;
+  placeHolderData["{monthlyPrice}"] = calculations.userCost / clientPlan.carePlan.months;
+  // placeHolderData["{patientName}"] = 'john doe';
+  placeHolderData["{phaseOfDegeneration}"] = clientPlan.phaseOfDegenration;
+  placeHolderData["{feeSchedule}"] = clientPlan.feeScheduleName;
+  placeHolderData["{careplanTemplateName}"] = clientPlan.planName;
   return {
-    costSummary: { userCost: 0, totalCost: 0, insuranceCoverage: 0, monthlyCost: 0, defaultFeeScheduleCost: 0 },
-    placeHolderData: {},
+    costSummary: { userCost: calculations.userCost, totalCost: 0, insuranceCoverage: calculations.deductableMet, insuranceSavings: calculations.insuranceSavings, monthlyCost: 0, defaultFeeScheduleCost: 0 },
+    placeHolderData,
     codesBreakdown,
   };
 };
+
+const getDefaultCodeAmount = (codeList: codeStruct[], codeId: number, defaultFS: string) => {
+  const code = codeList?.find((item) => item.code == codeId);
+  const amount = code?.amount[defaultFS] || 0;
+  return amount;
+}
+
+const getDefaultFullCost = (codeList: codeStruct[], carePlan: any, defaultFS: string) => {
+  const adjustmentCost = Object.values(carePlan.Adjustments).map((codeItem: any) => {
+      return getDefaultCodeAmount(codeList, codeItem.code, defaultFS) * codeItem.visits.length;
+  }).reduce((total, current) => total + current, 0);
+  const examsCost = Object.values(carePlan.Exams).map((codeItem: any) => {
+      return getDefaultCodeAmount(codeList, codeItem.code, defaultFS) * codeItem.visits.length;
+  }).reduce((total, current) => total + current, 0);
+  const therapyCost = Object.values(carePlan.Therapies).map((codeItem: any) => {
+      return getDefaultCodeAmount(codeList, codeItem.code, defaultFS) * codeItem.visits.length;
+  }).reduce((total, current) => total + current, 0);
+  const addonsCost = Object.values(carePlan.AddOns).map((codeItem: any) => {
+      return getDefaultCodeAmount(codeList, codeItem.code, defaultFS) * codeItem.visits.length;
+  }).reduce((total, current) => total + current, 0);
+  const xraysCost = Object.values(carePlan.XRays).map((codeItem: any) => {
+      return getDefaultCodeAmount(codeList, codeItem.code, defaultFS) * codeItem.visits.length;
+  }).reduce((total, current) => total + current, 0);
+  return xraysCost + addonsCost + therapyCost + examsCost + adjustmentCost;
+
+}
 
 const getCodeCost = (planItem: any, i: number, feeSchedule: string, defaultFS: string, codeList: codeStruct[]) => {
   const cost = Object.values(planItem).map((codeItem: any) => {

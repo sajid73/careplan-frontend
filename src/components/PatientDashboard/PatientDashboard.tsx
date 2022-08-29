@@ -2,22 +2,35 @@ import { Layout, Menu } from "antd";
 import { Content } from "antd/lib/layout/layout";
 import Sider from "antd/lib/layout/Sider";
 import { useContext, useEffect } from "react";
+import { useDispatch } from "react-redux";
 import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
+import { findInsurance, findPatient } from "../../api";
 import { AppContext } from "../../states/app.context";
+import { selectPatient, setInsurance } from "../../store/Patients/patient.action";
 import PatientInfo from "./common/PatientInfo";
 
 const PatientDashboard = () => {
+  const dispatch = useDispatch();
   const { user, loading, getPatient, patient } = useContext(AppContext);
   const navigate = useNavigate();
   const { pid } = useParams();
+  
+  const setCurrentPatient = async(id: string) => {
+    const res = await findPatient(id);
+    dispatch(selectPatient(res.data.patient));
+    const insuranceRes = await findInsurance(res.data.patient.primaryInsurance);
+    dispatch(setInsurance(insuranceRes.data.insurance));
+  }
 
   useEffect(() => {
+    setCurrentPatient(pid as string)
     getPatient(pid);
     if (loading) return;
     if (user?.email === undefined) {
       navigate("/login");
     }
-  }, []);
+  }, [pid]);
+
   return (
     <Layout hasSider>
       <Sider
