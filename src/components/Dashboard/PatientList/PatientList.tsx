@@ -2,7 +2,9 @@ import { Button, DatePicker, Input, Modal, Skeleton } from "antd";
 import { useEffect, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
+import { useDispatch } from "react-redux";
 import { addPatient, getAllPatient } from "../../../api";
+import { loadPatients } from "../../../store/Patients/patient.action";
 import { IUser } from "../../../types";
 import { Pagination } from "../../Pagination";
 import PatientDetails from "./PatientDetails";
@@ -10,7 +12,7 @@ import styles from "./PatientList.module.scss";
 
 const PatientList = () => {
   const [patients, setPatients] = useState<IUser[]>([]);
-
+  const dispatch = useDispatch();
   const [visible, setVisible] = useState(false);
   const [loading, setLoading] = useState(false);
   const [newPatient, setNewPatient] = useState<IUser>({});
@@ -67,6 +69,7 @@ const PatientList = () => {
     const patientsRes = await getAllPatient();
     if (patientsRes) {
       setPatients(patientsRes);
+      dispatch(loadPatients(patientsRes));
       setFilter(patientsRes);
     }
   };
@@ -101,6 +104,9 @@ const PatientList = () => {
   useEffect(() => {
     setTotalPage(Math.ceil(patients.length / itemPerPage));
   }, [itemPerPage, patients]);
+  useEffect(() => {
+    getPatients();
+  }, [])
   return (
     <main>
       <div className="patient_list">
@@ -206,6 +212,7 @@ const PatientList = () => {
             format={"MM-DD-YYYY"}
             placeholder="Date of Birth"
           />
+          
         </div>
       </Modal>
     </main>

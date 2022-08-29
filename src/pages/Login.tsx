@@ -1,13 +1,18 @@
 import { Button, Form, Input, Modal, notification, Spin } from "antd";
 import React, { useContext, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import {  useNavigate } from "react-router-dom";
 import { loginUser, sendResetPassEmail } from "../api";
 import { LoadingScreen } from "../components/LoadingScreen";
 import { AppContext } from "../states/app.context";
+import { RootState } from "../store/rootReducer";
+import { setUser } from "../store/User/user.action";
 import styles from "./Login.module.scss";
 
 export const Login = () => {
-  const { user, setUser, loading } = useContext(AppContext);
+  const { loading } = useContext(AppContext);
+  const user = useSelector((state: RootState) => state.user);
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [process, setProcess] = useState(false);
   const [data, setData] = useState({ email: "", password: "" });
@@ -20,8 +25,10 @@ export const Login = () => {
     e.preventDefault();
     setProcess(true);
     const userRes = await loginUser(data);
+    console.log(userRes, 'userRes');
     if (userRes) {
-      setUser({ ...userRes.user });
+      // setUser();
+      dispatch(setUser({ email: userRes.user.email, firstName: userRes.user.firstName, lastName: userRes.user.lastName, permissions: userRes.user.permissions, role: userRes.user.role }));
     } else {
       setProcess(false);
       alert("User not found, please register first.");

@@ -14,7 +14,6 @@ import { Insurance } from "./pages/Insurance";
 import { Login } from "./pages/Login";
 import NotFound from "./pages/NotFound/NotFound";
 import { PatientListPage } from "./pages/PatientListPage";
-import { Register } from "./pages/Register";
 import ResetPassword from "./pages/ResetPassword";
 import { TeamMembersPage } from "./pages/TeamMembersPage";
 import TemplateBuilder from "./pages/TemplateBuilder";
