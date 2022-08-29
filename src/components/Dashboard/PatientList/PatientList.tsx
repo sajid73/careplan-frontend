@@ -1,5 +1,5 @@
 import { Button, DatePicker, Input, Modal, Skeleton } from "antd";
-import { useEffect, useState } from "react";
+import { ChangeEventHandler, useEffect, useState } from "react";
 import { BsSearch } from "react-icons/bs";
 import { FaPlusCircle } from "react-icons/fa";
 import { useDispatch } from "react-redux";
@@ -25,8 +25,9 @@ const PatientList = () => {
     const updates = { ...newPatient, [e.target.name]: e.target.value };
     setNewPatient(updates);
   };
-  const handleDob = (e: any, value: string) => {
-    const updates = { ...newPatient, dob: value };
+  const handleDob = (e: any) => {
+    console.log(e, 'e')
+    const updates = { ...newPatient, dob: e.target?.value };
     setNewPatient(updates);
   }
   const validateForm = () => {
@@ -205,13 +206,14 @@ const PatientList = () => {
             type="phone"
             placeholder="Enter phone number"
           />
-          <DatePicker
+          {/* <DatePicker
             onChange={handleDob}
             name="dob"
             // defaultValue={moment("06-29-2022", "MM/DD/YYYY")}
             format={"MM-DD-YYYY"}
             placeholder="Date of Birth"
-          />
+          /> */}
+          <input type="date" name="dob" onChange={handleDob} id="" />
           
         </div>
       </Modal>
