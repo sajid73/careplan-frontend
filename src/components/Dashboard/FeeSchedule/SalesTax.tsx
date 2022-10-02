@@ -3,10 +3,10 @@ import React, { useEffect, useState } from 'react';
 import { getSalesTax, updateSalesTax } from '../../../api';
 
 const SalesTax = () => {
-    const [salesTax, setSalesTax] = useState(0);
+    const [salesTax, setSalesTax] = useState<number | null>(0);
     const [taxId, setTaxId] = useState('');
     const setSalesTaxValue = async () => {
-        const res = await updateSalesTax(taxId, salesTax);
+        const res = await updateSalesTax(taxId, salesTax || 0);
         if (res?.status === 200) {
             message.success("Sales tax updated");
             setSalesTax(res.data.salesTax.salesTax)
@@ -24,7 +24,7 @@ const SalesTax = () => {
     }, [])
     return (
         <div>
-            <InputNumber onChange={(e) => setSalesTax(e)} name="salesTax" value={salesTax} addonBefore="Sales Tax" />
+            <InputNumber onChange={(e) => setSalesTax(e)} name="salesTax" value={salesTax || 0} addonBefore="Sales Tax" />
             <Button type="primary" onClick={setSalesTaxValue}>Set</Button>
         </div>
     );
