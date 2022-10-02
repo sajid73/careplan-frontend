@@ -8,7 +8,7 @@ import { AppContext } from "../../states/app.context";
 const TemplateEditor = ({ data, mode }) => {
     const { gettingTemplateBuilderList, user, codesBreakdown, clientPlan, placeHolderData, patient } = useContext(AppContext);
     const [tiny, setTiny] = useState();
-    const [name, setName] = useState();
+    const [name, setName] = useState('');
     console.log(codesBreakdown, "codesBreakdown");
     const editorRef = useRef(null);
     const handleChange = (e) => {
@@ -60,6 +60,7 @@ const TemplateEditor = ({ data, mode }) => {
     };
     useEffect(() => {
         if (data) {
+            setName(data.name)
             if (mode === "pdf") {
                 if (clientPlan.carePlan !== undefined) {
                     data.data = replaceData(data.data, patient, placeHolderData, codesBreakdown);
@@ -84,7 +85,7 @@ const TemplateEditor = ({ data, mode }) => {
                         <Input
                             name="name"
                             placeholder={data ? data.name : "Enter name"}
-                            defaultValue={data ? data.name : ""}
+                            value={name}
                             style={{ width: 200 }}
                             onChange={handleChange}
                             type="text"

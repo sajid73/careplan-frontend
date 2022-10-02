@@ -1,12 +1,9 @@
 import axios from "axios";
-import {
-  IInsurance, IUser
-} from "../types";
+import { IInsurance, IUser } from "../types";
 
 // const base = "http://localhost:3305";
 const base = "https://dry-wave-62399.herokuapp.com";
 // const base = "https://secret-mesa-25481.herokuapp.com";
-
 
 export const registerUser = async (user: IUser) => {
   try {
@@ -123,7 +120,7 @@ export const findPatient = async (id: any) => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const updatePatient = async (pid: string, info: any) => {
   try {
@@ -138,12 +135,9 @@ export const updatePatient = async (pid: string, info: any) => {
     console.log(error);
     return error;
   }
-}
+};
 
-export const addPrimaryInsurance = async (
-  primaryInsurance: IInsurance,
-  pid: string
-) => {
+export const addPrimaryInsurance = async (primaryInsurance: IInsurance, pid: string) => {
   console.log("saving primary insurance..", pid);
   try {
     const headers = {
@@ -161,10 +155,7 @@ export const addPrimaryInsurance = async (
   }
 };
 
-export const addSecondaryInsurance = async (
-  secondaryInsurance: IInsurance,
-  pid: string
-) => {
+export const addSecondaryInsurance = async (secondaryInsurance: IInsurance, pid: string) => {
   console.log("saving secondary insurance..", pid);
   try {
     const headers = {
@@ -195,7 +186,7 @@ export const findInsurance = async (id: string) => {
     console.log(error);
     return error;
   }
-}
+};
 
 export const logoutUserApi = async () => {
   try {
@@ -321,7 +312,7 @@ export const getDefaultFeeSchedule = async () => {
     console.log(error);
     return error;
   }
-}
+};
 
 export const setDefaultFeeSchedule = async (id: string) => {
   try {
@@ -364,6 +355,19 @@ export const updateFeeSchedule = async (schedule: any) => {
     console.log(message);
   }
 };
+export const deleteFeeSchedule = async (id: string) => {
+  try {
+    const headers = {
+      token: localStorage.getItem("token") || "",
+    };
+    const res = await axios.delete(`${base}/fee-schedule/${id}`, {
+      headers,
+    });
+    return res;
+  } catch ({ message }) {
+    console.log(message);
+  }
+};
 
 // sales tax
 
@@ -379,16 +383,20 @@ export const getSalesTax = async () => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const updateSalesTax = async (id: string, tax: number) => {
   try {
     const headers = {
       token: localStorage.getItem("token") || "",
     };
-    const res = await axios.patch(`${base}/fee-schedule/salestax/${id}`, { salesTax: tax }, {
-      headers,
-    });
+    const res = await axios.patch(
+      `${base}/fee-schedule/salestax/${id}`,
+      { salesTax: tax },
+      {
+        headers,
+      }
+    );
     console.log(res);
     return res;
   } catch ({ message }) {
@@ -422,7 +430,6 @@ export const getAddonList = async () => {
   }
 };
 
-
 // xray api
 
 export const getXrayList = async () => {
@@ -449,7 +456,6 @@ export const getExamList = async () => {
     console.log(error);
   }
 };
-
 
 // therapies api
 export const getTherapyList = async () => {
@@ -650,7 +656,7 @@ export const getCodeList = async () => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const getACode = async (id: any) => {
   try {
@@ -662,7 +668,7 @@ export const getACode = async (id: any) => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const createNewCode = async (data: any) => {
   try {
@@ -690,7 +696,7 @@ export const updateCode = async (data: any, id: string) => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const updateBulkCodes = async (codes: any) => {
   try {
@@ -726,7 +732,7 @@ export const queryCode = async (query: any) => {
   } catch (error) {
     return error;
   }
-}
+};
 
 export const deleteCode = async (cid: string) => {
   try {

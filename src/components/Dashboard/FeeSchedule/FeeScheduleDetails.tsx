@@ -5,7 +5,7 @@ import { AiFillStar } from "react-icons/ai";
 import { FaPlusCircle, FaWrench } from "react-icons/fa";
 import { MdDeleteForever } from "react-icons/md";
 import {
-  createNewCode, deleteCode, setDefaultFeeSchedule,
+  createNewCode, deleteCode, deleteFeeSchedule, setDefaultFeeSchedule,
   updateBulkCodes,
   updateCode,
   updateFeeSchedule
@@ -162,6 +162,16 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     setLoading(false);
     message.error("Failed to update schedule.");
   };
+  const handleDeleteFeeSchedule = async() => {
+    const confirmation = window.confirm("Confirm to delete schedule");
+    if(!confirmation) return;
+    console.log('Deleting fee schedule', item);
+    const response = await deleteFeeSchedule(item.id);
+    if(response){
+      message.success("Fee Schedule deleted successfully.");
+      fslist();
+    }
+  }
   useEffect(() => {
     gettingCodeList();
   }, [addCode]);
@@ -230,6 +240,7 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
           >
             <FaPlusCircle style={{ margin: "0 5px" }} /> Add Code
           </Button>
+          <Button onClick={handleDeleteFeeSchedule}>Delete Fee Schedule</Button>
         </div>
         <Modal title="Add Code" visible={addCode} onCancel={() => setAddCode(false)} width={480} footer={[]}>
           <Form name="adding code" labelCol={{ span: 8 }} wrapperCol={{ span: 16 }} onFinish={addingCode}>

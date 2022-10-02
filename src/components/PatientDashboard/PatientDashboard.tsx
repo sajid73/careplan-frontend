@@ -1,4 +1,4 @@
-import { Layout, Menu } from "antd";
+import { Button, Layout, Menu } from "antd";
 import { Content } from "antd/lib/layout/layout";
 import Sider from "antd/lib/layout/Sider";
 import { useContext, useEffect } from "react";
@@ -8,6 +8,7 @@ import { findInsurance, findPatient } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { selectPatient, setInsurance } from "../../store/Patients/patient.action";
 import PatientInfo from "./common/PatientInfo";
+import {BiArrowBack} from 'react-icons/bi'
 
 const PatientDashboard = () => {
   const dispatch = useDispatch();
@@ -20,6 +21,11 @@ const PatientDashboard = () => {
     dispatch(selectPatient(res.data.patient));
     const insuranceRes = await findInsurance(res.data.patient.primaryInsurance);
     dispatch(setInsurance(insuranceRes.data.insurance));
+  }
+
+  const gotoPreviousPage = () => {
+    console.log('going to prev page');
+    navigate("/patient-list")
   }
 
   useEffect(() => {
@@ -47,6 +53,9 @@ const PatientDashboard = () => {
           bottom: 0,
         }}
       >
+        <Button type="text" icon={ <BiArrowBack />} onClick={gotoPreviousPage}>
+          Back
+        </Button>
         <h1 style={{textAlign: 'center', height: '2rem'}}>{patient?.firstName} {patient?.lastName}</h1>
         <Menu mode="inline" theme="light" defaultSelectedKeys={['1']}>
           <Menu.Item key="1">

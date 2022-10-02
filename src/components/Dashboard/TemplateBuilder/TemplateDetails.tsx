@@ -8,7 +8,7 @@ const TemplateDetails = ({ data, edit, setMode }: any) => {
     setMode("edit");
   };
   const cloneTemplate = () => {
-    edit(data);
+    edit({...data, name: data.name + ' copy'});
     setMode("clone");
   };
   return (
