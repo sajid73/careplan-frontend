@@ -142,7 +142,7 @@ const BuildCarePlan = () => {
           <Form.Item name="Insurance Visit" label="Insurance Visit" rules={[{ required: true }]}>
             <InputNumber
               onChange={(e) => handleClientPlan("insuranceVisits", e)}
-              value={clientPlan.insuranceVisits}
+              value={clientPlan.insuranceVisits || 0}
               disabled={clientPlan.caseType != 'Insurance'}
               placeholder="Insurance Visit"
               min={0}

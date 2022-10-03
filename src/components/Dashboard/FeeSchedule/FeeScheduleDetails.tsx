@@ -163,6 +163,10 @@ const FeeScheduleDetails = ({ item, fslist }: any) => {
     message.error("Failed to update schedule.");
   };
   const handleDeleteFeeSchedule = async() => {
+    if(item.default){
+      message.error("Can't delete default Fee Schedule.\nFirst make another Fee Schedule as default.")
+      return;
+    }
     const confirmation = window.confirm("Confirm to delete schedule");
     if(!confirmation) return;
     console.log('Deleting fee schedule', item);
