@@ -10,7 +10,7 @@ import { setUser } from "../store/User/user.action";
 import styles from "./Login.module.scss";
 
 export const Login = () => {
-  const { loading } = useContext(AppContext);
+  const { loading, setUser: setContextUser } = useContext(AppContext);
   const user = useSelector((state: RootState) => state.user);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ export const Login = () => {
     const userRes = await loginUser(data);
     console.log(userRes, 'userRes');
     if (userRes) {
-      // setUser();
+      setContextUser({ email: userRes.user.email, firstName: userRes.user.firstName, lastName: userRes.user.lastName, permissions: userRes.user.permissions, role: userRes.user.role });
       dispatch(setUser({ email: userRes.user.email, firstName: userRes.user.firstName, lastName: userRes.user.lastName, permissions: userRes.user.permissions, role: userRes.user.role }));
     } else {
       setProcess(false);
