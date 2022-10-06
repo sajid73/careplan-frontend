@@ -103,11 +103,13 @@ const TemplateEditor = ({ data, mode }) => {
                     plugins: [
                         'advlist', 'autolink', 'lists', 'link', 'image', 'charmap',
                         'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
-                        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount',
+                        'insertdatetime', 'table', 'code', 'help', 'wordcount', 'pagebreak'
                     ],
-                    toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright alignjustify | ' +
-                        'bullist numlist outdent indent | link image | print media fullscreen | ' +
-                        'forecolor backcolor removeformat table export | help',
+                    toolbar: 'undo redo | styles | bold italic underline | alignleft aligncenter alignright alignjustify' + 'pagebreak' +
+                        'forecolor backcolor table pagebreak | help' +
+                        'bullist numlist outdent indent | link image | print fullscreen | ',
+                    pagebreak_separator: '<!-- page break here -->',
+                    pagebreak_split_block: true,
                     content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
                 }}
             />
