@@ -38,13 +38,7 @@ setLoading(false);
             </td>
             <td>
               <Input style={{ width: "150px" }} type="text" name="company" value={insurance?.company} id="company" />
-              <Input
-                style={{ width: "150px" }}
-                type="text"
-                name="company"
-                value={insurance?.company}
-                id="company"
-              />
+              <Input style={{ width: "150px" }} type="text" name="company" value={insurance?.company} id="company" />
             </td>
           </tr>
           <tr>
@@ -151,10 +145,7 @@ setLoading(false);
               {insurance?.benefitsBase?.type === "Benefit" && (
                 <Input
                   style={{ width: "150px" }}
-                  value={new Date(
-                    insurance?.benefitsBase?.date || new Date()
-                  ).toDateString()}
-                  
+                  value={new Date(insurance?.benefitsBase?.date || new Date()).toDateString()}
                 />
               )}
             </td>
@@ -211,37 +202,28 @@ setLoading(false);
           <tr>
             <td>Visit Co Pay</td>
             <td>
-              <InputNumber
-                style={{ width: "150px" }}
-                min={0}
-                defaultValue={insurance?.visit_co_pay}
-                name="visit_co_pay"
-                id="visit_co_pay"
-              />
+              <select name="visit_co_pay" disabled defaultValue={insurance?.visit_co_pay} id="visit_co_pay">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <InputNumber
-                style={{ width: "150px" }}
-                min={0}
-                defaultValue={insurance?.exam_co_pay}
-                name="exam_co_pay"
-                id="exam_co_pay"
-              />
+              <select name="exam_co_pay" disabled defaultValue={insurance?.exam_co_pay} id="exam_co_pay">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
           <tr>
             <td>Co - Insurance</td>
             <td>
-              <InputNumber
-                style={{ width: "150px" }}
-                min={0}
-                defaultValue={insurance?.co_insurance}
-                name="co_insurance"
-                id="co_insurance"
-              />
+              <select name="co_insurance" disabled defaultValue={insurance?.co_insurance} id="co_insurance">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
           <tr>

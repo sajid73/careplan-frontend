@@ -84,9 +84,7 @@ const NewInsurance = ({ addInsurance }: any) => {
             <td>
               <Input
                 type="date"
-                placeholder={new Date(
-                  edited?.effective_date || new Date()
-                ).toDateString()}
+                placeholder={new Date(edited?.effective_date || new Date()).toDateString()}
                 onChange={handleChange}
                 name="effective_date"
                 id="effective_date"
@@ -101,9 +99,7 @@ const NewInsurance = ({ addInsurance }: any) => {
             <td>
               <Input
                 type="date"
-                placeholder={new Date(
-                  edited?.expiration_date || new Date()
-                ).toDateString()}
+                placeholder={new Date(edited?.expiration_date || new Date()).toDateString()}
                 onChange={handleChange}
                 name="expiration_date"
                 id="expirationDate"
@@ -113,9 +109,7 @@ const NewInsurance = ({ addInsurance }: any) => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="individualDeductable">
-                Individual Deductable
-              </label>
+              <label htmlFor="individualDeductable">Individual Deductable</label>
             </td>
             <td>
               <Input
@@ -130,9 +124,7 @@ const NewInsurance = ({ addInsurance }: any) => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="individualDeductableMet">
-                Individual Deductable Met
-              </label>
+              <label htmlFor="individualDeductableMet">Individual Deductable Met</label>
             </td>
             <td>
               <Input
@@ -177,9 +169,7 @@ const NewInsurance = ({ addInsurance }: any) => {
           </tr>
           <tr>
             <td>
-              <label htmlFor="start_meeting_deductable">
-                Do visits start while meeting the deductable
-              </label>
+              <label htmlFor="start_meeting_deductable">Do visits start while meeting the deductable</label>
             </td>
             <td>
               <select
@@ -210,9 +200,7 @@ const NewInsurance = ({ addInsurance }: any) => {
               {edited?.benefitsBase?.type === "Benefit" && (
                 <Input
                   onChange={handleBenefitsDate}
-                  placeholder={new Date(
-                    edited?.benefitsBase?.date || new Date()
-                  ).toDateString()}
+                  placeholder={new Date(edited?.benefitsBase?.date || new Date()).toDateString()}
                   type="date"
                 />
               )}
@@ -273,40 +261,28 @@ const NewInsurance = ({ addInsurance }: any) => {
           <tr>
             <td>Visit Co Pay</td>
             <td>
-              <Input
-                type="number"
-                min={0}
-                onChange={handleChange}
-                defaultValue={edited?.visit_co_pay}
-                name="visit_co_pay"
-                id="visit_co_pay"
-              />
+              <select name="visit_co_pay" defaultValue={"no"} id="visit_co_pay">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
           <tr>
             <td>Exam Co Pay</td>
             <td>
-              <Input
-                type="number"
-                min={0}
-                onChange={handleChange}
-                defaultValue={edited?.exam_co_pay}
-                name="exam_co_pay"
-                id="exam_co_pay"
-              />
+              <select name="exam_co_pay" defaultValue={"no"} id="exam_co_pay">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
           <tr>
             <td>Co - Insurance</td>
             <td>
-              <Input
-                type="number"
-                min={0}
-                onChange={handleChange}
-                defaultValue={edited?.co_insurance}
-                name="co_insurance"
-                id="co_insurance"
-              />
+              <select name="co_insurance" defaultValue={"no"} id="co_insurance">
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+              </select>
             </td>
           </tr>
           <tr>
@@ -343,16 +319,10 @@ const NewInsurance = ({ addInsurance }: any) => {
           )}
           <tr>
             <td>
-              <label htmlFor="xrayDeductable">
-                X-rays subject to deductable
-              </label>
+              <label htmlFor="xrayDeductable">X-rays subject to deductable</label>
             </td>
             <td>
-              <select
-                name="x_rays_subject_to_deductable"
-                defaultValue={"no"}
-                id="xrayDeductable"
-              >
+              <select name="x_rays_subject_to_deductable" defaultValue={"no"} id="xrayDeductable">
                 <option value="yes">Yes</option>
                 <option value="no">No</option>
               </select>

@@ -131,6 +131,7 @@ export const AppContextProvider = ({ children }: any) => {
   const handleCost = () => {
     // const costResult = latestCalculations(codeList, clientPlan, defaultFS);
     const costResult = carePlanCalculation(codeList, clientPlan, defaultFS);
+    console.log(costResult, "result");
     setCost(costResult.costSummary);
     setPlaceHolderData(costResult.placeHolderData as Data);
     setCodesBreakdown(costResult.codesBreakdown);
