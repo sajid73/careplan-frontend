@@ -12,12 +12,9 @@ export const Insurance = () => {
     return (
       <Row gutter={16}>
         <Col xs={24} sm={24} md={24} lg={12} xl={12}>
-          <PrimaryInsurance
-            type="Primary Insurance"
-            data={patient.primaryInsurance}
-          />
+          <PrimaryInsurance type="Primary Insurance" data={patient.primaryInsurance} />
         </Col>
-        {patient?.secondaryInsurance ? (
+        {/* {patient?.secondaryInsurance ? (
           <Col xs={24} sm={24} md={24} lg={12} xl={12}>
             <PrimaryInsurance
               type="Secondary Insurance"
@@ -26,7 +23,7 @@ export const Insurance = () => {
           </Col>
         ) : (
           <NewInsurance addInsurance={addSecondaryInsurance} />
-        )}
+        )} */}
       </Row>
     );
   }

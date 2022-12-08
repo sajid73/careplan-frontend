@@ -77,7 +77,7 @@ export const carePlanCalculation = (codeList: codeStruct[], clientPlan: any, def
 
 export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
   const placeHolderData: Data = {} as Data;
-  const codesBreakdown: CodeBreakdown = {
+  const codesBreakdown: any = {
     adjustments: [],
     exams: [],
     addOns: [],
@@ -94,45 +94,64 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
       codesBreakdown,
     };
   if (clientPlan.caseType !== "Insurance") insuranceVisits = 0;
-  const adjustments: any = Object.values(clientPlan.carePlan.Adjustments);
-  const exams = Object.values(clientPlan.carePlan.Exams);
-  const xrays = Object.values(clientPlan.carePlan.XRays);
-  const therapies = Object.values(clientPlan.carePlan.Therapies);
-  const addOns = Object.values(clientPlan.carePlan.AddOns);
-
-  const getCodeCost = (items: any, name: string) => {
-    let covered = 0;
-    let uncovered = 0;
-    let defaultCost = 0;
-    if (!items.length) return { covered, uncovered, defaultCost };
-
-    items.forEach((item: any) => {
-      const code = codeList?.find((code) => item.code == code.code);
-      const amount = code?.amount?.[clientPlan.feeSchedule] || code?.amount?.[defaultFS._id] || 0;
-      const defaultAmount = code?.amount?.[defaultFS?.id] || 0;
-      const cost = defaultAmount * item.visits.length;
-      defaultCost += cost;
-      codesBreakdown[name] = [
-        ...codesBreakdown[name],
-        {
-          code: item.code,
-          quantity: item.visits.length,
-          defaultAmount,
-          defaultCost: cost,
-          careplanAmount: amount,
-          careplanCost: Number((amount * item.visits.length).toFixed(2)),
-        },
-      ];
-      item.visits.forEach((vis: number) => {
-        if (vis <= insuranceVisits) {
-          covered += amount;
-        } else {
-          uncovered += amount;
-        }
-      });
+  Object.values(clientPlan.carePlan.Exams).forEach((item: any) => {
+    codesBreakdown.exams.push({
+      code: item.code,
+      quantity: item.visits.length,
     });
-    return { covered, uncovered, defaultCost };
-  };
+  });
+  Object.values(clientPlan.carePlan.AddOns).forEach((item: any) => {
+    codesBreakdown.addOns.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.Adjustments).forEach((item: any) => {
+    codesBreakdown.adjustments.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.XRays).forEach((item: any) => {
+    codesBreakdown.xrays.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.Therapies).forEach((item: any) => {
+    codesBreakdown.therapies.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+    const adjustments: any = Object.values(clientPlan.carePlan.Adjustments);
+    const exams = Object.values(clientPlan.carePlan.Exams);
+    const xrays = Object.values(clientPlan.carePlan.XRays);
+    const therapies = Object.values(clientPlan.carePlan.Therapies);
+    const addOns = Object.values(clientPlan.carePlan.AddOns);
+
+    const getCodeCost = (items: any, name: string) => {
+      let covered = 0;
+      let uncovered = 0;
+      let defaultCost = 0;
+      if (!items.length) return { covered, uncovered, defaultCost };
+
+      items.forEach((item: any) => {
+        const code = codeList?.find((code) => item.code == code.code);
+        const amount = code?.amount?.[clientPlan.feeSchedule] || code?.amount?.[defaultFS._id] || 0;
+        const defaultAmount = code?.amount?.[defaultFS?.id] || 0;
+        const cost = defaultAmount * item.visits.length;
+        defaultCost += cost;
+        item.visits.forEach((vis: number) => {
+          if (vis <= insuranceVisits) {
+            covered += amount;
+          } else {
+            uncovered += amount;
+          }
+        });
+      });
+      return { covered, uncovered, defaultCost };
+    };
   const adjustmentCost = getCodeCost(adjustments, "adjustments");
   const examsCost = getCodeCost(exams, "exams");
   const xraysCost = getCodeCost(xrays, "xrays");
@@ -199,7 +218,14 @@ export const insuranceCalculation = (codeList: codeStruct[], clientPlan: any, de
   const storeData = store.getState();
   const insurance = storeData.patient.insurance;
   const placeHolderData: Data = {} as Data;
-  const codesBreakdown: CodeBreakdown = {
+  // const codesBreakdown: CodeBreakdown = {
+  //   adjustments: [],
+  //   exams: [],
+  //   addOns: [],
+  //   xrays: [],
+  //   therapies: [],
+  // };
+  const codesBreakdown: any = {
     adjustments: [],
     exams: [],
     addOns: [],
@@ -280,6 +306,36 @@ export const insuranceCalculation = (codeList: codeStruct[], clientPlan: any, de
   placeHolderData["{phaseOfDegeneration}"] = clientPlan.phaseOfDegenration;
   placeHolderData["{feeSchedule}"] = clientPlan.feeScheduleName;
   placeHolderData["{careplanTemplateName}"] = clientPlan.planName;
+  Object.values(clientPlan.carePlan.Exams).forEach((item: any) => {
+    codesBreakdown.exams.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.AddOns).forEach((item: any) => {
+    codesBreakdown.addOns.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.Adjustments).forEach((item: any) => {
+    codesBreakdown.adjustments.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.XRays).forEach((item: any) => {
+    codesBreakdown.xrays.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
+  Object.values(clientPlan.carePlan.Therapies).forEach((item: any) => {
+    codesBreakdown.therapies.push({
+      code: item.code,
+      quantity: item.visits.length,
+    });
+  });
   return {
     costSummary: {
       userCost: reducedNumberToFixed(calculations.userCost),
