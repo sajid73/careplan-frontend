@@ -38,7 +38,6 @@ setLoading(false);
             </td>
             <td>
               <Input style={{ width: "150px" }} type="text" name="company" value={insurance?.company} id="company" />
-              <Input style={{ width: "150px" }} type="text" name="company" value={insurance?.company} id="company" />
             </td>
           </tr>
           <tr>

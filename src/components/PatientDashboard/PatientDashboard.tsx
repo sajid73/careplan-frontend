@@ -2,13 +2,13 @@ import { Button, Layout, Menu } from "antd";
 import { Content } from "antd/lib/layout/layout";
 import Sider from "antd/lib/layout/Sider";
 import { useContext, useEffect } from "react";
+import { BiArrowBack } from 'react-icons/bi';
 import { useDispatch } from "react-redux";
 import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
 import { findInsurance, findPatient } from "../../api";
 import { AppContext } from "../../states/app.context";
 import { selectPatient, setInsurance } from "../../store/Patients/patient.action";
 import PatientInfo from "./common/PatientInfo";
-import {BiArrowBack} from 'react-icons/bi'
 
 const PatientDashboard = () => {
   const dispatch = useDispatch();

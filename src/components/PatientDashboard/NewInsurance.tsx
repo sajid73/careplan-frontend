@@ -41,6 +41,7 @@ const NewInsurance = ({ addInsurance }: any) => {
   const handleBenefitsDate = (e: any) => {
     console.log(e.target.value);
   };
+  
   const updateInsurance = async (e: any) => {
     e.preventDefault();
     console.log(edited);

@@ -31,14 +31,14 @@ const PatientInfo = () => {
                     name="firstName"
                     style={{ width: '30%' }}
                 >
-                    {patient ? (<Input defaultValue={patient?.firstName} />) : 'Loading...'}
+                    {patient ? (<Input placeholder={patient?.firstName} />) : 'Loading...'}
                 </Form.Item>
                 <Form.Item
                     label="Patient last Name:"
                     name="lastName"
                     style={{ width: '30%' }}
                 >
-                    {patient ? (<Input defaultValue={patient?.lastName} />) : 'Loading...'}
+                    {patient ? (<Input placeholder={patient?.lastName} />) : 'Loading...'}
                 </Form.Item>
                 <Form.Item
                     label="DOB:"

@@ -6,7 +6,8 @@ import { PrimaryInsurance } from "../components/PatientDashboard/PrimaryInsuranc
 import { AppContext } from "../states/app.context";
 
 export const Insurance = () => {
-  const {  patient } = useContext(AppContext);
+  const { patient } = useContext(AppContext);
+  console.log(patient);
 
   if (patient?.primaryInsurance) {
     return (
@@ -14,7 +15,7 @@ export const Insurance = () => {
         <Col xs={24} sm={24} md={24} lg={12} xl={12}>
           <PrimaryInsurance type="Primary Insurance" data={patient.primaryInsurance} />
         </Col>
-        {/* {patient?.secondaryInsurance ? (
+        {patient?.secondaryInsurance ? (
           <Col xs={24} sm={24} md={24} lg={12} xl={12}>
             <PrimaryInsurance
               type="Secondary Insurance"
@@ -23,7 +24,7 @@ export const Insurance = () => {
           </Col>
         ) : (
           <NewInsurance addInsurance={addSecondaryInsurance} />
-        )} */}
+        )}
       </Row>
     );
   }
