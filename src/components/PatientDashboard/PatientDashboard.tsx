@@ -5,9 +5,7 @@ import { useContext, useEffect } from "react";
 import { BiArrowBack } from 'react-icons/bi';
 import { useDispatch } from "react-redux";
 import { Link, Outlet, useNavigate, useParams } from "react-router-dom";
-import { findInsurance, findPatient } from "../../api";
 import { AppContext } from "../../states/app.context";
-import { selectPatient, setInsurance } from "../../store/Patients/patient.action";
 import PatientInfo from "./common/PatientInfo";
 
 const PatientDashboard = () => {
@@ -16,12 +14,12 @@ const PatientDashboard = () => {
   const navigate = useNavigate();
   const { pid } = useParams();
   
-  const setCurrentPatient = async(id: string) => {
-    const res = await findPatient(id);
-    dispatch(selectPatient(res.data.patient));
-    const insuranceRes = await findInsurance(res.data.patient.primaryInsurance);
-    dispatch(setInsurance(insuranceRes.data.insurance));
-  }
+  // const setCurrentPatient = async(id: string) => {
+  //   const res = await findPatient(id);
+  //   dispatch(selectPatient(res.data.patient));
+  //   const insuranceRes = await findInsurance(res.data.patient.primaryInsurance);
+  //   dispatch(setInsurance(insuranceRes.data.insurance));
+  // }
 
   const gotoPreviousPage = () => {
     console.log('going to prev page');
@@ -29,7 +27,7 @@ const PatientDashboard = () => {
   }
 
   useEffect(() => {
-    setCurrentPatient(pid as string)
+    // setCurrentPatient(pid as string)
     getPatient(pid);
     if (loading) return;
     if (user?.email === undefined) {

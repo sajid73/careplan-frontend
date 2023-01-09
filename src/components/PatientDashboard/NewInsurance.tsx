@@ -1,10 +1,11 @@
 import { Button, Input, message } from "antd";
+import Title from "antd/lib/typography/Title";
 import { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { AppContext } from "../../states/app.context";
 import { IInsurance } from "../../types";
 
-const NewInsurance = ({ addInsurance }: any) => {
+const NewInsurance = ({ addInsurance, type }: any) => {
   const { getPatient, patient } = useContext(AppContext);
   const [loading, setLoading] = useState(false);
   const [edited, setEdited] = useState<IInsurance>({
@@ -61,6 +62,7 @@ const NewInsurance = ({ addInsurance }: any) => {
   
   return (
     <form onSubmit={updateInsurance}>
+      <Title level={3}>Add {type}</Title>
       <table>
         <tbody>
           <tr>
