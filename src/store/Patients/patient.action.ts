@@ -9,7 +9,6 @@ export const selectPatient = (patient: IUser) => {
   return {type: patientActionTypes.SELECT_PATIENT, payload: patient};
 }
 
-export const setInsurance = (insurance: IInsurance) => {
-  console.log(insurance, 'insurance')
+export const setInsuranceToStore = (insurance: IInsurance) => {
   return {type: patientActionTypes.SET_INSURANCE, payload: insurance};
 }

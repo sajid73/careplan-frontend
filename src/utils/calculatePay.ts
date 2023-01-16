@@ -70,9 +70,9 @@ export const carePlanCalculation = (codeList: codeStruct[], clientPlan: any, def
   if(clientPlan.caseType !== "Insurance"){
     return latestCalculations(codeList, clientPlan, defaultFS);
   }else{
+    // return insuranceCalculationFix(codeList, clientPlan, defaultFS);
     return insuranceCalculation(codeList, clientPlan, defaultFS);
   }
-
 }
 
 export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
@@ -216,6 +216,7 @@ export const latestCalculations = (codeList: codeStruct[], clientPlan: any, defa
 
 export const insuranceCalculation = (codeList: codeStruct[], clientPlan: any, defaultFS: any) => {
   const storeData = store.getState();
+  console.log({storeData})
   const insurance = storeData.patient.insurance;
   const placeHolderData: Data = {} as Data;
   // const codesBreakdown: CodeBreakdown = {
@@ -233,6 +234,7 @@ export const insuranceCalculation = (codeList: codeStruct[], clientPlan: any, de
     therapies: [],
   };
   const insuranceVisits = insurance.visits_allowed - insurance.visits_used;
+  console.log(insurance, insuranceVisits, 'insurance data')
   const deductableLeft = insurance.individual_deductable - insurance.individual_deductable_Met;
   const co_insurance = insurance.co_insurance;
   if (!clientPlan.carePlan)
@@ -420,3 +422,4 @@ export const reducedNumberToFixed = (num: number, fix = 2) => {
   * return calculation
 
 */
+

@@ -1,11 +1,14 @@
 import { Input, InputNumber, notification } from "antd";
 import Title from "antd/lib/typography/Title";
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { findInsurance } from "../../api";
+import { setInsuranceToStore } from "../../store/Patients/patient.action";
 
 export const PrimaryInsurance = ({ data, type }: any) => {
   const [insurance, setInsurance] = useState<any>();
   const [loading, setLoading] = useState(true);
+  const dispatch = useDispatch();
 
   const loadData = async () => {
     const res = await findInsurance(data);
@@ -13,6 +16,8 @@ export const PrimaryInsurance = ({ data, type }: any) => {
     // console.log(res.data.insurance);
     if (res.status === 200) {
       setInsurance(res.data.insurance);
+      // set insurance to store or context
+      dispatch(setInsuranceToStore(res.data.insurance))
       // console.log(res.data.insurance);
     }
     else {

@@ -74,6 +74,7 @@ export const AppContextProvider = ({ children }: any) => {
     setPatient(res.data.patient);
     return res.data.patient;
   }
+
   const context = {
     user,
     setUser,
