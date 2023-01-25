@@ -50,6 +50,7 @@ export const replaceDataOld = (text: any, patient: any, placeHolderData: Data, c
 export const replaceData = (text: any, patient: any, placeHolderData: Data, codesBreakdown: CodeBreakdown) => {
   // const { progressExam, progressXray, foamRoller, denneRoll } = {};
   console.log(codesBreakdown, "break down");
+  console.log(placeHolderData["{insuranceCoverage}"])
   Object.keys(placeHolderData).forEach((key) => {
     text = text.replaceAll(key, placeHolderData[key]);
   });
@@ -86,7 +87,7 @@ export const replaceData = (text: any, patient: any, placeHolderData: Data, code
       return `${item.code} = ${item.quantity}`;
     })
     .join(" ");
-  const xraysBreakdownData = `Exam Total = ${totalXrays} <br/>
+  const xraysBreakdownData = `Xrays Total = ${totalXrays} <br/>
             Breakdowns: ${xraysCodes}
         `;
   text = text.replaceAll("{xraysBreakdown}", xraysBreakdownData);
